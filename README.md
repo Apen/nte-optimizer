@@ -1,5 +1,7 @@
 # NTE Optimizer
 
+[![Listed in Awesome NTE](https://raw.githubusercontent.com/zzstar101/awesome-nte/main/assets/badge-listed.svg)](https://github.com/zzstar101/awesome-nte)
+
 A local Windows desktop application for importing a **Neverness to Everness**
 account inventory and finding strong module, cartridge, and set combinations.
 
