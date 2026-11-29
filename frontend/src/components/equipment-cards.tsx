@@ -14,6 +14,7 @@ type PieceCardProps = {
   meta?: string
   owner?: string
   ownerCharacter?: Owner
+  reservedBy?: string
   leading?: ReactNode
   trailing?: ReactNode
   actions?: ReactNode
@@ -25,18 +26,18 @@ export function OwnerBadge({ owner }: { owner: Owner }) {
   return <span className="mt-1 inline-flex h-6 max-w-full items-center gap-1.5 rounded-full border border-amber-800/70 bg-amber-950/50 pr-2 text-xs font-bold text-amber-200"><img className="size-6 rounded-full object-cover object-top" src={`/game_ui/characters/${owner.id}.png`} alt="" /><span className="truncate">{owner.name}</span></span>
 }
 
-function PieceCard({ tone, image, title, meta, owner, ownerCharacter, mainStats, subStats, subStatsActive = true, leading, trailing, actions, details, className = '' }: { tone: 'module' | 'cartridge'; image: ReactNode; mainStats: Stat[]; subStats: Stat[]; subStatsActive?: boolean } & PieceCardProps) {
+function PieceCard({ tone, image, title, meta, owner, ownerCharacter, reservedBy, mainStats, subStats, subStatsActive = true, leading, trailing, actions, details, className = '' }: { tone: 'module' | 'cartridge'; image: ReactNode; mainStats: Stat[]; subStats: Stat[]; subStatsActive?: boolean } & PieceCardProps) {
   const cartridge = tone === 'cartridge'
-  return <Card className={`overflow-hidden ${className}`}><div className={`flex items-center gap-3 border-b bg-gradient-to-r to-slate-950 p-3 ${cartridge ? 'border-violet-900/60 from-violet-950/80' : 'border-orange-900/60 from-orange-950/80'}`}>{leading}{image}<div className="min-w-0 flex-1"><strong className={`block ${cartridge ? 'text-violet-100' : 'text-orange-100'}`}>{title}</strong>{meta && <small className="block text-slate-400">{meta}</small>}{ownerCharacter ? <OwnerBadge owner={ownerCharacter} /> : owner && <small className="block h-6 leading-6 text-emerald-400">{owner}</small>}</div>{trailing}</div><CardContent className="pt-3"><Stats title={cartridge ? t('main_attribute') : t('main_attributes')} stats={mainStats} /><Stats title={t(subStatsActive ? 'secondary_attributes' : 'secondary_attributes_inactive')} stats={subStats} inactive={!subStatsActive} />{details?.length ? <div className="mt-3 grid gap-2 border-t border-slate-800 pt-3">{details.map((text, index) => <GameEffectText key={`${index}-${text}`} text={text} className="text-xs text-slate-400" />)}</div> : null}{actions && <div className="mt-3 flex gap-2 border-t border-slate-800 pt-3">{actions}</div>}</CardContent></Card>
+  return <Card className={`overflow-hidden ${className}`}><div className={`flex items-center gap-3 border-b bg-gradient-to-r to-slate-950 p-3 ${cartridge ? 'border-violet-900/60 from-violet-950/80' : 'border-orange-900/60 from-orange-950/80'}`}>{leading}{image}<div className="min-w-0 flex-1"><strong className={`block ${cartridge ? 'text-violet-100' : 'text-orange-100'}`}>{title}</strong>{meta && <small className="block text-slate-400">{meta}</small>}{ownerCharacter ? <OwnerBadge owner={ownerCharacter} /> : !reservedBy && owner && <small className="block h-6 leading-6 text-emerald-400">{owner}</small>}{reservedBy && <small className="block break-words text-indigo-200">{t('reserved_by_character', { name: reservedBy })}</small>}</div>{trailing}</div><CardContent className="pt-3"><Stats title={cartridge ? t('main_attribute') : t('main_attributes')} stats={mainStats} /><Stats title={t(subStatsActive ? 'secondary_attributes' : 'secondary_attributes_inactive')} stats={subStats} inactive={!subStatsActive} />{details?.length ? <div className="mt-3 grid gap-2 border-t border-slate-800 pt-3">{details.map((text, index) => <GameEffectText key={`${index}-${text}`} text={text} className="text-xs text-slate-400" />)}</div> : null}{actions && <div className="mt-3 flex gap-2 border-t border-slate-800 pt-3">{actions}</div>}</CardContent></Card>
 }
 
-type ModulePiece = Pick<InventoryModule, 'game_item_id' | 'geometry' | 'main_stats' | 'sub_stats' | 'sub_stats_active'>
+type ModulePiece = Pick<InventoryModule, 'game_item_id' | 'geometry' | 'main_stats' | 'sub_stats' | 'sub_stats_active' | 'simulated_main_stat_level'> & { level?: number }
 type CartridgePiece = Pick<InventoryCartridge, 'game_item_id' | 'set_id' | 'main_stats' | 'sub_stats'>
 
 export function ModulePieceCard({ item, ...props }: { item: ModulePiece } & PieceCardProps) {
   const { geometries } = usePresentation()
   const geometry = geometries[item.geometry] || item.geometry
-  return <PieceCard tone="module" image={<ModuleIcon itemID={item.game_item_id} label={geometry} />} mainStats={item.main_stats} subStats={item.sub_stats} subStatsActive={item.sub_stats_active} {...props} />
+  return <PieceCard tone="module" image={<ModuleIcon itemID={item.game_item_id} label={geometry} />} mainStats={item.main_stats} subStats={item.sub_stats} subStatsActive={item.sub_stats_active} {...props} details={item.simulated_main_stat_level ? [...(props.details ?? []), t('module_upgrade_required', { current: item.level ?? 0, target: item.simulated_main_stat_level })] : props.details} />
 }
 
 export function CartridgePieceCard({ item, ...props }: { item: CartridgePiece } & PieceCardProps) {

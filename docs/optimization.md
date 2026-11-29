@@ -318,3 +318,10 @@ simulated levels when an upgrade is required. Saved build results retain this
 metadata. Upgrade notices and simulation details appear on the selected cartridge
 card when an upgrade is needed. API callers opt in
 with `simulate_cartridge_main_stats` in the weight overrides.
+
+The optional module projection uses the module's grid size and quality to look
+up main stats at its catalogued maximum level. It also activates the substats
+already present in the imported record. The search and build projections use
+those stats, while the equipped build comparison keeps the stats from the
+scan. Module cards label the projected and current levels. API callers opt in
+with `simulate_module_stats` in the weight overrides.

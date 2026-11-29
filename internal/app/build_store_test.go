@@ -89,7 +89,17 @@ func TestLocalBuildsPreservePriorityAndReservations(t *testing.T) {
 	if _, err := SaveCharacterPriority(dir, []int{10, 20}); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := SaveLocalBuild(dir, "first", 10, []string{"m1"}, "c1", map[string]float64{"CritBase": .6}); err != nil {
+	beforeModules, beforeCartridges, err := HigherPriorityReservations(dir, 20)
+	if err != nil || len(beforeModules) != 0 || len(beforeCartridges) != 0 {
+		t.Fatalf("unexpected reservations before saving: %v %v %v", beforeModules, beforeCartridges, err)
+	}
+	result := OptimizationResult{
+		Character: &state.Characters[1],
+		ProfileID: "first",
+		Modules:   []OptimizationModule{{Module: inv.Modules[0]}},
+		Cartridge: &inv.Cartridges[0],
+	}
+	if _, err := SaveOptimizationResult(dir, result); err != nil {
 		t.Fatal(err)
 	}
 	modules, cartridges, err := HigherPriorityReservations(dir, 20)
@@ -98,6 +108,10 @@ func TestLocalBuildsPreservePriorityAndReservations(t *testing.T) {
 	}
 	if !modules["m1"] || !cartridges["c1"] {
 		t.Fatalf("missing reservations: %#v %#v", modules, cartridges)
+	}
+	imported, _, loaded, err := loadAccountData(dir)
+	if err != nil || !loaded || imported.Modules[0].EquippedCharacterID != 0 || imported.Cartridges[0].EquippedCharacterID != 0 {
+		t.Fatal("saving a build changed or invalidated imported equipment")
 	}
 	modules, _, err = HigherPriorityReservations(dir, 10)
 	if err != nil {

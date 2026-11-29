@@ -38,7 +38,16 @@ func (s OptimizerService) excludesEquipped(ownerID, characterID int, includeEqui
 	return ownerID != 0 && ownerID != characterID && (s.protectOtherCharactersGear() || (!includeEquipped && characterID != 0))
 }
 
-func (s OptimizerService) prepareModuleCandidates(modules []nte.Module, profile scoring.Character, refs scoring.References, additional map[string][]nte.Stat, objectives []optimizer.ObjectiveGoal, requiredGeometry map[string]bool, includeEquipped bool) moduleCandidatePool {
+func (s OptimizerService) prepareModuleCandidates(modules []nte.Module, profile scoring.Character, refs scoring.References, additional map[string][]nte.Stat, objectives []optimizer.ObjectiveGoal, requiredGeometry map[string]bool, includeEquipped bool) (moduleCandidatePool, error) {
+	var projection equipmentSimulationCatalog
+	simulate := s.WeightOverrides != nil && s.WeightOverrides.SimulateModuleStats
+	if simulate {
+		var err error
+		projection, err = s.loadEquipmentSimulationCatalog()
+		if err != nil {
+			return moduleCandidatePool{}, err
+		}
+	}
 	pool := moduleCandidatePool{
 		eligible: make([]optimizer.Candidate, 0, len(modules)),
 		raw:      make([]optimizer.Candidate, 0, len(modules)),
@@ -63,6 +72,13 @@ func (s OptimizerService) prepareModuleCandidates(modules []nte.Module, profile 
 			pool.excludedEquipped++
 			continue
 		}
+		if simulate {
+			projected, err := projection.projectModule(module)
+			if err != nil {
+				return moduleCandidatePool{}, err
+			}
+			module = projected
+		}
 		score := scoring.Score(module, profile, refs)
 		searchScore := score
 		if len(objectives) > 0 {
@@ -86,7 +102,7 @@ func (s OptimizerService) prepareModuleCandidates(modules []nte.Module, profile 
 			pool.current = append(pool.current, candidate)
 		}
 	}
-	return pool
+	return pool, nil
 }
 
 func (s OptimizerService) selectModuleCandidates(pool moduleCandidatePool, config optimizerDataConfig, plan searchPlan, strictCapacity ...map[string]int) (candidateSelection, error) {

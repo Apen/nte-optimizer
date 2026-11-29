@@ -7,7 +7,7 @@ import type { Result } from '../types'
 
 const moduleColors = ['bg-slate-700', 'bg-red-500', 'bg-cyan-500', 'bg-emerald-500', 'bg-violet-500', 'bg-amber-500', 'bg-blue-500', 'bg-fuchsia-500']
 
-export function ConsoleGrid({ result }: { result: Result }) {
+export function ConsoleGrid({ result, reservations }: { result: Result; reservations?: ReadonlyMap<string, string> }) {
   const [hoveredModuleID, setHoveredModuleID] = useState<string>()
   const [pinnedModuleID, setPinnedModuleID] = useState<string>()
   const previewRef = useRef<HTMLDivElement>(null)
@@ -56,7 +56,7 @@ export function ConsoleGrid({ result }: { result: Result }) {
     <div className="relative mt-3 min-h-4">
       <p className="text-xs text-slate-500">{t('hover_grid_piece_hint')}</p>
       <div ref={previewRef} id="console-grid-module-preview" className="absolute left-0 top-full z-30 mt-2 w-[min(24rem,calc(100vw-2rem))] shadow-2xl" aria-live="polite">
-        {activeModule && <ModulePieceCard item={activeModule.module} title={t('module_label', { number: activeNumber })} meta={geometries[activeModule.module.geometry] || activeModule.module.geometry} className="border-slate-700 bg-slate-950" />}
+        {activeModule && <ModulePieceCard item={activeModule.module} title={t('module_label', { number: activeNumber })} meta={geometries[activeModule.module.geometry] || activeModule.module.geometry} reservedBy={reservations?.get(activeModule.module.local_id)} className="border-slate-700 bg-slate-950" />}
       </div>
     </div>
   </section>

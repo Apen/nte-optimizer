@@ -123,7 +123,10 @@ func runSyntheticMode(ctx context.Context, fixture syntheticModeFixture, mode st
 		}
 	}
 	service := OptimizerService{}
-	pool := service.prepareModuleCandidates(fixture.modules, fixture.profile, fixture.refs, nil, goals, nil, false)
+	pool, err := service.prepareModuleCandidates(fixture.modules, fixture.profile, fixture.refs, nil, goals, nil, false)
+	if err != nil {
+		return syntheticModeRun{}, err
+	}
 	config := optimizerDataConfig{}
 	config.Optimize.TopPerGeometry = 2
 	config.Optimize.TopPerSet = 2
@@ -459,7 +462,10 @@ func TestFastAndBetaMatchExhaustiveOracleOnSanitizedGeometryInventory(t *testing
 		"synthetic-b": {ID: "synthetic-b", InventorySetID: "synthetic-b"},
 	}}
 	service := OptimizerService{}
-	pool := service.prepareModuleCandidates(inventory.Modules, profile, refs, nil, nil, nil, true)
+	pool, err := service.prepareModuleCandidates(inventory.Modules, profile, refs, nil, nil, nil, true)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(pool.eligible) != 24 {
 		t.Fatalf("all-equipment fixture pool has %d modules, want 24", len(pool.eligible))
 	}

@@ -18,19 +18,20 @@ type Stat struct {
 }
 
 type Module struct {
-	LocalID             string     `json:"local_id"`
-	GameItemID          string     `json:"game_item_id,omitempty"`
-	Quality             string     `json:"quality"`
-	SetID               string     `json:"set_id"`
-	SetName             string     `json:"set_name"`
-	Geometry            string     `json:"geometry"`
-	Area                int        `json:"area"`
-	Level               int        `json:"level"`
-	MainStats           []Stat     `json:"main_stats"`
-	SubStats            []Stat     `json:"sub_stats"`
-	Locked              bool       `json:"locked,omitempty"`
-	EquippedCharacterID int        `json:"equipped_character_id,omitempty"`
-	EquippedPlacement   *Placement `json:"equipped_placement,omitempty"`
+	LocalID                string     `json:"local_id"`
+	GameItemID             string     `json:"game_item_id,omitempty"`
+	Quality                string     `json:"quality"`
+	SetID                  string     `json:"set_id"`
+	SetName                string     `json:"set_name"`
+	Geometry               string     `json:"geometry"`
+	Area                   int        `json:"area"`
+	Level                  int        `json:"level"`
+	SimulatedMainStatLevel int        `json:"simulated_main_stat_level,omitempty"`
+	MainStats              []Stat     `json:"main_stats"`
+	SubStats               []Stat     `json:"sub_stats"`
+	Locked                 bool       `json:"locked,omitempty"`
+	EquippedCharacterID    int        `json:"equipped_character_id,omitempty"`
+	EquippedPlacement      *Placement `json:"equipped_placement,omitempty"`
 }
 
 type Placement struct {
@@ -42,10 +43,14 @@ type Placement struct {
 // Positive levels preserve the imported values; intermediate unlock thresholds
 // have not been established and must not be inferred from this level-zero rule.
 func (m Module) ActiveSubStats() []Stat {
-	if m.Level == 0 {
+	if !m.subStatsActive() {
 		return nil
 	}
 	return m.SubStats
+}
+
+func (m Module) subStatsActive() bool {
+	return m.Level != 0 || m.SimulatedMainStatLevel > 0
 }
 
 // MarshalJSON exposes activation separately while preserving the raw substats
@@ -55,7 +60,7 @@ func (m Module) MarshalJSON() ([]byte, error) {
 	return json.Marshal(struct {
 		module
 		SubStatsActive bool `json:"sub_stats_active"`
-	}{module: module(m), SubStatsActive: m.Level != 0})
+	}{module: module(m), SubStatsActive: m.subStatsActive()})
 }
 
 type Cartridge struct {

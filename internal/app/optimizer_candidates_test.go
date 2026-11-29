@@ -23,7 +23,10 @@ func TestPrepareModuleCandidatesAppliesAvailabilityRules(t *testing.T) {
 		{Level: 20, LocalID: "other-character", Geometry: "H_2", EquippedCharacterID: 2},
 		{Level: 20, LocalID: "same-character", Geometry: "H_2", EquippedCharacterID: 1},
 	}
-	pool := service.prepareModuleCandidates(modules, scoring.Character{CharacterID: 1}, scoring.References{}, nil, nil, nil, false)
+	pool, err := service.prepareModuleCandidates(modules, scoring.Character{CharacterID: 1}, scoring.References{}, nil, nil, nil, false)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(pool.eligible) != 2 || pool.eligible[0].Module.LocalID != "available" || pool.eligible[1].Module.LocalID != "same-character" {
 		t.Fatalf("unexpected eligible candidates: %#v", pool.eligible)
 	}
@@ -144,7 +147,10 @@ func TestPrepareModuleCandidatesAddsObjectiveAndGeometryPriority(t *testing.T) {
 	profile := scoring.Character{BaseStats: map[string]float64{"CritBase": .5}}
 	goals := []optimizer.ObjectiveGoal{{PropertyID: "CritBase", Minimum: .75, Importance: 1}}
 	modules := []nte.Module{{Level: 20, LocalID: "plain", Geometry: "V_2"}, {Level: 20, LocalID: "required", Geometry: "H_2", SubStats: []nte.Stat{{PropertyID: "CritBase", Value: .1}}}}
-	pool := service.prepareModuleCandidates(modules, profile, scoring.References{}, nil, goals, map[string]bool{"H_2": true}, true)
+	pool, err := service.prepareModuleCandidates(modules, profile, scoring.References{}, nil, goals, map[string]bool{"H_2": true}, true)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(pool.eligible) != 2 || len(pool.selectionObjectives) != 1 {
 		t.Fatalf("unexpected pool: %#v", pool)
 	}
@@ -163,10 +169,13 @@ func TestBetaKeepsSpecialistsForStrictFloorAboveSoftTarget(t *testing.T) {
 	if len(strict) != 1 {
 		t.Fatalf("strict floor was not selected: %#v", strict)
 	}
-	prepared := (OptimizerService{}).prepareModuleCandidates(
+	prepared, err := (OptimizerService{}).prepareModuleCandidates(
 		[]nte.Module{{Level: 20, LocalID: "specialist", Geometry: "H_2", SubStats: []nte.Stat{{PropertyID: "UnbalIntensityBase", Value: 30}}}},
 		scoring.Character{BaseStats: baseline}, scoring.References{}, nil, []optimizer.ObjectiveGoal{goal}, nil, true,
 	)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(prepared.strictObjectives) != 1 || len(prepared.selectionObjectives) != 0 {
 		t.Fatalf("unexpected prepared objectives: %#v", prepared)
 	}
@@ -242,7 +251,10 @@ func TestEquipmentProtectionKeepsCurrentCharactersGear(t *testing.T) {
 		{LocalID: "other", EquippedCharacterID: 1004},
 		{LocalID: "free"},
 	}
-	pool := service.prepareModuleCandidates(modules, profile, scoring.References{}, nil, nil, nil, true)
+	pool, err := service.prepareModuleCandidates(modules, profile, scoring.References{}, nil, nil, nil, true)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(pool.eligible) != 2 || pool.eligible[0].Module.LocalID != "active" || pool.eligible[1].Module.LocalID != "free" || len(pool.current) != 1 || pool.excludedEquipped != 1 {
 		t.Fatalf("unexpected module pool: %+v", pool)
 	}

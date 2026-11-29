@@ -1,10 +1,52 @@
 package main
 
 import (
+	"bytes"
 	"encoding/binary"
 	"net"
+	"os"
+	"path/filepath"
 	"testing"
 )
+
+func TestReadSelectedPCAPNGFindsWiFiUDPFlow(t *testing.T) {
+	payload := []byte("synthetic Wi-Fi payload")
+	ethernet := udpFrame(t, "192.168.0.2", "198.51.100.1", 51000, 30031, payload)
+	binary.BigEndian.PutUint16(ethernet[16:18], uint16(len(ethernet)-14))
+	wifi := make([]byte, 26)
+	wifi[0], wifi[1] = 0x88, 0x02
+	wifi = append(wifi, 0xaa, 0xaa, 0x03, 0, 0, 0, 0x08, 0)
+	wifi = append(wifi, ethernet[14:]...)
+
+	block := func(kind uint32, body []byte) []byte {
+		size := uint32(12 + ((len(body) + 3) &^ 3))
+		data := make([]byte, size)
+		binary.LittleEndian.PutUint32(data, kind)
+		binary.LittleEndian.PutUint32(data[4:], size)
+		copy(data[8:], body)
+		binary.LittleEndian.PutUint32(data[size-4:], size)
+		return data
+	}
+	section := block(0x0a0d0d0a, []byte{0x4d, 0x3c, 0x2b, 0x1a, 1, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255})
+	intf := block(1, []byte{1, 0, 0, 0, 255, 255, 0, 0}) // Ethernet link type.
+	packet := make([]byte, 20)
+	binary.LittleEndian.PutUint32(packet[12:], uint32(len(wifi)))
+	binary.LittleEndian.PutUint32(packet[16:], uint32(len(wifi)))
+	capture := append(append(section, intf...), block(6, append(packet, wifi...))...)
+	path := filepath.Join(t.TempDir(), "wifi.pcapng")
+	if err := os.WriteFile(path, capture, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	packets, summary, err := readSelectedPCAPNG(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	key, selected, _ := selectPrimaryUDPFlow(packets, 30031)
+	if summary.SourcePackets != 1 || summary.SelectedPackets != 1 || key.dport != 30031 ||
+		len(selected) != 1 || !bytes.Equal(selected[0].data, payload) {
+		t.Fatalf("expected Wi-Fi UDP flow, got selection %+v, port %d and %d UDP packets", summary, key.dport, len(selected))
+	}
+}
 
 func TestSelectPrimaryUDPFlowFiltersNoiseAndChoosesLargest(t *testing.T) {
 	packets := []packet{

@@ -23,6 +23,7 @@ type WeightOverrides struct {
 	TeamAllies                 []TeamAlly                   `json:"team_allies,omitempty"`
 	ArcConditions              []ArcConditionSelection      `json:"arc_conditions,omitempty"`
 	SimulateCartridgeMainStats bool                         `json:"simulate_cartridge_main_stats,omitempty"`
+	SimulateModuleStats        bool                         `json:"simulate_module_stats,omitempty"`
 	MainStats                  []string                     `json:"main_stats"`
 	Weights                    map[string]float64           `json:"weights"`
 	Goals                      map[string]SavedGoalSettings `json:"goals,omitempty"`
@@ -395,7 +396,10 @@ func (s OptimizerService) optimizeTunedWithArc(ctx context.Context, inv nte.Inve
 		}
 	}
 	selectionStarted := time.Now()
-	pool := s.prepareModuleCandidates(inv.Modules, profile, refs, additional, objectives, requiredGeometry, includeEquipped)
+	pool, err := s.prepareModuleCandidates(inv.Modules, profile, refs, additional, objectives, requiredGeometry, includeEquipped)
+	if err != nil {
+		return OptimizationResult{}, err
+	}
 	candidates, excludedEquipped := pool.eligible, pool.excludedEquipped
 	selection, err := s.selectModuleCandidates(pool, cfg, plan, geometryModuleSlots(catalogs.grids.Definitions[profile.GridID], shapeCatalog, candidates))
 	if err != nil {

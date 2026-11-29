@@ -14,6 +14,7 @@ import { ImportPage } from './pages/import-page'
 import { CharactersPage } from './pages/characters-page'
 import { CharacterStatePage } from './pages/character-state-page'
 import { AccountBuffsPage } from './pages/account-buffs-page'
+import { savedBuildReservations } from './lib/build-reservations'
 import { ArcsPage, CartridgesPage, ModulesPage, ResourcesPage } from './pages/inventory-pages'
 import { errorMessage } from './lib/errors'
 import { ProfileAutosave, RequestScope } from './lib/profile-autosave'
@@ -60,6 +61,8 @@ export function App() {
   const [settingsOpen,setSettingsOpen]=useState(true)
   const [pinnedModules,setPinnedModules]=useState<string[]>([])
   const [excludeEquipped,setExcludeEquipped]=useState(false)
+  const [simulateModuleStats, setSimulateModuleStats] = useState(false)
+  const reservations = useMemo(() => savedBuildReservations(workspace.characters), [workspace.characters])
   const [excludedModules,setExcludedModules]=useState<string[]>([])
   const [page,setPage]=useState<Page>('characters')
   const [importSummary,setImportSummary]=useState<AccountImportSummary>({has_import:false,characters:0,modules:0,cartridges:0,weapons:0})
@@ -230,7 +233,7 @@ export function App() {
     }).catch(error=>{if(active)console.error('Failed to load target profile',error)})
     return()=>{active=false}
   },[profile,profileReload])
-  useEffect(() => { setResult(undefined) }, [profile, goals, maximums, tolerances, disabledGoals, strictGoals, strictMinimums, weights, goalDefinitions, pinnedModules, excludedModules, excludeEquipped])
+  useEffect(() => { setResult(undefined) }, [profile, goals, maximums, tolerances, disabledGoals, strictGoals, strictMinimums, weights, goalDefinitions, pinnedModules, excludedModules, excludeEquipped, simulateModuleStats])
   useEffect(() => { setSettingsOpen(!result) }, [result])
   useEffect(() => window.runtime.EventsOn('optimizer:progress',(value:SearchProgress)=>setProgress(value)),[])
   useEffect(()=>()=>{if(toastTimer.current)clearTimeout(toastTimer.current);void autosave.flushAll()},[])
@@ -246,14 +249,16 @@ export function App() {
         const stacks = confirmedArcStacks[arcConditionKey(option)]
         return stacks ? [{ character_id: option.character_id, fork_id: option.fork_id, trigger: option.trigger, stacks }] : []
       })
-      const value=await OptimizeFlexibleSelection(profile,false,locale,searchMode,tuned,pinnedModules,excludedModules,{...weights,simulate_cartridge_main_stats:true,team_allies:teamAllies,exclude_equipped:excludeEquipped,...(arcConditions.length ? {arc_conditions:arcConditions} : {})},selectedArcForkID)
+      const value=await OptimizeFlexibleSelection(profile,false,locale,searchMode,tuned,pinnedModules,excludedModules,{...weights,simulate_cartridge_main_stats:true,simulate_module_stats:simulateModuleStats,team_allies:teamAllies,exclude_equipped:excludeEquipped,...(arcConditions.length ? {arc_conditions:arcConditions} : {})},selectedArcForkID)
       if(requests.current(ticket))setResult(value)
     } catch(error) { if(!requests.current(ticket))return;setOptimizationError(errorMessage(error));setSettingsOpen(true);console.error('Optimization failed',error) } finally { if(requests.current(ticket)){try{const log=await LastOptimizationLog();if(requests.current(ticket))setOptimizationLog(log)}catch(error){console.error('Failed to load optimization log',error)}if(requests.current(ticket)){setRunning(false);setStopping(false)}} }
   }
   async function stop() { setStopping(true); await StopOptimization() }
   async function saveCharacterOrder(ids:number[]) { try{setWorkspace(await SetCharacterPriority(ids,locale))}catch(error){console.error('Failed to save character order',error)} }
   async function moveCharacter(characterID:number,direction:-1|1) { const ids=workspace.characters.map(character=>character.character_id),index=ids.indexOf(characterID),target=index+direction;if(index<0||target<0||target>=ids.length)return;[ids[index],ids[target]]=[ids[target],ids[index]];await saveCharacterOrder(ids) }
-  async function equipResult(build=result) { if(!build?.character)return;try{setWorkspace(await EquipBuildResult(build,locale))}catch(error){console.error('Failed to equip and save build',error)} }
+  async function saveResult(build: Result) {
+    setWorkspace(await EquipBuildResult(build, locale))
+  }
   function openCharacterBuild(id:number) { selectCharacter(id);setPage('builds');const character=workspace.characters.find(item=>item.character_id===id);setSavedBuildSelection(character?.build);if(character?.build)setProfile(character.build.profile_id) }
   useEffect(()=>{
     if(!savedBuildSelection||loadedProfile!==profile||savedBuildSelection.character_id!==selectedCharacter)return
@@ -269,7 +274,7 @@ export function App() {
   const selectCharacter=(id:number)=>{requests.invalidate();void StopOptimization();setRunning(false);setStopping(false);void autosave.flushAll();selectionTouched.current=true;setSelectedCharacter(id);setResult(undefined);setSavedBuildSelection(undefined);setPinnedModules([]);setExcludedModules([])}
   return <PresentationProvider catalog={presentation}><div className="app-shell">{update&&<UpdateDialog update={update} onClose={()=>setUpdate(undefined)}/>}<AppSidebar page={page} onPage={setPage} characters={workspace.characters} catalog={catalog} importSummary={importSummary} locale={locale} onLocaleChange={setLocale}/><main className="app-main">
     <MobileNavigation page={page} onPage={setPage} locale={locale} onLocaleChange={setLocale}/>
-    {page==='characters'?<CharactersPage characters={workspace.characters} selected={selectedCharacter} onSelect={selectCharacter} onMove={moveCharacter} onReorder={ids=>void saveCharacterOrder(ids)} onBuild={openCharacterBuild} onState={id=>{selectCharacter(id);setPage('character-state')}}/>:page==='character-state'?<CharacterStatePage characterID={selectedCharacter} locale={locale} onBack={()=>setPage('characters')}/>:page==='account-buffs'?<AccountBuffsPage locale={locale}/>:page==='cartridges'?<CartridgesPage items={catalog.cartridges} characters={workspace.characters}/>:page==='modules'?<ModulesPage items={catalog.modules} characters={workspace.characters}/>:page==='arcs'?<ArcsPage items={catalog.arcs}/>:page==='resources'?<ResourcesPage items={catalog.resources}/>:page==='import'?<ImportPage summary={importSummary} locale={locale} onImported={refreshImportedData}/>:<>
+    {page==='characters'?<CharactersPage characters={workspace.characters} selected={selectedCharacter} onSelect={selectCharacter} onMove={moveCharacter} onReorder={ids=>void saveCharacterOrder(ids)} onBuild={openCharacterBuild} onState={id=>{selectCharacter(id);setPage('character-state')}}/>:page==='character-state'?<CharacterStatePage characterID={selectedCharacter} locale={locale} onBack={()=>setPage('characters')}/>:page==='account-buffs'?<AccountBuffsPage locale={locale}/>:page==='cartridges'?<CartridgesPage items={catalog.cartridges} characters={workspace.characters} reservations={reservations.cartridges}/>:page==='modules'?<ModulesPage items={catalog.modules} characters={workspace.characters} reservations={reservations.modules}/>:page==='arcs'?<ArcsPage items={catalog.arcs}/>:page==='resources'?<ResourcesPage items={catalog.resources}/>:page==='import'?<ImportPage summary={importSummary} locale={locale} onImported={refreshImportedData}/>:<>
      <details className="settings-disclosure" open={settingsOpen} onToggle={event=>setSettingsOpen(event.currentTarget.open)}>
      <summary aria-expanded={settingsOpen}>
        <span className="settings-disclosure-context">
@@ -280,6 +285,10 @@ export function App() {
      </summary>
      <fieldset disabled={running||loadedProfile!==profile} className="configuration-panel mb-3">
       <div className="strategy-field">{workspace.characters.find(character=>character.character_id===selectedCharacter)&&<img className="strategy-character-image" src={`/game_ui/characters/${selectedCharacter}.png`} alt=""/>}<Field label={t('profile')}><select disabled={!compatibleProfiles.length} value={profile} onChange={e=>{setSavedBuildSelection(undefined);setProfile(e.target.value)}}>{compatibleProfiles.length?compatibleProfiles.map(item=><option key={item.id} value={item.id}>{item.name||item.id}</option>):<option>{t('no_profile')}</option>}</select></Field><Field label={t('arc')}><select disabled={!profile||!catalogLoaded} value={selectedArcForkID} onChange={event=>changeArc(event.target.value)}><option value="" disabled>{t('select_arc')}</option>{compatibleArcs.map(arc=><option key={arc.forkId} value={arc.forkId}>{arc.name||arc.forkId} · {t('level')} {arc.level}</option>)}<option value={noArcForkSelection}>{t('no_arc')}</option></select></Field><Field label={t('search_method')}><select value={searchMode} onChange={event=>{setSearchMode(event.target.value as 'fast'|'beta');setResult(undefined)}}><option value="fast">{t('search_fast')}</option><option value="beta">{t('search_beta')}</option></select></Field><Button className="strategy-search-button" disabled={!profile||!selectedArcForkID} onClick={optimize}><Play className="mr-2 size-4"/>{t('find_best_build')}</Button></div>
+      <label className="mt-3 flex items-center gap-2 text-sm text-slate-300">
+        <input type="checkbox" checked={simulateModuleStats} onChange={event => setSimulateModuleStats(event.target.checked)} />
+        {t('simulate_module_stats')}
+      </label>
       <TeamSelection activeID={selectedCharacter} characters={workspace.characters} arcs={catalog.arcs} allies={teamAllies} onChange={changeTeam}>
         {arcPreview?.scope === arcConditionScope && arcPreview.failed && <p className="mt-2 text-sm text-amber-200" role="status">{t('team_preview_failed')}</p>}
         <ArcConditions options={arcOptions} selected={confirmedArcStacks} characters={workspace.characters} onChange={(key, stacks) => {
@@ -294,7 +303,7 @@ export function App() {
      {optimizationError&&<div className="optimization-error" role="alert"><div><strong>{t('optimization_failed')}</strong><p>{optimizationError}</p></div>{optimizationLog?.status==='error'&&<OptimizationLogDialog log={optimizationLog}/>}</div>}
      {running&&<div className="search-stop-row"><Button variant="destructive" disabled={stopping} onClick={stop}><Square className="mr-2 size-4"/>{stopping?t('stop_loading'):t('stop_and_keep')}</Button></div>}
      {running&&<SearchStatus progress={progress}/>}
-     {result&&<ResultView result={result} savedBuild={savedBuildSelection} characters={workspace.characters} optimizationLog={optimizationLog} profileName={profiles.find(item=>item.id===result.profile_id)?.name || t('profile')} onEquip={equipResult} pinned={pinnedModules} excluded={excludedModules} onPin={togglePinned} onExclude={toggleExcluded} goals={goalDefinitions} disabledGoals={disabledGoals} mainStats={weights.main_stats}/>}
+     {result&&<ResultView result={result} savedBuild={savedBuildSelection} characters={workspace.characters} optimizationLog={optimizationLog} profileName={profiles.find(item=>item.id===result.profile_id)?.name || t('profile')} onSaveBuild={saveResult} reservations={reservations} pinned={pinnedModules} excluded={excludedModules} onPin={togglePinned} onExclude={toggleExcluded} goals={goalDefinitions} disabledGoals={disabledGoals} mainStats={weights.main_stats}/>}
     </>}
   </main>{saveToast&&<div className={`save-toast fixed bottom-6 right-6 z-[100] flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-semibold shadow-2xl shadow-black/50 ${saveToast.error?'border-rose-700 bg-rose-950/95 text-rose-100':'border-emerald-700 bg-emerald-950/95 text-emerald-100'}`} role={saveToast.error?'alert':'status'} aria-live={saveToast.error?'assertive':'polite'}>{saveToast.error?<CircleAlert className="size-5 text-rose-400" aria-hidden="true"/>:<CheckCircle2 className="size-5 text-emerald-400" aria-hidden="true"/>}<span>{saveToast.message}</span></div>}</div></PresentationProvider>
 }

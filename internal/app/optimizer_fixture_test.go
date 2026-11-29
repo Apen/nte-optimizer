@@ -67,7 +67,10 @@ func TestSanitizedInventoryCandidatePreparationAndSelection(t *testing.T) {
 	}
 	profile := scoring.Character{CharacterID: 41, Weights: map[string]float64{"CritBase": 1}}
 	refs := scoring.References{"CritBase": .064}
-	pool := service.prepareModuleCandidates(inventory.Modules, profile, refs, nil, nil, nil, false)
+	pool, err := service.prepareModuleCandidates(inventory.Modules, profile, refs, nil, nil, nil, false)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(pool.eligible) != 21 || len(pool.current) != 1 || pool.excludedEquipped != 2 {
 		t.Fatalf("unexpected sanitized candidate pool: eligible=%d current=%d excluded=%d", len(pool.eligible), len(pool.current), pool.excludedEquipped)
 	}
