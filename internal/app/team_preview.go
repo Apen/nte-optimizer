@@ -12,9 +12,10 @@ import (
 )
 
 type TeamPreview struct {
-	Applied       []TeamPreviewBonus   `json:"applied"`
-	Conditional   []TeamPreviewEffect  `json:"conditional"`
-	ArcConditions []ArcConditionOption `json:"arc_conditions,omitempty"`
+	Applied              []TeamPreviewBonus   `json:"applied"`
+	Conditional          []TeamPreviewEffect  `json:"conditional"`
+	ArcConditions        []ArcConditionOption `json:"arc_conditions,omitempty"`
+	ActiveArcProgression *Progression         `json:"active_arc_progression,omitempty"`
 }
 
 type TeamPreviewBonus struct {
@@ -100,6 +101,7 @@ func (s OptimizerService) PreviewTeam(projectDir, profileID, language, arcForkID
 	if arcs.option != nil {
 		weapon := arcs.weapons[arcs.option.ID]
 		activeArc = &weapon
+		preview.ActiveArcProgression = &Progression{Level: weapon.Level, Breakthrough: weapon.Breakthrough}
 	}
 	if scenario != nil {
 		evaluated, err := scenario.evaluate(activeArc)

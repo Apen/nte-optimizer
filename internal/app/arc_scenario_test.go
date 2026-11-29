@@ -217,7 +217,7 @@ func TestEquippedHitScopedArcBonusesApplyInBothDamagePreviews(t *testing.T) {
 		character: character, catalog: catalog,
 		buildArcBuffs: []taggedArcBuff{buff(.2, true), buff(.5, false)},
 	}
-	batch.setCurrent(&stats, []taggedArcBuff{buff(.1, true), buff(.4, false)})
+	batch.setCurrent(batch.character, &stats, []taggedArcBuff{buff(.1, true), buff(.4, false)})
 	report := batch.evaluate(stats)
 	for _, tc := range []struct {
 		name string

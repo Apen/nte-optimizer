@@ -1,5 +1,5 @@
 // Explicit bridge declarations share application DTOs until Wails generation is available.
-import type { AccountBuffPage, AccountImportSummary, BuildWorkspace as Workspace, CharacterGameSnapshot, EquipmentCatalog as Catalog, GoalTuning, LocalizationCatalog, OptimizationLog, Profile, ProfileSettings, Result, ScanLogEvent, TargetPreset, UpdateInfo } from '../../../src/types'
+import type { AccountBuffPage, AccountImportSummary, BuildWorkspace as Workspace, CharacterGameSnapshot, EquipmentCatalog as Catalog, GoalTuning, LocalizationCatalog, OptimizationLog, Profile, ProfileSettings, ProgressionSimulation, Result, ScanLogEvent, TargetPreset, UpdateInfo } from '../../../src/types'
 export function Profiles(): Promise<Profile[]>;
 export function SaveProfileStrategy(profileID:string,settings:ProfileSettings):Promise<ProfileSettings>;
 export function SaveProfileSettings(profileID:string,settings:ProfileSettings):Promise<ProfileSettings>;
@@ -19,7 +19,7 @@ export function OpenDownloadURL(url:string):Promise<void>;
 export function ScanAndImportAccount(language:string,seconds:number,retainCapture:boolean):Promise<AccountImportSummary>;
 export function RecoverAndScanAccount(language:string,seconds:number,retainCapture:boolean):Promise<AccountImportSummary>;
 export function LastScanLog():Promise<ScanLogEvent[]>;
-export function OptimizeFlexibleSelection(profileID:string,ignorePriority:boolean,language:string,mode:string,goals:Record<string,GoalTuning>,pinnedModuleIDs:string[],excludedModuleIDs:string[],weights:ProfileSettings & {exclude_equipped?:boolean;simulate_module_stats?:boolean;arc_conditions?:import('../../../src/types').ArcConditionSelection[]},arcForkID:string):Promise<Result>;
+export function OptimizeFlexibleSelection(profileID:string,ignorePriority:boolean,language:string,mode:string,goals:Record<string,GoalTuning>,pinnedModuleIDs:string[],excludedModuleIDs:string[],weights:ProfileSettings & {exclude_equipped?:boolean;simulate_module_stats?:boolean;progression?:ProgressionSimulation;arc_conditions?:import('../../../src/types').ArcConditionSelection[]},arcForkID:string):Promise<Result>;
 export function StopOptimization():Promise<boolean>;
 export function LastOptimizationLog():Promise<OptimizationLog>;
 export function AccountBuffs(language:string):Promise<AccountBuffPage>;

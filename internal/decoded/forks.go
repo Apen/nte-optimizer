@@ -92,6 +92,22 @@ func LoadForkCatalog(path string) (ForkCatalog, error) {
 	}
 	return c, nil
 }
+
+// HasProgression requires a complete panel entry or both components of the
+// calculated panel. Stats also accepts partial data for scanned Arc records.
+func (c ForkCatalog) HasProgression(weapon Weapon) bool {
+	definition, ok := c.Forks[weapon.ForkID]
+	if !ok {
+		return false
+	}
+	if len(definition.PanelByLevelStage[fmt.Sprintf("%d:%d", weapon.Level, weapon.Breakthrough)]) > 0 {
+		return true
+	}
+	level := definition.LevelStats[strconv.Itoa(weapon.Level)]
+	_, stagePresent := definition.BreakthroughStats[strconv.Itoa(weapon.Breakthrough)]
+	return len(level) > 0 && stagePresent
+}
+
 func (c ForkCatalog) Stats(weapon Weapon) (panel, permanent, conditional []nte.Stat, note string) {
 	definition, ok := c.Forks[weapon.ForkID]
 	if !ok {

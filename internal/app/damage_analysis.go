@@ -30,14 +30,16 @@ func (s OptimizerService) prepareDamageBatch(character *decoded.Character, curre
 	catalog, catalogErr := damage.ReadCatalog(datafiles.New(s.DataDir).Damage())
 	labels, labelsErr := ntelocale.LoadPresentation(s.DataDir, language)
 	batch := damageBatch{character: character, catalog: catalog, catalogErr: catalogErr, labels: labels, labelsErr: labelsErr}
-	batch.setCurrent(current, nil)
+	batch.setCurrent(character, current, nil)
 	return batch
 }
 
-func (batch *damageBatch) setCurrent(current *optimizer.StatSummary, tagged []taggedArcBuff) {
+func (batch *damageBatch) setCurrent(character *decoded.Character, current *optimizer.StatSummary, tagged []taggedArcBuff) {
 	if current != nil {
-		batch.currentBuffed = batch.calculate(*current, true, tagged).Build
-		batch.current = batch.calculate(*current, false, tagged).Build
+		scanned := *batch
+		scanned.character = character
+		batch.currentBuffed = scanned.calculate(*current, true, tagged).Build
+		batch.current = scanned.calculate(*current, false, tagged).Build
 	}
 }
 

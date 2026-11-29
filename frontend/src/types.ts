@@ -1,6 +1,6 @@
 export type Profile = { id: string; character_id:number; name: string; grid_id: string; preferred_sets?: { set_id:string; priority:number }[]; main_weights?: Record<string,number>; sub_weights?: Record<string,number>; main_stats?:string[]; weights?:Record<string,number>; arc_fork_id?:string; team_allies?:TeamAlly[]; saved_goals?:Record<string,{target:number;label?:string;percent?:boolean;custom?:boolean;minimum?:number;maximum?:number;tolerance:number;strict_minimum?:boolean;disabled?:boolean}>; caps?: Record<string,{soft_cap:number;hard_cap:number;after_soft_scale:number}>; console_trait?: {area:number;property_id:string;value_per_module:number} }
 export type SavedBuild = { character_id:number; profile_id:string; module_ids:string[]; cartridge_id?:string; arc_id?:string; stats?:Record<string,number>; updated_at:string }
-export type WorkspaceCharacter = { character_id:number; name:string; level:number; awaken_level:number; recorded_awakening_levels?:number[]; passive_references?:string[]; equipped_arc?:{name:string;level:number}; skills?:CharacterSkill[]; priority:number; build?:SavedBuild; team_gear?:{arc_id?:string;set_name?:string;set_pieces?:number;saved:boolean} }
+export type WorkspaceCharacter = { character_id:number; name:string; level:number; breakthrough_level?:number; awaken_level:number; recorded_awakening_levels?:number[]; passive_references?:string[]; equipped_arc?:{name:string;level:number}; skills?:CharacterSkill[]; priority:number; build?:SavedBuild; team_gear?:{arc_id?:string;set_name?:string;set_pieces?:number;saved:boolean} }
 export type BuildWorkspace = { characters:WorkspaceCharacter[] }
 export type TargetGoal = { property_id: string; label: string; minimum: number; maximum?: number; percent: boolean }
 export type TargetPreset = { name: string; goals: TargetGoal[] }
@@ -19,12 +19,15 @@ export type DamageGroup = { action_condition?: { exclusive_group: string; buff_i
 export type DamageAnalysis = { status:string; enemy:{level:number;resistance:number;approximation?:string}; build:DamageResult[]; current?:DamageResult[]; groups?:DamageGroup[]; missing_inputs?:string[]; catalog_source:string }
 export type GoalProgress = TargetGoal & { current: number; missing: number; progress: number; reached: boolean }
 export type TeamAlly = { character_id: number; arc_id?: string }
+export type Progression = { level: number; breakthrough: number }
+export type ProgressionSimulation = { character?: Progression; arc?: Progression }
 export type Result = {
   ally_buffs?: AllyBuffSummary[] | null
   buff_effects?: TeamPreview['conditional'] | null
   team_allies?: TeamAlly[]
   team_warnings?: string[]
   simulate_cartridge_main_stats?: boolean
+  progression?: ProgressionSimulation
   optimization_mode: string
   profile_id: string
   grid: { width: number; height: number; playable: Cell[] }
@@ -78,6 +81,7 @@ export type ArcConditionKey = { character_id: number; fork_id: string; trigger: 
 export type ArcConditionOption = ArcConditionKey & { arc_name: string; max_stacks: number }
 export type ArcConditionSelection = ArcConditionKey & { stacks: number }
 export type TeamPreview = {
+  active_arc_progression?: Progression
   applied: { rule_id: string; source_ids: number[]; stat: Stat }[]
   conditional: { kind: 'skill' | 'arc' | 'set'; id: string; character_id: number; detail: string; trigger: string; star?: number; pieces?: number; source_ids?: number[]; non_stacking?: boolean; duration_seconds?: number; rotation_action?: string; bonus?: Stat; included?: boolean; projected_stats?: Stat[]; source_names?: string[]; equipment_name?: string; damage_tags?: string[]; damage_tags_any?: string[] }[]
   arc_conditions?: ArcConditionOption[]

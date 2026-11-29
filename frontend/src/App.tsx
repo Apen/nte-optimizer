@@ -1,6 +1,7 @@
 import { TeamSelection, teamArcKey } from './components/team-selection'
 import { ArcConditions, arcConditionKey } from './components/arc-conditions'
 import { ResultView } from './components/build-results'
+import { ProgressionInputs } from './components/progression-inputs'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Ban, CheckCircle2, CircleAlert, ChevronDown, LockKeyhole, Play, Square, X } from 'lucide-react'
 import { AccountImportStatus, BuildWorkspace, CheckForUpdate, EquipmentCatalog, EquipBuildResult, LastOptimizationLog, Localization, OptimizeFlexibleSelection, PreviewTeam, Profiles, ResetProfileStrategy, SaveProfileSettings, SavedBuildResult, SetCharacterPriority, StopOptimization, Target } from '../wailsjs/go/main/DesktopApp'
@@ -19,7 +20,7 @@ import { ArcsPage, CartridgesPage, ModulesPage, ResourcesPage } from './pages/in
 import { errorMessage } from './lib/errors'
 import { ProfileAutosave, RequestScope } from './lib/profile-autosave'
 import { PresentationProvider } from './presentation'
-import type { AccountImportSummary, ArcConditionOption, BuildWorkspace as Workspace, EquipmentCatalog as Catalog, InventoryArc, LocalizationCatalog, OptimizationLog, Profile, Result, SavedBuild, SearchProgress, TargetGoal, TargetPreset, TeamAlly } from './types'
+import type { AccountImportSummary, ArcConditionOption, BuildWorkspace as Workspace, EquipmentCatalog as Catalog, InventoryArc, LocalizationCatalog, OptimizationLog, Profile, Progression, Result, SavedBuild, SearchProgress, TargetGoal, TargetPreset, TeamAlly } from './types'
 import { applyLocalization, currentIntlLocale, initialLocale, setActiveLocale, t, type Locale } from './i18n'
 
 const unavailableObjectiveProperties = new Set([
@@ -32,6 +33,11 @@ const noArcForkSelection = '__none__'
 type ProfileDraft = [Record<string,number>,Record<string,number>,Record<string,number>,string[],string[],Record<string,number>,TargetGoal[],{main_stats:string[];weights:Record<string,number>},string,TeamAlly[]]
 
 function displayGoal(goal:TargetGoal) { return goal.percent ? goal.minimum*100 : goal.minimum }
+
+function validProgression(value?: Progression) {
+  return !value || (Number.isSafeInteger(value.level) && value.level > 0 &&
+    Number.isSafeInteger(value.breakthrough) && value.breakthrough >= 0)
+}
 
 export function App() {
   const [profiles,setProfiles]=useState<Profile[]>([])
@@ -62,6 +68,8 @@ export function App() {
   const [pinnedModules,setPinnedModules]=useState<string[]>([])
   const [excludeEquipped,setExcludeEquipped]=useState(false)
   const [simulateModuleStats, setSimulateModuleStats] = useState(false)
+  const [characterProgressionDraft, setCharacterProgressionDraft] = useState<{ profile: string; value: Progression }>()
+  const [arcProgressionDraft, setArcProgressionDraft] = useState<{ scope: string; value: Progression }>()
   const reservations = useMemo(() => savedBuildReservations(workspace.characters), [workspace.characters])
   const [excludedModules,setExcludedModules]=useState<string[]>([])
   const [page,setPage]=useState<Page>('characters')
@@ -96,10 +104,16 @@ export function App() {
   },[catalog.arcs,selectedCharacter,teamAllies,workspace.characters])
   const savedArcForkID=selectedProfile?.arc_fork_id||''
   const selectedArcForkID=savedArcForkID===noArcForkSelection||compatibleArcs.some(arc=>arc.forkId===savedArcForkID)?savedArcForkID:catalogLoaded&&compatibleArcs.length===0?noArcForkSelection:''
+  const scannedCharacter = workspace.characters.find(character => character.character_id === selectedCharacter)
+  const selectedArc = compatibleArcs.find(arc => arc.forkId === selectedArcForkID)
+  const characterProgression = characterProgressionDraft?.profile === profile ? characterProgressionDraft.value : undefined
   const arcConditionScope = JSON.stringify([profile, selectedArcForkID, teamAllies.map(ally =>
     [ally.character_id, workspace.characters.find(character => character.character_id === ally.character_id)?.team_gear?.arc_id],
   )])
-  const [arcPreview, setArcPreview] = useState<{ scope: string; options: ArcConditionOption[]; failed?: boolean }>()
+  const [arcPreview, setArcPreview] = useState<{ scope: string; options: ArcConditionOption[]; activeArcProgression?: Progression; failed?: boolean }>()
+  const scannedArcProgression = selectedArc && arcPreview?.scope === arcConditionScope ? arcPreview.activeArcProgression : undefined
+  const arcProgression = scannedArcProgression && arcProgressionDraft?.scope === arcConditionScope ? arcProgressionDraft.value : undefined
+  const progressionValid = validProgression(characterProgression) && validProgression(arcProgression)
   const [arcSelection, setArcSelection] = useState<{ scope: string; stacks: Record<string, number> }>()
   const arcOptions = arcPreview?.scope === arcConditionScope ? arcPreview.options : []
   const confirmedArcStacks = arcSelection?.scope === arcConditionScope ? arcSelection.stacks : {}
@@ -107,7 +121,7 @@ export function App() {
     if (page !== 'builds' || !profile || !catalogLoaded || loadedProfile !== profile) return
     let active = true
     PreviewTeam(profile, locale, selectedArcForkID, teamAllies).then(preview => {
-      if (active) setArcPreview({ scope: arcConditionScope, options: preview.arc_conditions ?? [] })
+      if (active) setArcPreview({ scope: arcConditionScope, options: preview.arc_conditions ?? [], activeArcProgression: preview.active_arc_progression })
     }).catch(error => {
       if (!active) return
       setArcPreview({ scope: arcConditionScope, options: [], failed: true })
@@ -172,6 +186,7 @@ export function App() {
   }
   const changeArc=(arcForkID:string)=>{
     autosave.cancel(profile)
+    setArcProgressionDraft(undefined)
     setProfiles(items=>items.map(item=>item.id===profile?{...item,arc_fork_id:arcForkID}:item))
     setResult(undefined)
     void persistSettings(goals,maximums,tolerances,disabledGoals,strictGoals,strictMinimums,goalDefinitions,weights,arcForkID)
@@ -233,12 +248,13 @@ export function App() {
     }).catch(error=>{if(active)console.error('Failed to load target profile',error)})
     return()=>{active=false}
   },[profile,profileReload])
-  useEffect(() => { setResult(undefined) }, [profile, goals, maximums, tolerances, disabledGoals, strictGoals, strictMinimums, weights, goalDefinitions, pinnedModules, excludedModules, excludeEquipped, simulateModuleStats])
+  useEffect(() => { setResult(undefined) }, [profile, goals, maximums, tolerances, disabledGoals, strictGoals, strictMinimums, weights, goalDefinitions, pinnedModules, excludedModules, excludeEquipped, simulateModuleStats, characterProgression, arcProgression])
   useEffect(() => { setSettingsOpen(!result) }, [result])
   useEffect(() => window.runtime.EventsOn('optimizer:progress',(value:SearchProgress)=>setProgress(value)),[])
   useEffect(()=>()=>{if(toastTimer.current)clearTimeout(toastTimer.current);void autosave.flushAll()},[])
 
   async function optimize() {
+    if (!progressionValid) return
     const ticket=requests.begin()
     setRunning(true); setStopping(false); setResult(undefined); setSavedBuildSelection(undefined); setOptimizationError(''); setOptimizationLog(undefined); setProgress({visited:0,total:0,elapsed_ms:0,candidates:0,workers:0})
     try {
@@ -249,7 +265,11 @@ export function App() {
         const stacks = confirmedArcStacks[arcConditionKey(option)]
         return stacks ? [{ character_id: option.character_id, fork_id: option.fork_id, trigger: option.trigger, stacks }] : []
       })
-      const value=await OptimizeFlexibleSelection(profile,false,locale,searchMode,tuned,pinnedModules,excludedModules,{...weights,simulate_cartridge_main_stats:true,simulate_module_stats:simulateModuleStats,team_allies:teamAllies,exclude_equipped:excludeEquipped,...(arcConditions.length ? {arc_conditions:arcConditions} : {})},selectedArcForkID)
+      const progression = {
+        ...(characterProgression ? { character: characterProgression } : {}),
+        ...(arcProgression ? { arc: arcProgression } : {}),
+      }
+      const value=await OptimizeFlexibleSelection(profile,false,locale,searchMode,tuned,pinnedModules,excludedModules,{...weights,simulate_cartridge_main_stats:true,simulate_module_stats:simulateModuleStats,team_allies:teamAllies,exclude_equipped:excludeEquipped,...(characterProgression || arcProgression ? { progression } : {}),...(arcConditions.length ? {arc_conditions:arcConditions} : {})},selectedArcForkID)
       if(requests.current(ticket))setResult(value)
     } catch(error) { if(!requests.current(ticket))return;setOptimizationError(errorMessage(error));setSettingsOpen(true);console.error('Optimization failed',error) } finally { if(requests.current(ticket)){try{const log=await LastOptimizationLog();if(requests.current(ticket))setOptimizationLog(log)}catch(error){console.error('Failed to load optimization log',error)}if(requests.current(ticket)){setRunning(false);setStopping(false)}} }
   }
@@ -267,11 +287,11 @@ export function App() {
     SavedBuildResult(selectedCharacter).then(value=>{if(active&&requests.current(ticket))setResult(value)}).catch(error=>{if(active&&requests.current(ticket)){setSavedBuildSelection(undefined);console.error('Failed to load saved build',error)}})
     return()=>{active=false}
   },[savedBuildSelection,loadedProfile,profile,selectedCharacter])
-  async function refreshImportedData(summary:AccountImportSummary) { requests.invalidate();void StopOptimization();setRunning(false); const [nextWorkspace,nextCatalog]=await Promise.all([BuildWorkspace(locale),EquipmentCatalog(locale)]);setWorkspace(nextWorkspace);setCatalog(nextCatalog);setCatalogLoaded(true);setImportSummary(summary);setResult(undefined);setSavedBuildSelection(undefined) }
+  async function refreshImportedData(summary:AccountImportSummary) { requests.invalidate();void StopOptimization();setRunning(false); const [nextWorkspace,nextCatalog]=await Promise.all([BuildWorkspace(locale),EquipmentCatalog(locale)]);setWorkspace(nextWorkspace);setCatalog(nextCatalog);setCatalogLoaded(true);setImportSummary(summary);setResult(undefined);setSavedBuildSelection(undefined);setCharacterProgressionDraft(undefined);setArcProgressionDraft(undefined) }
 
   const togglePinned=(id:string)=>{setExcludedModules(items=>items.filter(item=>item!==id));setPinnedModules(items=>items.includes(id)?items.filter(item=>item!==id):[...items,id])}
   const toggleExcluded=(id:string)=>{setPinnedModules(items=>items.filter(item=>item!==id));setExcludedModules(items=>items.includes(id)?items.filter(item=>item!==id):[...items,id])}
-  const selectCharacter=(id:number)=>{requests.invalidate();void StopOptimization();setRunning(false);setStopping(false);void autosave.flushAll();selectionTouched.current=true;setSelectedCharacter(id);setResult(undefined);setSavedBuildSelection(undefined);setPinnedModules([]);setExcludedModules([])}
+  const selectCharacter=(id:number)=>{requests.invalidate();void StopOptimization();setRunning(false);setStopping(false);void autosave.flushAll();selectionTouched.current=true;setSelectedCharacter(id);setResult(undefined);setSavedBuildSelection(undefined);setPinnedModules([]);setExcludedModules([]);setCharacterProgressionDraft(undefined);setArcProgressionDraft(undefined)}
   return <PresentationProvider catalog={presentation}><div className="app-shell">{update&&<UpdateDialog update={update} onClose={()=>setUpdate(undefined)}/>}<AppSidebar page={page} onPage={setPage} characters={workspace.characters} catalog={catalog} importSummary={importSummary} locale={locale} onLocaleChange={setLocale}/><main className="app-main">
     <MobileNavigation page={page} onPage={setPage} locale={locale} onLocaleChange={setLocale}/>
     {page==='characters'?<CharactersPage characters={workspace.characters} selected={selectedCharacter} onSelect={selectCharacter} onMove={moveCharacter} onReorder={ids=>void saveCharacterOrder(ids)} onBuild={openCharacterBuild} onState={id=>{selectCharacter(id);setPage('character-state')}}/>:page==='character-state'?<CharacterStatePage characterID={selectedCharacter} locale={locale} onBack={()=>setPage('characters')}/>:page==='account-buffs'?<AccountBuffsPage locale={locale}/>:page==='cartridges'?<CartridgesPage items={catalog.cartridges} characters={workspace.characters} reservations={reservations.cartridges}/>:page==='modules'?<ModulesPage items={catalog.modules} characters={workspace.characters} reservations={reservations.modules}/>:page==='arcs'?<ArcsPage items={catalog.arcs}/>:page==='resources'?<ResourcesPage items={catalog.resources}/>:page==='import'?<ImportPage summary={importSummary} locale={locale} onImported={refreshImportedData}/>:<>
@@ -284,7 +304,15 @@ export function App() {
        <span className="settings-disclosure-action"><span>{settingsOpen?t('collapse_settings'):t('edit_settings')}</span><ChevronDown aria-hidden="true" className="size-4" /></span>
      </summary>
      <fieldset disabled={running||loadedProfile!==profile} className="configuration-panel mb-3">
-      <div className="strategy-field">{workspace.characters.find(character=>character.character_id===selectedCharacter)&&<img className="strategy-character-image" src={`/game_ui/characters/${selectedCharacter}.png`} alt=""/>}<Field label={t('profile')}><select disabled={!compatibleProfiles.length} value={profile} onChange={e=>{setSavedBuildSelection(undefined);setProfile(e.target.value)}}>{compatibleProfiles.length?compatibleProfiles.map(item=><option key={item.id} value={item.id}>{item.name||item.id}</option>):<option>{t('no_profile')}</option>}</select></Field><Field label={t('arc')}><select disabled={!profile||!catalogLoaded} value={selectedArcForkID} onChange={event=>changeArc(event.target.value)}><option value="" disabled>{t('select_arc')}</option>{compatibleArcs.map(arc=><option key={arc.forkId} value={arc.forkId}>{arc.name||arc.forkId} · {t('level')} {arc.level}</option>)}<option value={noArcForkSelection}>{t('no_arc')}</option></select></Field><Field label={t('search_method')}><select value={searchMode} onChange={event=>{setSearchMode(event.target.value as 'fast'|'beta');setResult(undefined)}}><option value="fast">{t('search_fast')}</option><option value="beta">{t('search_beta')}</option></select></Field><Button className="strategy-search-button" disabled={!profile||!selectedArcForkID} onClick={optimize}><Play className="mr-2 size-4"/>{t('find_best_build')}</Button></div>
+      <div className="strategy-field">{workspace.characters.find(character=>character.character_id===selectedCharacter)&&<img className="strategy-character-image" src={`/game_ui/characters/${selectedCharacter}.png`} alt=""/>}<Field label={t('profile')}><select disabled={!compatibleProfiles.length} value={profile} onChange={e=>{setSavedBuildSelection(undefined);setProfile(e.target.value)}}>{compatibleProfiles.length?compatibleProfiles.map(item=><option key={item.id} value={item.id}>{item.name||item.id}</option>):<option>{t('no_profile')}</option>}</select></Field><Field label={t('arc')}><select disabled={!profile||!catalogLoaded} value={selectedArcForkID} onChange={event=>changeArc(event.target.value)}><option value="" disabled>{t('select_arc')}</option>{compatibleArcs.map(arc=><option key={arc.forkId} value={arc.forkId}>{arc.name||arc.forkId} · {t('level')} {arc.forkId === selectedArcForkID ? scannedArcProgression?.level ?? arc.level : arc.level}</option>)}<option value={noArcForkSelection}>{t('no_arc')}</option></select></Field><Field label={t('search_method')}><select value={searchMode} onChange={event=>{setSearchMode(event.target.value as 'fast'|'beta');setResult(undefined)}}><option value="fast">{t('search_fast')}</option><option value="beta">{t('search_beta')}</option></select></Field><Button className="strategy-search-button" disabled={!profile||!selectedArcForkID||!progressionValid} onClick={optimize}><Play className="mr-2 size-4"/>{t('find_best_build')}</Button></div>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        {scannedCharacter && scannedCharacter.breakthrough_level !== undefined &&
+          <ProgressionInputs label={t('character_progression')} scanned={{ level: scannedCharacter.level, breakthrough: scannedCharacter.breakthrough_level }}
+            value={characterProgression} onChange={value => setCharacterProgressionDraft(value ? { profile, value } : undefined)} />}
+        {scannedArcProgression &&
+          <ProgressionInputs label={t('arc_progression')} scanned={scannedArcProgression}
+            value={arcProgression} onChange={value => setArcProgressionDraft(value ? { scope: arcConditionScope, value } : undefined)} />}
+      </div>
       <label className="mt-3 flex items-center gap-2 text-sm text-slate-300">
         <input type="checkbox" checked={simulateModuleStats} onChange={event => setSimulateModuleStats(event.target.checked)} />
         {t('simulate_module_stats')}

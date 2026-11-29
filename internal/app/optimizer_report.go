@@ -19,10 +19,13 @@ type optimizationReportInput struct {
 	language           string
 	plan               searchPlan
 	profile            scoring.Character
+	currentProfile     scoring.Character
 	refs               scoring.References
 	setCatalog         optimizer.SetCatalog
 	displayCatalog     ntelocale.Catalog
 	currentCharacter   *decoded.Character
+	buildCharacter     *decoded.Character
+	progression        ProgressionSimulation
 	selectedWeapon     *decoded.Weapon
 	weaponNote         string
 	additional         map[string][]nte.Stat
@@ -72,11 +75,18 @@ func (s OptimizerService) buildOptimizationResult(input optimizationReportInput)
 	if input.currentInventory != nil {
 		currentInventory = *input.currentInventory
 	}
-	currentStats := buildCurrentEquipmentStats(currentInventory, input.profile, input.setCatalog, currentAdditional, input.teamEffects)
+	currentStats := buildCurrentEquipmentStats(currentInventory, input.currentProfile, input.setCatalog, currentAdditional, input.teamEffects)
+	if currentStats == nil && input.currentCharacter != nil && (input.progression.Character != nil || input.progression.Arc != nil) {
+		scanned := optimizer.BuildStatSummary(input.currentProfile, nil, nil, optimizer.SetDefinition{}, 0, currentAdditional)
+		if input.teamEffects != nil {
+			projectTeamBuffs(&scanned, input.teamEffects, optimizer.SetDefinition{}, 0)
+		}
+		currentStats = &scanned
+	}
 	goals, currentGoals, conditionalGoals, currentConditionalGoals := compareBuildGoals(input.buildTarget, stats, currentStats)
-	damageBatch := s.prepareDamageBatch(input.currentCharacter, nil, input.language)
+	damageBatch := s.prepareDamageBatch(input.buildCharacter, nil, input.language)
 	damageBatch.buildArcBuffs = input.buildArcScenario.tagged
-	damageBatch.setCurrent(currentStats, input.currentArcScenario.tagged)
+	damageBatch.setCurrent(input.currentCharacter, currentStats, input.currentArcScenario.tagged)
 	alternatives := s.buildAlternatives(input.solution.Alternatives, alternativeBuildContext{
 		teamEffects:    input.teamEffects,
 		arcEffects:     input.buildArcScenario.rows,
@@ -95,10 +105,13 @@ func (s OptimizerService) buildOptimizationResult(input optimizationReportInput)
 		TimeoutSeconds: input.timeoutSeconds, Grid: input.grid, Solution: input.solution, Modules: optimizedModules,
 		Cartridge: selectedCartridge, CartridgeBreakdown: cartridgeBreakdown, Stats: stats, Set: displaySetDefinition,
 		Target: input.buildTarget, Goals: goals,
-		Character: input.currentCharacter, Weapon: input.selectedWeapon, WeaponConditionalNote: input.weaponNote, ExcludedEquipped: input.excludedEquipped,
+		Character: input.buildCharacter, Weapon: input.selectedWeapon, WeaponConditionalNote: input.weaponNote, ExcludedEquipped: input.excludedEquipped,
 		CurrentStats: currentStats, CurrentGoals: currentGoals,
 		ConditionalGoals: conditionalGoals, CurrentConditionalGoals: currentConditionalGoals,
 		Alternatives: alternatives, Damage: damageAnalysis, IncludeEquipped: input.includeEquipped,
+	}
+	if input.progression.Character != nil || input.progression.Arc != nil {
+		result.Progression = &input.progression
 	}
 	if selectedCartridge != nil {
 		result.CartridgeEquippedCharacterName = input.characterNames[selectedCartridge.EquippedCharacterID]

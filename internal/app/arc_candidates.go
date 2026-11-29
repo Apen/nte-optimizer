@@ -95,7 +95,15 @@ func (s OptimizerService) prepareArcSelection(state *decoded.State, profile scor
 	if err != nil {
 		return arcCandidateSet{}, fmt.Errorf("load Arc names: %w", err)
 	}
-	panel, permanent, conditional, note := forkCatalog.Stats(*weapon)
+	selected := *weapon
+	if progression := s.simulatedProgression().Arc; progression != nil {
+		selected.Level = progression.Level
+		selected.Breakthrough = progression.Breakthrough
+		if !forkCatalog.HasProgression(selected) {
+			return arcCandidateSet{}, invalidArcProgression(fmt.Errorf("game/equipment/arcs.json: missing progression for Arc %q at level %d, breakthrough %d", selected.ForkID, selected.Level, selected.Breakthrough))
+		}
+	}
+	panel, permanent, conditional, note := forkCatalog.Stats(selected)
 	additional := cloneStatSources(base)
 	additional["weapon"] = panel
 	additional["weapon_permanent"] = permanent
@@ -103,12 +111,10 @@ func (s OptimizerService) prepareArcSelection(state *decoded.State, profile scor
 	allAlwaysOn := append(append([]nte.Stat(nil), panel...), permanent...)
 	mainScore := scoring.ScoreStatsDetailed(allAlwaysOn, nil, profile, refs).Total
 	subScore := scoring.ScoreStatsDetailed(nil, allAlwaysOn, profile, refs).Total
-	selected := *weapon
-	weapon = &selected
-	weapon.Name = cleanArcName(localizedNames.ItemName(weapon.ForkID, weapon.Name))
-	id := weapon.ID.Key()
+	selected.Name = cleanArcName(localizedNames.ItemName(selected.ForkID, selected.Name))
+	id := selected.ID.Key()
 	result.option = &optimizer.ArcOption{ID: id, Additional: additional, Score: max(mainScore, subScore) * scoreScale}
-	result.weapons[id] = *weapon
+	result.weapons[id] = selected
 	result.notes[id] = note
 	result.additional[id] = additional
 	return result, nil

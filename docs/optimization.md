@@ -325,3 +325,18 @@ already present in the imported record. The search and build projections use
 those stats, while the equipped build comparison keeps the stats from the
 scan. Module cards label the projected and current levels. API callers opt in
 with `simulate_module_stats` in the weight overrides.
+
+## Character and Arc progression simulation
+
+Character and Arc progression can be set independently for a search. The
+character level and ascension pair must exist in
+`data/game/characters/base_stats.json`. The Arc keeps its owned copy and
+upgrade rank. Its projected panel uses an exact entry or the requested level
+and ascension components in `data/game/equipment/arcs.json`. The Arc catalog has
+component values and does not encode every level cap by ascension tier.
+
+The projected panel feeds the build search, goals, stats, and damage. The
+in-game comparison uses the scanned levels, ascension tiers, and equipment,
+including for level-dependent damage. Saved results retain the progression
+used for the build. API callers can use `progression.character` and
+`progression.arc` in the weight overrides, each with `level` and `breakthrough`.

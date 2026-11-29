@@ -24,6 +24,7 @@ type WeightOverrides struct {
 	ArcConditions              []ArcConditionSelection      `json:"arc_conditions,omitempty"`
 	SimulateCartridgeMainStats bool                         `json:"simulate_cartridge_main_stats,omitempty"`
 	SimulateModuleStats        bool                         `json:"simulate_module_stats,omitempty"`
+	Progression                *ProgressionSimulation       `json:"progression,omitempty"`
 	MainStats                  []string                     `json:"main_stats"`
 	Weights                    map[string]float64           `json:"weights"`
 	Goals                      map[string]SavedGoalSettings `json:"goals,omitempty"`
@@ -105,6 +106,7 @@ type OptimizationResult struct {
 	TeamAllies                     []TeamAlly                `json:"team_allies,omitempty"`
 	TeamWarnings                   []string                  `json:"team_warnings,omitempty"`
 	SimulateCartridgeMainStats     bool                      `json:"simulate_cartridge_main_stats,omitempty"`
+	Progression                    *ProgressionSimulation    `json:"progression,omitempty"`
 	PhaseMS                        map[string]int64          `json:"phase_ms,omitempty"`
 	SchemaVersion                  int                       `json:"schema_version"`
 	ProfileID                      string                    `json:"profile_id"`
@@ -302,6 +304,21 @@ func (s OptimizerService) optimizeTunedWithArc(ctx context.Context, inv nte.Inve
 	if err != nil {
 		return OptimizationResult{}, err
 	}
+	if currentCharacter != nil {
+		profile.BaseStats, err = s.requiredCharacterBaseStats(currentCharacter.CharacterID, currentCharacter.Level, currentCharacter.BreakthroughLevel)
+		if err != nil {
+			return OptimizationResult{}, err
+		}
+	}
+	currentProfile := profile
+	buildCharacter := currentCharacter
+	progression := s.simulatedProgression()
+	if progression.Character != nil {
+		buildCharacter, profile.BaseStats, err = s.projectCharacterProgression(currentCharacter, *progression.Character)
+		if err != nil {
+			return OptimizationResult{}, err
+		}
+	}
 	scenario, err := s.prepareTeam(inv, state, profile.CharacterID, currentWeapon)
 	if err != nil {
 		return OptimizationResult{}, err
@@ -313,6 +330,9 @@ func (s OptimizerService) optimizeTunedWithArc(ctx context.Context, inv nte.Inve
 	arcs, err := s.prepareArcSelection(state, profile, currentWeapon, currentAdditional, arcForkID, language, arcScoreScale, refs)
 	if err != nil {
 		return OptimizationResult{}, err
+	}
+	if progression.Arc != nil && arcs.option == nil {
+		return OptimizationResult{}, invalidArcProgression(fmt.Errorf("Arc progression simulation requires a selected owned Arc"))
 	}
 	additional := arcs.additional[""]
 	var arcOption *optimizer.ArcOption
@@ -369,13 +389,6 @@ func (s OptimizerService) optimizeTunedWithArc(ctx context.Context, inv nte.Inve
 		if err != nil {
 			return OptimizationResult{}, err
 		}
-	}
-	if currentCharacter != nil {
-		baseStats, err := s.requiredCharacterBaseStats(currentCharacter.CharacterID, currentCharacter.Level, currentCharacter.BreakthroughLevel)
-		if err != nil {
-			return OptimizationResult{}, err
-		}
-		profile.BaseStats = baseStats
 	}
 	var buildTarget *target.BuildTarget
 	if loaded, readErr := s.Target(profileID); readErr == nil {
@@ -474,7 +487,8 @@ func (s OptimizerService) optimizeTunedWithArc(ctx context.Context, inv nte.Inve
 		currentArcScenario: currentArcScenario,
 		currentInventory:   &actualInventory,
 		inventory:          inv, profileID: profileID, language: language, plan: plan, profile: profile, refs: refs,
-		setCatalog: setCatalog, displayCatalog: displayCatalog, currentCharacter: currentCharacter, selectedWeapon: selectedWeaponPtr,
+		setCatalog: setCatalog, displayCatalog: displayCatalog, currentCharacter: currentCharacter, buildCharacter: buildCharacter,
+		currentProfile: currentProfile, selectedWeapon: selectedWeaponPtr, progression: progression,
 		weaponNote: arcs.notes[execution.solution.SelectedWeaponID], additional: selectedAdditional, currentAdditional: currentAdditional,
 		arcWeapons: arcs.weapons, arcNotes: arcs.notes, arcAdditional: arcs.additional, characterNames: characterNames, buildTarget: buildTarget,
 		objectives: objectives, candidates: candidates, selected: selected, solution: execution.solution,

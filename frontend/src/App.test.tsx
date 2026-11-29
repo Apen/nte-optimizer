@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { App } from './App'
 import type { InventoryArc, TeamAlly, WorkspaceCharacter } from './types'
@@ -8,10 +8,12 @@ const api = vi.hoisted(() => ({
 }))
 vi.mock('../wailsjs/go/main/DesktopApp', () => ({
   Profiles: async () => [1036, 1004].map(id => ({ id: `p${id}`, character_id: id, name: `P${id}`, main_stats: [], weights: { CritBase: 1 }, team_allies: api.teams.get(`p${id}`) })),
-  BuildWorkspace: async () => ({ characters: [1036, 1004].map(id => ({ character_id: id, name: `C${id}`, level: 80, awaken_level: 0, priority: 1 })) }),
+  BuildWorkspace: async () => ({ characters: [1036, 1004].map(id => ({ character_id: id, name: `C${id}`, level: 40, breakthrough_level: 2, awaken_level: 0, priority: 1 })) }),
   EquipmentCatalog: async () => ({ modules: [], cartridges: [], arcs: api.arcs, resources: [] }),
   Localization: async () => ({ locale: 'en', ui: {
     team_ally: 'Ally {number}', find_best_build: 'Find best build', team_trigger_redirect_skill_or_enter_combat: 'After a Redirect Skill or on entering combat', team_trigger_ultimate: 'After Ultimate',
+    arc: 'Arc', character_progression: 'Character progression', arc_progression: 'Arc progression',
+    simulate_progression: 'Simulate progression', level: 'Level', progression_ascension: 'Ascension tier',
   }, stats: {}, qualities: {}, geometries: {}, stat_sources: {}, damage: {} }),
   AccountImportStatus: async () => ({ has_import: false }), CheckForUpdate: async () => ({ available: false }),
   Target: (...args: unknown[]) => api.target(...args), SaveProfileSettings: (...args: unknown[]) => api.save(...args),
@@ -75,6 +77,48 @@ it('loads Arc conditions for the default equipped Arc with compatible copies ava
   fireEvent.click(await screen.findByText('Open 1036'))
   expect(await screen.findByLabelText(/Crime and Punishment.*Ultimate/)).not.toBeChecked()
   expect(api.preview).toHaveBeenCalledWith('p1036', 'en', '', [])
+})
+
+it('sends only enabled progression overrides and clears the Arc override on deselection', async () => {
+  api.arcs = [{
+    id: { solt: 1, serial: 1 }, forkId: 'fork_DemonBlade', name: 'Test Arc', quality: 'S',
+    level: 80, breakthrough: 6, star: 1, equippedCharacterId: 1004, compatible_characters: [{ character_id: 1036, name: 'C1036' }],
+  }, {
+    id: { solt: 1, serial: 2 }, forkId: 'fork_DemonBlade', name: 'Test Arc', quality: 'S',
+    level: 50, breakthrough: 3, star: 1, equippedCharacterId: 1036, compatible_characters: [{ character_id: 1036, name: 'C1036' }],
+  }]
+  api.preview.mockResolvedValue({ applied: [], conditional: [], active_arc_progression: { level: 50, breakthrough: 3 } })
+  render(<App />)
+  fireEvent.click(await screen.findByText('Open 1036'))
+  const character = within(await screen.findByRole('group', { name: 'Character progression' }))
+  const arcSelect = screen.getByRole('combobox', { name: 'Arc' })
+  await act(async () => fireEvent.change(arcSelect, { target: { value: 'fork_DemonBlade' } }))
+  const arc = within(await screen.findByRole('group', { name: 'Arc progression' }))
+  expect(screen.getByRole('option', { name: 'Test Arc · Level 50' })).toBeInTheDocument()
+  const search = screen.getByRole('button', { name: 'Find best build' })
+  await act(async () => fireEvent.click(search))
+  expect(api.optimize.mock.calls[0][7]).not.toHaveProperty('progression')
+
+  fireEvent.click(character.getByRole('checkbox', { name: 'Simulate progression' }))
+  fireEvent.click(arc.getByRole('checkbox', { name: 'Simulate progression' }))
+  expect(character.getByRole('spinbutton', { name: 'Level' })).toHaveValue(40)
+  expect(character.getByRole('spinbutton', { name: 'Ascension tier' })).toHaveValue(2)
+  expect(arc.getByRole('spinbutton', { name: 'Level' })).toHaveValue(50)
+  expect(arc.getByRole('spinbutton', { name: 'Ascension tier' })).toHaveValue(3)
+  fireEvent.change(character.getByRole('spinbutton', { name: 'Level' }), { target: { value: '' } })
+  expect(search).toBeDisabled()
+  fireEvent.change(character.getByRole('spinbutton', { name: 'Level' }), { target: { value: '60' } })
+  fireEvent.change(character.getByRole('spinbutton', { name: 'Ascension tier' }), { target: { value: '4' } })
+  fireEvent.change(arc.getByRole('spinbutton', { name: 'Level' }), { target: { value: '20' } })
+  fireEvent.change(arc.getByRole('spinbutton', { name: 'Ascension tier' }), { target: { value: '0' } })
+  await act(async () => fireEvent.click(search))
+  expect(api.optimize.mock.calls[1][7].progression).toEqual({
+    character: { level: 60, breakthrough: 4 }, arc: { level: 20, breakthrough: 0 },
+  })
+  await act(async () => fireEvent.change(arcSelect, { target: { value: '__none__' } }))
+  expect(screen.queryByRole('group', { name: 'Arc progression' })).not.toBeInTheDocument()
+  await act(async () => fireEvent.click(search))
+  expect(api.optimize.mock.calls[2][7].progression).toEqual({ character: { level: 60, breakthrough: 4 } })
 })
 afterEach(() => vi.useRealTimers())
 

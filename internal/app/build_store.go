@@ -88,6 +88,7 @@ type WorkspaceCharacter struct {
 	CharacterID             int                      `json:"character_id"`
 	Name                    string                   `json:"name"`
 	Level                   int                      `json:"level"`
+	BreakthroughLevel       int                      `json:"breakthrough_level"`
 	AwakenLevel             int                      `json:"awaken_level"`
 	RecordedAwakeningLevels []int                    `json:"recorded_awakening_levels,omitempty"`
 	PassiveReferences       []string                 `json:"passive_references,omitempty"`
@@ -162,6 +163,7 @@ func LoadBuildWorkspace(projectDir, dataDir, language string) (BuildWorkspace, e
 			continue
 		}
 		entry := WorkspaceCharacter{CharacterID: id, Name: cleanCharacterName(catalog.CharacterName(id, character.Name)), Level: character.Level, AwakenLevel: character.AwakenLevel, RecordedAwakeningLevels: character.RecordedAwakeningLevels, PassiveReferences: character.PassiveReferences, Priority: index + 1}
+		entry.BreakthroughLevel = character.BreakthroughLevel
 		entry.Skills = character.Skills
 		arc, equipped := equippedArcs[id]
 		if character.ForkNetID != nil {
