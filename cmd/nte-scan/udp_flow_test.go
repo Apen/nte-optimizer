@@ -60,6 +60,24 @@ func TestSelectPrimaryUDPFlowFiltersNoiseAndChoosesLargest(t *testing.T) {
 	}
 }
 
+func TestSelectPrimaryUDPFlowPrefersUnrealGameFlowOverLargerNoise(t *testing.T) {
+	// Zero bits parse as empty Unreal bunches; the final set bit terminates the packet.
+	unreal := make([]byte, 16)
+	unreal[15] = 0x80
+	noise := make([]byte, 400)
+	for index := range noise {
+		noise[index] = 0xff
+	}
+	packets := []packet{
+		{ts: 1, data: udpFrame(t, "10.0.0.2", "104.0.0.1", 51000, 19318, noise)},
+		{ts: 2, data: udpFrame(t, "10.0.0.2", "35.0.0.1", 51001, 30140, unreal)},
+	}
+	key, selected, _ := selectPrimaryUDPFlow(packets, 0)
+	if key.dport != 30140 || len(selected) != 1 {
+		t.Fatalf("selected %#v with %d packets, want the Unreal flow", key, len(selected))
+	}
+}
+
 func TestMeasureUDPFlow(t *testing.T) {
 	packets := []timedUDPPacket{{ts: 10, data: make([]byte, 4)}, {ts: 10.05, data: make([]byte, 7)}, {ts: 10.2, data: make([]byte, 2)}}
 	largest, peak, at := measureUDPFlow(packets)

@@ -2,7 +2,11 @@ package main
 
 import (
 	"encoding/binary"
+	"fmt"
 	"net"
+	"sort"
+
+	scannerunreal "nte-optimizer/internal/scanner/unreal"
 )
 
 // Match the transports consumed below and by the TCP frame decoder. This
@@ -33,7 +37,15 @@ type timedUDPPacket struct {
 	data []byte
 }
 
-func selectPrimaryUDPFlow(packets []packet, port uint16) (flowKey, []timedUDPPacket, int) {
+const maxUDPFlowCandidates = 5
+
+type udpFlow struct {
+	key     flowKey
+	packets []timedUDPPacket
+	bytes   int
+}
+
+func rankedUDPFlows(packets []packet, port uint16) []udpFlow {
 	flows := map[flowKey][]timedUDPPacket{}
 	for _, packet := range packets {
 		data := packet.data
@@ -72,21 +84,52 @@ func selectPrimaryUDPFlow(packets []packet, port uint16) (flowKey, []timedUDPPac
 		}
 		flows[key] = append(flows[key], timedUDPPacket{ts: packet.ts, data: append([]byte(nil), data[udpOffset+8:end]...)})
 	}
-	var selectedKey flowKey
-	var selected []timedUDPPacket
-	selectedBytes := 0
+	candidates := make([]udpFlow, 0, len(flows))
 	for key, flow := range flows {
 		payloadBytes := 0
 		for _, packet := range flow {
 			payloadBytes += len(packet.data)
 		}
-		if payloadBytes > selectedBytes {
-			selectedBytes = payloadBytes
-			selectedKey = key
-			selected = flow
+		candidates = append(candidates, udpFlow{key: key, packets: flow, bytes: payloadBytes})
+	}
+	// Order by size, then by key, so ties are deterministic.
+	sort.Slice(candidates, func(i, j int) bool {
+		if candidates[i].bytes != candidates[j].bytes {
+			return candidates[i].bytes > candidates[j].bytes
+		}
+		return fmt.Sprint(candidates[i].key) < fmt.Sprint(candidates[j].key)
+	})
+	if len(candidates) == 0 {
+		return nil
+	}
+	if len(candidates) > maxUDPFlowCandidates {
+		candidates = candidates[:maxUDPFlowCandidates]
+	}
+	return candidates
+}
+
+// selectPrimaryUDPFlow returns the flow carrying the most Unreal game packets
+// among the largest candidates. Size alone is unreliable: tunnels, voice or
+// streaming traffic can exceed the game flow. Without any Unreal packet the
+// largest flow is returned.
+func selectPrimaryUDPFlow(packets []packet, port uint16) (flowKey, []timedUDPPacket, int) {
+	candidates := rankedUDPFlows(packets, port)
+	if len(candidates) == 0 {
+		return flowKey{}, nil, 0
+	}
+	best, bestUnreal := candidates[0], -1
+	for _, candidate := range candidates {
+		unreal := 0
+		for _, packet := range candidate.packets {
+			if _, ok := scannerunreal.ParsePacket(packet.data); ok {
+				unreal++
+			}
+		}
+		if unreal > bestUnreal {
+			best, bestUnreal = candidate, unreal
 		}
 	}
-	return selectedKey, selected, selectedBytes
+	return best.key, best.packets, best.bytes
 }
 
 func measureUDPFlow(packets []timedUDPPacket) (largest, peakBytes int, peakAt float64) {
