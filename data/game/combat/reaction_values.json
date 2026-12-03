@@ -13,7 +13,7 @@
       "ability_id": "GA_Sagiri_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1003/ReactionDataArray/0"
       },
       "numeric_parameters": {},
@@ -56,7 +56,7 @@
       "ability_id": "GA_Lacrimosa_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1004/ReactionDataArray/0"
       },
       "numeric_parameters": {},
@@ -85,7 +85,7 @@
       "ability_id": "GA_Skia_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1008/ReactionDataArray/0"
       },
       "numeric_parameters": {},
@@ -119,7 +119,7 @@
       "ability_id": "GA_Nanally_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1010/ReactionDataArray/0"
       },
       "numeric_parameters": {
@@ -158,7 +158,7 @@
       "ability_id": "GA_Mint_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1019/ReactionDataArray/0"
       },
       "numeric_parameters": {
@@ -196,7 +196,7 @@
       "ability_id": "GA_Haniel_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1020/ReactionDataArray/0"
       },
       "numeric_parameters": {},
@@ -242,7 +242,7 @@
       "ability_id": "GA_Edgar_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1021/ReactionDataArray/0"
       },
       "numeric_parameters": {},
@@ -294,7 +294,7 @@
       "ability_id": "GA_Cang_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1023/ReactionDataArray/0"
       },
       "numeric_parameters": {},
@@ -329,7 +329,7 @@
       "ability_id": "GA_Hathor_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1025/ReactionDataArray/0"
       },
       "numeric_parameters": {},
@@ -372,7 +372,7 @@
       "ability_id": "GA_Adler_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1033/ReactionDataArray/0"
       },
       "numeric_parameters": {},
@@ -435,7 +435,7 @@
       "ability_id": "GA_Zankou_Passive1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1036/ReactionDataArray/0"
       },
       "numeric_parameters": {},
@@ -478,7 +478,7 @@
       "ability_id": "GA_Fadia_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1039/ReactionDataArray/0"
       },
       "numeric_parameters": {},
@@ -524,7 +524,7 @@
       "ability_id": "GA_BlackBird_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1042/ReactionDataArray/0"
       },
       "numeric_parameters": {
@@ -561,7 +561,7 @@
       "ability_id": "GA_BlackBird_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1042/ReactionDataArray/1"
       },
       "numeric_parameters": {
@@ -618,7 +618,7 @@
       "ability_id": "GA_Female_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1046/ReactionDataArray/0"
       },
       "numeric_parameters": {},
@@ -661,7 +661,7 @@
       "ability_id": "GA_Female_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1051/ReactionDataArray/0"
       },
       "numeric_parameters": {},
@@ -704,7 +704,7 @@
       "ability_id": "GA_Jin_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1052/ReactionDataArray/0"
       },
       "numeric_parameters": {},
@@ -738,7 +738,7 @@
       "ability_id": "GA_Daffodill_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1054/ReactionDataArray/0"
       },
       "numeric_parameters": {},
@@ -781,7 +781,7 @@
       "ability_id": "GA_Kuhara_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1055/ReactionDataArray/0"
       },
       "numeric_parameters": {
@@ -818,7 +818,7 @@
       "ability_id": "GA_Kuhara_Passive_2",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1055/ReactionDataArray/1"
       },
       "numeric_parameters": {},
@@ -861,7 +861,7 @@
       "ability_id": "GA_Akane_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1057/ReactionDataArray/0"
       },
       "numeric_parameters": {
@@ -935,7 +935,7 @@
       "ability_id": "GA_Mitsuki_Passive1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1070/ReactionDataArray/0"
       },
       "numeric_parameters": {},
@@ -978,7 +978,7 @@
       "ability_id": "GA_Chaos_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1071/ReactionDataArray/0"
       },
       "numeric_parameters": {},
@@ -1021,7 +1021,7 @@
       "ability_id": "GA_Radio072_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1072/ReactionDataArray/0"
       },
       "numeric_parameters": {
@@ -1061,7 +1061,7 @@
       "ability_id": "GA_Chiichan073_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1073/ReactionDataArray/0"
       },
       "numeric_parameters": {
@@ -1093,12 +1093,31 @@
       "sparse_defaults_policy": "unserialized_fields_are_unknown_not_implicitly_zero"
     },
     {
+      "id": "reaction_extension_1074_GA_Exe_Passive_1_0",
+      "character_id": 1074,
+      "ability_id": "GA_Exe_Passive_1",
+      "source": {
+        "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
+        "pointer": "/Rows/1074/ReactionDataArray/0"
+      },
+      "numeric_parameters": {},
+      "asset_references": [],
+      "source_fields": {
+        "ReactionAbilityID": "GA_Exe_Passive_1",
+        "ConditionArray": []
+      },
+      "automatic_activation_supported": false,
+      "status": "extracted_parameters_and_references_not_execution_certificate",
+      "sparse_defaults_policy": "unserialized_fields_are_unknown_not_implicitly_zero"
+    },
+    {
       "id": "reaction_extension_1075_GA_Oneiroi_Passive_1_0",
       "character_id": 1075,
       "ability_id": "GA_Oneiroi_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1075/ReactionDataArray/0"
       },
       "numeric_parameters": {
@@ -1135,7 +1154,7 @@
       "ability_id": "GA_Oneiroi_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1075/ReactionDataArray/1"
       },
       "numeric_parameters": {
@@ -1181,7 +1200,7 @@
       "ability_id": "GA_Shinku_Passive_1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1076/ReactionDataArray/0"
       },
       "numeric_parameters": {
@@ -1228,7 +1247,7 @@
       "ability_id": "GA_Elyms_Passive1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1090/ReactionDataArray/0"
       },
       "numeric_parameters": {
@@ -1276,7 +1295,7 @@
       "ability_id": "GA_Elyms_Passive1",
       "source": {
         "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
-        "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0",
+        "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a",
         "pointer": "/Rows/1090/ReactionDataArray/1"
       },
       "numeric_parameters": {},
@@ -3412,7 +3431,7 @@
       "source": {
         "file": "datamine/data/abilities/DataTable/Skill/DT_SkillDamageData.json",
         "pointer": "/Rows/Buff_Reaction_4_new",
-        "sha256": "652219e5b3e0d7fa68e4ccb9c832af99b292bc0fd051f5900e2fc550e976e9a2"
+        "sha256": "0a2b5e9e5b99e7521f08d19e669e85ac7e413d7205c51c82742d55ec3fe3d81c"
       },
       "selection_basis": "referenced_by_reaction_table",
       "level_binding_status": "not_required_constant",
@@ -3450,7 +3469,7 @@
       "source": {
         "file": "datamine/data/abilities/DataTable/Skill/DT_SkillDamageData.json",
         "pointer": "/Rows/Buff_Reaction_4_new_1004",
-        "sha256": "652219e5b3e0d7fa68e4ccb9c832af99b292bc0fd051f5900e2fc550e976e9a2"
+        "sha256": "0a2b5e9e5b99e7521f08d19e669e85ac7e413d7205c51c82742d55ec3fe3d81c"
       },
       "selection_basis": "reaction_name_family_numeric_evidence_only",
       "level_binding_status": "not_required_constant",
@@ -3488,7 +3507,7 @@
       "source": {
         "file": "datamine/data/abilities/DataTable/Skill/DT_SkillDamageData.json",
         "pointer": "/Rows/Buff_Reaction_5_new",
-        "sha256": "652219e5b3e0d7fa68e4ccb9c832af99b292bc0fd051f5900e2fc550e976e9a2"
+        "sha256": "0a2b5e9e5b99e7521f08d19e669e85ac7e413d7205c51c82742d55ec3fe3d81c"
       },
       "selection_basis": "referenced_by_reaction_table",
       "level_binding_status": "not_required_constant",
@@ -3526,7 +3545,7 @@
       "source": {
         "file": "datamine/data/abilities/DataTable/Skill/DT_SkillDamageData.json",
         "pointer": "/Rows/Buff_Reaction_5_new_1036",
-        "sha256": "652219e5b3e0d7fa68e4ccb9c832af99b292bc0fd051f5900e2fc550e976e9a2"
+        "sha256": "0a2b5e9e5b99e7521f08d19e669e85ac7e413d7205c51c82742d55ec3fe3d81c"
       },
       "selection_basis": "reaction_name_family_numeric_evidence_only",
       "level_binding_status": "not_required_constant",
@@ -3564,7 +3583,7 @@
       "source": {
         "file": "datamine/data/abilities/DataTable/Skill/DT_SkillDamageData.json",
         "pointer": "/Rows/GE_ActorReaction_1_1019_Damage",
-        "sha256": "652219e5b3e0d7fa68e4ccb9c832af99b292bc0fd051f5900e2fc550e976e9a2"
+        "sha256": "0a2b5e9e5b99e7521f08d19e669e85ac7e413d7205c51c82742d55ec3fe3d81c"
       },
       "selection_basis": "reaction_name_family_numeric_evidence_only",
       "level_binding_status": "not_required_constant",
@@ -3602,7 +3621,7 @@
       "source": {
         "file": "datamine/data/abilities/DataTable/Skill/DT_SkillDamageData.json",
         "pointer": "/Rows/GE_ActorReaction_1_Damage",
-        "sha256": "652219e5b3e0d7fa68e4ccb9c832af99b292bc0fd051f5900e2fc550e976e9a2"
+        "sha256": "0a2b5e9e5b99e7521f08d19e669e85ac7e413d7205c51c82742d55ec3fe3d81c"
       },
       "selection_basis": "referenced_by_reaction_table",
       "level_binding_status": "not_required_constant",
@@ -3640,7 +3659,7 @@
       "source": {
         "file": "datamine/data/abilities/DataTable/Skill/DT_SkillDamageData.json",
         "pointer": "/Rows/GE_Player_Lacrimosa_AnHunZhouTwo_Damage",
-        "sha256": "652219e5b3e0d7fa68e4ccb9c832af99b292bc0fd051f5900e2fc550e976e9a2"
+        "sha256": "0a2b5e9e5b99e7521f08d19e669e85ac7e413d7205c51c82742d55ec3fe3d81c"
       },
       "selection_basis": "referenced_by_reaction_table",
       "level_binding_status": "not_required_constant",
@@ -3676,7 +3695,7 @@
       "source": {
         "file": "datamine/data/abilities/DataTable/Skill/DT_SkillDamageData.json",
         "pointer": "/Rows/GE_Reaction_3_new_1057_Damage",
-        "sha256": "652219e5b3e0d7fa68e4ccb9c832af99b292bc0fd051f5900e2fc550e976e9a2"
+        "sha256": "0a2b5e9e5b99e7521f08d19e669e85ac7e413d7205c51c82742d55ec3fe3d81c"
       },
       "selection_basis": "referenced_by_reaction_table",
       "level_binding_status": "not_required_constant",
@@ -3712,7 +3731,7 @@
       "source": {
         "file": "datamine/data/abilities/DataTable/Skill/DT_SkillDamageData.json",
         "pointer": "/Rows/GE_Reaction_3_new_1071_Damage",
-        "sha256": "652219e5b3e0d7fa68e4ccb9c832af99b292bc0fd051f5900e2fc550e976e9a2"
+        "sha256": "0a2b5e9e5b99e7521f08d19e669e85ac7e413d7205c51c82742d55ec3fe3d81c"
       },
       "selection_basis": "referenced_by_reaction_table",
       "level_binding_status": "not_required_constant",
@@ -3750,7 +3769,7 @@
       "source": {
         "file": "datamine/data/abilities/DataTable/Skill/DT_SkillDamageData.json",
         "pointer": "/Rows/GE_Reaction_4_new_1070_Damage",
-        "sha256": "652219e5b3e0d7fa68e4ccb9c832af99b292bc0fd051f5900e2fc550e976e9a2"
+        "sha256": "0a2b5e9e5b99e7521f08d19e669e85ac7e413d7205c51c82742d55ec3fe3d81c"
       },
       "selection_basis": "reaction_name_family_numeric_evidence_only",
       "level_binding_status": "not_required_constant",
@@ -4108,7 +4127,7 @@
         "source": {
           "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
           "pointer": "/Rows/1010/ReactionDataArray/0",
-          "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0"
+          "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a"
         },
         "native_execution_supported": false,
         "assumptions": [
@@ -4127,7 +4146,7 @@
         "source": {
           "file": "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
           "pointer": "/Rows/1055/ReactionDataArray/0",
-          "sha256": "7c0fba15ec668664b619c3d79305263a17b261cc9dc74fbbbbc1ab1d5298cdb0"
+          "sha256": "d9b9b489fbc6d0db2773b4ece5b487f9d4994abd7d297e75b72ec1166e027e1a"
         },
         "native_execution_supported": false,
         "assumptions": [

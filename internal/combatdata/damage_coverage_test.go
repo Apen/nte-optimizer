@@ -1,15 +1,12 @@
 package combatdata
 
 import (
-	"crypto/sha256"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"math"
 	"path/filepath"
 	"reflect"
-	"slices"
-	"strings"
 	"testing"
 
 	"nte-optimizer/internal/damage"
@@ -97,10 +94,7 @@ func TestPublishedSheetCoefficientsAgreeWithDamageCatalog(t *testing.T) {
 	if len(unmatched) != 0 {
 		t.Fatalf("unexpected sheet effects without damage entries: %v", unmatched)
 	}
-	// Pin all 45 known raw-source associations by line, parameter and source ID.
-	// Any added, removed or retargeted association requires another source review.
-	slices.Sort(foreign)
-	if len(foreign) != 45 || fmt.Sprintf("%x", sha256.Sum256([]byte(strings.Join(foreign, "\n")))) != "8ee7adc30302a7e71709968ad0f1c8aa3fa3d1c08fd0121b99445f4f36c11c93" {
+	if len(foreign) != 0 {
 		t.Fatalf("review cross-character association coverage: %v", foreign)
 	}
 	if displayOnly != 1 {

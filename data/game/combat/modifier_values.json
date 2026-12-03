@@ -25683,7 +25683,7 @@
       "application_policy": "manual_evidence_review_required"
     },
     {
-      "source_sha256": "5c54f950684f0a7f26b08357750947694d751fa327aaa4833cf4b871564dc556",
+      "source_sha256": "00a8d16cb023e21c96302f95b4531bfbfe15d486614d2e64bb553ab509ba1332",
       "character_id": "1021",
       "effect_id": "Buff_Edgar_Skill_Treat",
       "source_family": "player",
@@ -26320,7 +26320,7 @@
       "neutral_outer_transform": true
     },
     {
-      "source_sha256": "f8a39d1973f2ef52dfbeac78b093b2edc30da580e9d22d3c6d2c04d92fb5c398",
+      "source_sha256": "7831c4e9d9cc697a51778d65e928fa4004749c22671e4b803fbffd977de15618",
       "character_id": "1021",
       "effect_id": "Buff_Edgar_UltraSkill_Treat",
       "source_family": "player",
@@ -44578,7 +44578,7 @@
       "application_policy": "use_skill_buffs_reference_do_not_apply_twice"
     },
     {
-      "source_sha256": "c42e30c9ecf0c3aae84e048dfced8176878eb4fb3fca640b604d50d66c86a989",
+      "source_sha256": "b2751870ec25fed3edf30201bbfc204267f73230f9074783d7cc3481c31fcf05",
       "character_id": "1042",
       "effect_id": "Buff_BlackBird042_Evolve_Skill_Treat",
       "source_family": "player",
@@ -85762,19 +85762,19 @@
       },
       "status": "unprojected_combat_modifier",
       "values_by_level": [
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
       ],
       "id": "Buff_Exe_ChaosDmgUp_L1__Modifiers_0",
       "automatic_application_supported": false,
@@ -85954,19 +85954,19 @@
       },
       "status": "unprojected_combat_modifier",
       "values_by_level": [
-        -0.1,
-        -0.1,
-        -0.1,
-        -0.1,
-        -0.1,
-        -0.1,
-        -0.1,
-        -0.1,
-        -0.1,
-        -0.1,
-        -0.1,
-        -0.1,
-        -0.1
+        -0.15,
+        -0.15,
+        -0.15,
+        -0.15,
+        -0.15,
+        -0.15,
+        -0.15,
+        -0.15,
+        -0.15,
+        -0.15,
+        -0.15,
+        -0.15,
+        -0.15
       ],
       "id": "Buff_Exe_DmgResistDownChaosL3__Modifiers_0",
       "automatic_application_supported": false,
@@ -85978,7 +85978,7 @@
       "application_policy": "manual_evidence_review_required"
     },
     {
-      "source_sha256": "a4f14d379c8dac06853207a87259773f9b1cefca0bd42f1c2acdf401356f462c",
+      "source_sha256": "8841e04751f354efb7b8a2b684de36c1aa501c18278e5575f4828cb3933fa13d",
       "character_id": "1074",
       "effect_id": "Buff_Exe_DmgUp_Pas2",
       "source_family": "player",
@@ -86136,19 +86136,19 @@
         "1074"
       ],
       "values_by_level": [
-        0.25,
-        0.25,
-        0.25,
-        0.25,
-        0.25,
-        0.25,
-        0.25,
-        0.25,
-        0.25,
-        0.25,
-        0.25,
-        0.25,
-        0.25
+        0.025,
+        0.025,
+        0.025,
+        0.025,
+        0.025,
+        0.025,
+        0.025,
+        0.025,
+        0.025,
+        0.025,
+        0.025,
+        0.025,
+        0.025
       ],
       "id": "Buff_Exe_DmgUp_Pas2__CustomApplicationModifierInfos_0_GameplayModifierInfos_0",
       "automatic_application_supported": false,
@@ -86411,15 +86411,15 @@
                         {
                           "op": "damage_effect_class_id"
                         },
-                        "GE_Player_Exe_CloneAtk_Damage_C"
+                        "GE_Player_Exe_CloneBoom_Damage_C"
                       ]
                     }
                   ]
                 }
               ]
             },
-            "value": 0.8,
-            "return_offset": 945
+            "value": 0.4,
+            "return_offset": 946
           },
           {
             "when": {
@@ -86452,7 +86452,7 @@
                             {
                               "op": "damage_effect_class_id"
                             },
-                            "GE_Player_Exe_CloneAtk_Damage_C"
+                            "GE_Player_Exe_CloneBoom_Damage_C"
                           ]
                         }
                       ]
@@ -86461,8 +86461,8 @@
                 }
               ]
             },
-            "value": 0.2,
-            "return_offset": 945
+            "value": 0.1,
+            "return_offset": 946
           },
           {
             "when": {
@@ -86477,7 +86477,7 @@
               ]
             },
             "value": 0,
-            "return_offset": 945
+            "return_offset": 946
           }
         ],
         "assumptions": [
@@ -86502,7 +86502,7 @@
         "native_query_signatures": {},
         "native_query_signature_source": null,
         "method_file": "Blueprints/Abilities/Calculation/Exe/Calc_Exe_Summon_DmgUpL4/HTCustomCalculateBaseMagnitude.json",
-        "method_sha256": "ff9102b6c77c3a4a29b2b3a76484fbec5f6149d5bc61b105365ad6ed545386e7",
+        "method_sha256": "541ec7a545e043c8c5a355b5ee4e3bd76408c908cc2e79e630c331c8feb50ee7",
         "inheritance": [],
         "class_default_parameters": {
           "Tag Container": [

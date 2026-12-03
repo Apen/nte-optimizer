@@ -1547,16 +1547,6 @@
       ]
     },
     {
-      "id": "GA_Eri044_Appear",
-      "status": "execution_unverified",
-      "effects": [
-        {
-          "numeric_id": 6980,
-          "name": "GE_Player_Eri044_AppearMelee_Damage"
-        }
-      ]
-    },
-    {
       "id": "GA_Eri044_Melee",
       "status": "execution_unverified",
       "effects": [
@@ -1579,6 +1569,10 @@
         {
           "numeric_id": 6594,
           "name": "GE_Player_Eri044_Melee4_Damage"
+        },
+        {
+          "numeric_id": 7081,
+          "name": "GE_Player_Eri044_Melee4_baojun_Damage"
         },
         {
           "numeric_id": 6595,
@@ -1639,6 +1633,22 @@
         {
           "numeric_id": 6612,
           "name": "GE_Player_Eri044_UltraSkill2_Damage"
+        },
+        {
+          "numeric_id": 7124,
+          "name": "GE_Player_Eri044_UltraSkill3_Damage"
+        },
+        {
+          "numeric_id": 7123,
+          "name": "GE_Player_Eri044_UltraSkill4_Damage"
+        },
+        {
+          "numeric_id": 7122,
+          "name": "GE_Player_Eri044_UltraSkill5_Damage"
+        },
+        {
+          "numeric_id": 7121,
+          "name": "GE_Player_Eri044_UltraSkill6_Damage"
         }
       ]
     },
@@ -3475,6 +3485,10 @@
         {
           "numeric_id": 6809,
           "name": "GE_Player_Nimo_Branch1_Damage"
+        },
+        {
+          "numeric_id": 7086,
+          "name": "GE_Player_Nimo_SuiCong_Skill1_Damage"
         }
       ]
     },
@@ -3505,6 +3519,10 @@
         {
           "numeric_id": 6801,
           "name": "GE_Player_Nimo_Skill_Damage"
+        },
+        {
+          "numeric_id": 7074,
+          "name": "GE_Player_Nimo_ForceMelee_Damage"
         }
       ]
     },
@@ -3523,7 +3541,7 @@
       "status": "execution_unverified",
       "effects": [
         {
-          "numeric_id": null,
+          "numeric_id": 7052,
           "name": "GE_Player_Nitsa_AirAttack_Damage"
         }
       ]
@@ -3535,10 +3553,6 @@
         {
           "numeric_id": 6989,
           "name": "GE_Player_Nitsa_PerfectEvadeAttack_Damage"
-        },
-        {
-          "numeric_id": 6990,
-          "name": "GE_Player_Nitsa_PerfectEvadeAttack_1_Damage"
         }
       ]
     },
@@ -3551,7 +3565,7 @@
           "name": "GE_Player_Nitsa_Melee1_1_Damage"
         },
         {
-          "numeric_id": null,
+          "numeric_id": 7007,
           "name": "GE_Player_Nitsa_Melee1_2_Damage"
         },
         {
@@ -3559,7 +3573,7 @@
           "name": "GE_Player_Nitsa_Melee2_1_Damage"
         },
         {
-          "numeric_id": null,
+          "numeric_id": 7008,
           "name": "GE_Player_Nitsa_Melee2_2_Damage"
         },
         {
@@ -3607,7 +3621,7 @@
           "name": "GE_Player_Nitsa_SuperSkill_End_4_Damage"
         },
         {
-          "numeric_id": null,
+          "numeric_id": 7042,
           "name": "GE_Player_Nitsa_SuperSkill_End_4_Damage_Ex"
         }
       ]
@@ -3655,10 +3669,6 @@
           "name": "GE_Player_Nitsa_Sup_Skill2_1_Damage"
         },
         {
-          "numeric_id": 6793,
-          "name": "GE_Player_Nitsa_Sup_Skill3_1_Damage"
-        },
-        {
           "numeric_id": 6848,
           "name": "GE_Player_Nitsa_Sup_Skill3_2_Damage"
         }
@@ -3669,15 +3679,11 @@
       "status": "execution_unverified",
       "effects": [
         {
-          "numeric_id": 6792,
-          "name": "GE_Player_Nitsa_Sup_Skill_1_Damage"
-        },
-        {
-          "numeric_id": null,
+          "numeric_id": 7009,
           "name": "GE_Player_Nitsa_Sup_Skill_2_Damage"
         },
         {
-          "numeric_id": null,
+          "numeric_id": 7010,
           "name": "GE_Player_Nitsa_Sup_Skill_3_Damage"
         }
       ]
@@ -3687,20 +3693,20 @@
       "status": "execution_unverified",
       "effects": [
         {
-          "numeric_id": null,
-          "name": "GE_Player_Nitsa_UltraSkill_PsycheDamage"
-        },
-        {
-          "numeric_id": null,
-          "name": "GE_Player_Nitsa_UltraSkill_PsychicallyDamage"
-        },
-        {
-          "numeric_id": null,
+          "numeric_id": 7039,
           "name": "GE_Player_Nitsa_UltraSkill_Damage"
         },
         {
-          "numeric_id": null,
+          "numeric_id": 7038,
           "name": "GE_Player_Nitsa_UltraSkill_Damage1"
+        },
+        {
+          "numeric_id": 7041,
+          "name": "GE_Player_Nitsa_UltraSkill_PsycheDamage"
+        },
+        {
+          "numeric_id": 7040,
+          "name": "GE_Player_Nitsa_UltraSkill_PsychicallyDamage"
         }
       ]
     },
@@ -4849,12 +4855,16 @@
           "name": "GE_Player_Nitsa_Blur_1_Damage"
         },
         {
-          "numeric_id": 6798,
-          "name": "GE_Player_Nitsa_BlurWhite_1_Damage"
+          "numeric_id": 7079,
+          "name": "GE_Player_Nitsa_Level3_Qiantai_1_Damage"
         },
         {
-          "numeric_id": 6796,
-          "name": "GE_Player_Nitsa_EX_Houtai_1_Damage"
+          "numeric_id": 7078,
+          "name": "GE_Player_Nitsa_Level3_Houtai_1_Damage"
+        },
+        {
+          "numeric_id": 7087,
+          "name": "GE_Player_Nitsa_Passive1_Damage"
         }
       ]
     }

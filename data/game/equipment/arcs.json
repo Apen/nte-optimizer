@@ -8019,7 +8019,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_DemonBlade_CritDamageUp",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -8029,7 +8029,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_DemonBlade_CD",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             }
           ]
         }
@@ -8108,12 +8108,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_DemonBlade_effect",
-            "sha256": "c8217e351f5845a23458be87b2e49390d50ec6e1d06db53748fb65dc3f1c181c"
+            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_DemonBlade_effect",
-            "sha256": "82fb0351c60850f722661f64fe2bc09595c4bce07f5113ec3d2e1411401e532a"
+            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
           }
         ],
         "permanent_sources": []
@@ -8991,7 +8991,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Door_OtherUp",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -9001,7 +9001,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Door_CD",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             }
           ]
         },
@@ -9043,7 +9043,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Door_Up",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -9053,7 +9053,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Door_CD",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             }
           ]
         }
@@ -9137,12 +9137,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_Door_effect",
-            "sha256": "c8217e351f5845a23458be87b2e49390d50ec6e1d06db53748fb65dc3f1c181c"
+            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_Door_effect",
-            "sha256": "82fb0351c60850f722661f64fe2bc09595c4bce07f5113ec3d2e1411401e532a"
+            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
           }
         ],
         "permanent_sources": [
@@ -9200,7 +9200,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Door_Atk",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -10194,7 +10194,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_GoldRecord_QteCritDmaUp",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -10353,7 +10353,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_GoldRecord_QteCritDmaUp",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -10432,12 +10432,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_GoldRecord_effect",
-            "sha256": "c8217e351f5845a23458be87b2e49390d50ec6e1d06db53748fb65dc3f1c181c"
+            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_GoldRecord_effect",
-            "sha256": "82fb0351c60850f722661f64fe2bc09595c4bce07f5113ec3d2e1411401e532a"
+            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
           }
         ],
         "permanent_sources": []
@@ -11289,7 +11289,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_GoldWool_CritDamageUp",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -11299,7 +11299,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_GoldWool_CD",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             }
           ]
         }
@@ -11373,12 +11373,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_GoldWool_effect",
-            "sha256": "c8217e351f5845a23458be87b2e49390d50ec6e1d06db53748fb65dc3f1c181c"
+            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_GoldWool_effect",
-            "sha256": "82fb0351c60850f722661f64fe2bc09595c4bce07f5113ec3d2e1411401e532a"
+            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
           }
         ],
         "permanent_sources": [
@@ -11436,7 +11436,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_GoldWool_Up",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -13825,7 +13825,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_LunarPhase_Up",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -13835,7 +13835,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_LunarPhase_CD",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             }
           ]
         },
@@ -13878,7 +13878,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_LunarPhase_DefIgnore",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -13888,7 +13888,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_LunarPhase_CD",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             }
           ]
         }
@@ -13962,12 +13962,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_LunarPhase_effect",
-            "sha256": "c8217e351f5845a23458be87b2e49390d50ec6e1d06db53748fb65dc3f1c181c"
+            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_LunarPhase_effect",
-            "sha256": "82fb0351c60850f722661f64fe2bc09595c4bce07f5113ec3d2e1411401e532a"
+            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
           }
         ],
         "permanent_sources": [
@@ -14025,7 +14025,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_LunarPhase_Atk",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -19507,7 +19507,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Rose_CritDamageUp",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -19517,7 +19517,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Rose_CD",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             }
           ]
         },
@@ -19567,7 +19567,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Rose_CritDamageUp",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -19577,7 +19577,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Rose_CD",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             }
           ]
         }
@@ -19656,12 +19656,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_Rose_effect",
-            "sha256": "c8217e351f5845a23458be87b2e49390d50ec6e1d06db53748fb65dc3f1c181c"
+            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_Rose_effect",
-            "sha256": "82fb0351c60850f722661f64fe2bc09595c4bce07f5113ec3d2e1411401e532a"
+            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
           }
         ],
         "permanent_sources": []
@@ -21344,7 +21344,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_TigerTally_NormalUp",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -21354,7 +21354,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_TigerTally_CD",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             }
           ]
         },
@@ -21411,7 +21411,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_TigerTally_NormalUp",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -21421,7 +21421,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_TigerTally_CD",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             }
           ]
         }
@@ -21510,12 +21510,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_TigerTally_effect",
-            "sha256": "c8217e351f5845a23458be87b2e49390d50ec6e1d06db53748fb65dc3f1c181c"
+            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_TigerTally_effect",
-            "sha256": "82fb0351c60850f722661f64fe2bc09595c4bce07f5113ec3d2e1411401e532a"
+            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
           }
         ],
         "permanent_sources": []
@@ -26406,7 +26406,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Elyms_DefIgnore",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -26416,7 +26416,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Elyms_Up_Dur",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             }
           ]
         },
@@ -26464,7 +26464,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Elyms_DefIgnore2",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -26474,7 +26474,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Elyms_Up_Dur",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             }
           ]
         },
@@ -26523,7 +26523,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Elyms_Penetrate",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -26533,7 +26533,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Elyms_Penetrate_Dur",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             }
           ]
         }
@@ -26622,12 +26622,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_elyms_effect",
-            "sha256": "c8217e351f5845a23458be87b2e49390d50ec6e1d06db53748fb65dc3f1c181c"
+            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_elyms_effect",
-            "sha256": "82fb0351c60850f722661f64fe2bc09595c4bce07f5113ec3d2e1411401e532a"
+            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
           }
         ],
         "permanent_sources": [
@@ -26685,7 +26685,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Elyms_AtkUp",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -27365,7 +27365,7 @@
         "1": [
           {
             "property_id": "CritDamageBase",
-            "value": 0.32,
+            "value": 0.28,
             "percent": true
           },
           {
@@ -27377,7 +27377,7 @@
         "2": [
           {
             "property_id": "CritDamageBase",
-            "value": 0.4,
+            "value": 0.31000000000000005,
             "percent": true
           },
           {
@@ -27389,7 +27389,7 @@
         "3": [
           {
             "property_id": "CritDamageBase",
-            "value": 0.48,
+            "value": 0.34,
             "percent": true
           },
           {
@@ -27401,7 +27401,7 @@
         "4": [
           {
             "property_id": "CritDamageBase",
-            "value": 0.56,
+            "value": 0.37,
             "percent": true
           },
           {
@@ -27413,7 +27413,7 @@
         "5": [
           {
             "property_id": "CritDamageBase",
-            "value": 0.64,
+            "value": 0.4,
             "percent": true
           },
           {
@@ -27436,7 +27436,7 @@
           "parameters": [
             {
               "name_id": "buff_Exe_CritDamageUp",
-              "value": 0.32,
+              "value": 0.28,
               "is_percent": true
             },
             {
@@ -27460,7 +27460,7 @@
           "parameters": [
             {
               "name_id": "buff_Exe_CritDamageUp",
-              "value": 0.4,
+              "value": 0.31000000000000005,
               "is_percent": true
             },
             {
@@ -27484,7 +27484,7 @@
           "parameters": [
             {
               "name_id": "buff_Exe_CritDamageUp",
-              "value": 0.48,
+              "value": 0.34,
               "is_percent": true
             },
             {
@@ -27508,7 +27508,7 @@
           "parameters": [
             {
               "name_id": "buff_Exe_CritDamageUp",
-              "value": 0.56,
+              "value": 0.37,
               "is_percent": true
             },
             {
@@ -27532,7 +27532,7 @@
           "parameters": [
             {
               "name_id": "buff_Exe_CritDamageUp",
-              "value": 0.64,
+              "value": 0.4,
               "is_percent": true
             },
             {
@@ -27613,7 +27613,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Exe_StackDmgUp",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -27623,7 +27623,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Exe_Stack_Dur",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             }
           ]
         }
@@ -27667,7 +27667,7 @@
           {
             "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Exe/Buff_Fork_Exe_Lv1/Default__Buff_Fork_Exe_Lv1_C.json",
             "pointer": "/Properties",
-            "sha256": "177b913a55033beff6abd280b4cb66e838f591b7e8e42a36cae1651c3f4cc7de"
+            "sha256": "b36f89805bf757a8440bd507ddd174bab80331983d84a1af1ec860fb77204499"
           },
           {
             "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Exe/Buff_Fork_Exe_Lv2/Default__Buff_Fork_Exe_Lv2_C.json",
@@ -27697,12 +27697,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_exe_effect",
-            "sha256": "c8217e351f5845a23458be87b2e49390d50ec6e1d06db53748fb65dc3f1c181c"
+            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_exe_effect",
-            "sha256": "82fb0351c60850f722661f64fe2bc09595c4bce07f5113ec3d2e1411401e532a"
+            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
           }
         ],
         "permanent_sources": [
@@ -27710,7 +27710,7 @@
             {
               "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Exe/Buff_Fork_Exe_Lv1/Default__Buff_Fork_Exe_Lv1_C.json",
               "pointer": "/Properties/Modifiers/0",
-              "sha256": "177b913a55033beff6abd280b4cb66e838f591b7e8e42a36cae1651c3f4cc7de"
+              "sha256": "b36f89805bf757a8440bd507ddd174bab80331983d84a1af1ec860fb77204499"
             },
             {
               "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Exe/Cau_Fork_Exe_CritDamage/HTCustomCalculateBaseMagnitude.json",
@@ -27760,7 +27760,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Exe_CritDamageUp",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -27772,7 +27772,7 @@
             {
               "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Exe/Buff_Fork_Exe_Lv1/Default__Buff_Fork_Exe_Lv1_C.json",
               "pointer": "/Properties/Modifiers/1",
-              "sha256": "177b913a55033beff6abd280b4cb66e838f591b7e8e42a36cae1651c3f4cc7de"
+              "sha256": "b36f89805bf757a8440bd507ddd174bab80331983d84a1af1ec860fb77204499"
             },
             {
               "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Exe/Cau_Fork_Exe_SummonDmgUp/HTCustomCalculateBaseMagnitude.json",
@@ -27822,7 +27822,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Exe_SummonDmgUp",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -32571,7 +32571,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_mofeikesi_Atk",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -32581,7 +32581,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_mofeikesi_CD",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             }
           ]
         },
@@ -32625,7 +32625,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_mofeikesi_Up",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -32635,7 +32635,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_mofeikesi_CD",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             }
           ]
         }
@@ -32744,12 +32744,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_mofeikesi_effect",
-            "sha256": "c8217e351f5845a23458be87b2e49390d50ec6e1d06db53748fb65dc3f1c181c"
+            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_mofeikesi_effect",
-            "sha256": "82fb0351c60850f722661f64fe2bc09595c4bce07f5113ec3d2e1411401e532a"
+            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
           }
         ],
         "permanent_sources": [
@@ -32807,7 +32807,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_mofeikesi_ChargeGetEfficiency",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -36047,7 +36047,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Prism_DamageUp2",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -36057,7 +36057,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Prism_DamageUp2_CD",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             }
           ]
         },
@@ -36171,7 +36171,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Prism_DamageUp1",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -36260,12 +36260,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_prism_effect",
-            "sha256": "c8217e351f5845a23458be87b2e49390d50ec6e1d06db53748fb65dc3f1c181c"
+            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_prism_effect",
-            "sha256": "82fb0351c60850f722661f64fe2bc09595c4bce07f5113ec3d2e1411401e532a"
+            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
           }
         ],
         "permanent_sources": []
@@ -40403,7 +40403,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_TwinBirds_CritUp1",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -40413,7 +40413,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_TwinBirds_CritUp1_CD",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             }
           ]
         },
@@ -40455,7 +40455,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_TwinBirds_CritUp3",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -40465,7 +40465,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_TwinBirds_CritUp1_CD",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             }
           ]
         }
@@ -40544,12 +40544,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_TwinBirds_effect",
-            "sha256": "c8217e351f5845a23458be87b2e49390d50ec6e1d06db53748fb65dc3f1c181c"
+            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_TwinBirds_effect",
-            "sha256": "82fb0351c60850f722661f64fe2bc09595c4bce07f5113ec3d2e1411401e532a"
+            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
           }
         ],
         "permanent_sources": [
@@ -40607,7 +40607,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/Buff_TwinBirds_MagUp",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -40669,7 +40669,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/Buff_TwinBirds_PsycheUp",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -42237,7 +42237,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_worldrain_Mag",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -42247,7 +42247,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_worldrain_CD",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             }
           ]
         },
@@ -42401,7 +42401,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_worldrain_CosmosUp",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -42560,7 +42560,7 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_worldrain_CosmosUp",
-              "sha256": "9ba59a3ca782d20aff3182f5ca0141a6e1b758bbc8a5275e37a2f03bd5b5ee07"
+              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
@@ -42639,12 +42639,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_worldrain_effect",
-            "sha256": "c8217e351f5845a23458be87b2e49390d50ec6e1d06db53748fb65dc3f1c181c"
+            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_worldrain_effect",
-            "sha256": "82fb0351c60850f722661f64fe2bc09595c4bce07f5113ec3d2e1411401e532a"
+            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
           }
         ],
         "permanent_sources": []

@@ -1,0 +1,111 @@
+{
+  "schema_version": 2,
+  "id": "exe",
+  "name": "Exe",
+  "main_stats": [
+    "DamageUpChaosBase",
+    "CritBase",
+    "CritDamageBase",
+    "AtkUp"
+  ],
+  "stats": [
+    "CritBase",
+    "DamageUpGeneralBase",
+    "CritDamageBase",
+    "AtkUp",
+    "AtkAdd"
+  ],
+  "goals": [
+    {
+      "property_id": "HPFinal",
+      "label": "HP",
+      "minimum": 20000,
+      "percent": false
+    },
+    {
+      "property_id": "AtkFinal",
+      "label": "ATK",
+      "minimum": 2100,
+      "percent": false
+    },
+    {
+      "property_id": "CritBase",
+      "label": "Crit Rate",
+      "minimum": 0.67,
+      "maximum": 0.97,
+      "percent": true
+    },
+    {
+      "property_id": "CritDamageBase",
+      "label": "Crit DMG",
+      "minimum": 1.86,
+      "percent": true
+    },
+    {
+      "property_id": "DamageUpGeneralBase",
+      "label": "Universal DMG",
+      "minimum": 0.1,
+      "percent": true
+    },
+    {
+      "property_id": "DamageUpChaosBase",
+      "label": "Chaos DMG",
+      "minimum": 0.1,
+      "maximum": 0.475,
+      "percent": true
+    }
+  ],
+  "arcs": [
+    {
+      "rank": 1,
+      "name": "Dotted Horizon",
+      "refinement": "M1",
+      "base_atk": 570
+    }
+  ],
+  "sets": [
+    "Diabolos"
+  ],
+  "character": {
+    "character_id": 1074,
+    "grid_id": "character_1074"
+  },
+  "builds": [
+    {
+      "id": "exe",
+      "name": "DPS",
+      "main_stats": [
+        "DamageUpChaosBase",
+        "CritBase",
+        "CritDamageBase",
+        "AtkUp"
+      ],
+      "stats": [
+        "CritBase",
+        "DamageUpGeneralBase",
+        "CritDamageBase",
+        "AtkUp",
+        "AtkAdd"
+      ],
+      "weights": {
+        "AtkAdd": 0.55,
+        "AtkUp": 0.7,
+        "CritBase": 1,
+        "CritDamageBase": 0.7,
+        "DamageUpGeneralBase": 0.85
+      },
+      "variants": [
+        {
+          "id": "exe",
+          "name": "Exe — Diabolos",
+          "preferred_sets": [
+            {
+              "set_id": "Suit1",
+              "priority": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

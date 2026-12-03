@@ -2,16 +2,6 @@
   "schema_version": 1,
   "files": [
     {
-      "path": "account/puka_training.json",
-      "schema_version": 1,
-      "sha256": "a4e337e761198d34203b437a3c59b4d70b01304c10ff280851ae9eaccb6a920e",
-      "sources": [
-        "HT/Content/DataAssets/DataAssetSet/Tycoon/DT_PukalandTrainingModifyData.uasset"
-      ],
-      "status": "generated",
-      "warnings": []
-    },
-    {
       "path": "characters/awakening_resonances.json",
       "schema_version": 1,
       "sha256": "71b38f656fa09f05d9f9262feea76aa9894a004cddb0bebd241874479ca78fb7",
@@ -124,7 +114,7 @@
     {
       "path": "combat/action_evidence.json",
       "schema_version": 1,
-      "sha256": "d1fb75f98c1d3c35ebe49abf614f37bfb601acecb79e4c15b213be3f75ae6dfd",
+      "sha256": "0dd994ddbc98e8bab646d71c972c545c8edaa425e502573015d93f62602f906b",
       "sources": [
         "datamine/data/abilities/DataTable/Skill/DT_SkillDamageData.json",
         "datamine/data/abilities/DataTable/Skill/DT_GameplayEffectMappingData.json",
@@ -140,7 +130,7 @@
     {
       "path": "combat/damage.json",
       "schema_version": 1,
-      "sha256": "9439ea8fcfc4ce9601e58034ae093d970d1628dae344eb3ab5aba8b93f8733ee",
+      "sha256": "fa3beae2a5d5997d0b64eab5a99e4662d3d90e7022326d4d3d0e5f2ef1dc6a5f",
       "sources": [
         "generated/combat_catalog_draft.json",
         "datamine/data/characters/manifest.json",
@@ -152,6 +142,7 @@
         "datamine/data/datatables/DataTable/Character/DT_CharacterAbilityConfig.json",
         "config/skill-level-mechanism.json",
         "config/builder-level-projections.json",
+        "datamine/data/abilities/DataTable/Skill/DT_GameplayAbilityTipsData.json",
         "datamine/data/abilities/Blueprints/Abilities/Player/Ability_003_Sagiri/Damage/GE_Player_Sagiri_AirAttack1_Damage/AssetTagsGameplayEffectComponent_0.json",
         "datamine/data/abilities/Blueprints/Abilities/Player/Ability_003_Sagiri/Damage/GE_Player_Sagiri_AirAttack1_Damage/Default__GE_Player_Sagiri_AirAttack1_Damage_C.json",
         "datamine/data/abilities/Blueprints/Abilities/Player/Ability_003_Sagiri/Damage/GE_Player_Sagiri_Melee1_Damage/AssetTagsGameplayEffectComponent_0.json",
@@ -1620,7 +1611,7 @@
     {
       "path": "combat/modifier_values.json",
       "schema_version": 1,
-      "sha256": "f49a4fc28b298cf18270bcfc645da47417d05a25d6ec1a169defb688b4fd135a",
+      "sha256": "9c5ef5a3ea45f9402189c6f5d3f9c68dbf07845a0a8dd6206152cd682ee6f84a",
       "sources": [
         "datamine/data/abilities/manifest.json",
         "config/skill-support-buffs.json",
@@ -1634,7 +1625,7 @@
     {
       "path": "combat/reaction_values.json",
       "schema_version": 1,
-      "sha256": "70c00a5def6db51df4539ed72fba011dd800482d5cd297cfe077e5a8684043c4",
+      "sha256": "f6c02bbe42886dad227d29d936b7c467585690d969668fa91d4dc003374c137b",
       "sources": [
         "datamine/data/abilities/DataTable/Reaction/DT_ReactionExtendDataTable.json",
         "datamine/data/abilities/DataTable/Reaction/DT_ReactionDamageData.json",
@@ -1660,7 +1651,7 @@
     {
       "path": "combat/skill_buffs.json",
       "schema_version": 1,
-      "sha256": "5d9057219be1d64bc9e7e6c7b23ed0318d25a9bc198451f86fba11814b0475b5",
+      "sha256": "8367d01baa1ac05ffc5e3c4abd69ccd9e4ddd2c4719d18f8da052088289a8c4c",
       "sources": [
         "config/skill-support-buffs.json",
         "overrides/team_effect_previews.json",
@@ -1680,7 +1671,7 @@
     {
       "path": "combat/skill_values.json",
       "schema_version": 1,
-      "sha256": "70183dba9d3be0f441daec4808f73aa99bc6c77e593877606718d8b315969940",
+      "sha256": "ee7f0e2e3102dad7529982c7752a26e0b4542e2bd7d815ca734548936a08ee88",
       "sources": [
         "config/skill-values.json",
         "datamine/data/abilities/DataTable/Skill/DT_GameplayAbilityTipsData.json",
@@ -1717,7 +1708,7 @@
     {
       "path": "equipment/arcs.json",
       "schema_version": 1,
-      "sha256": "682677328aab1db6f624184c15141fdc38ac46ab1c91157e97d13b9cab818d78",
+      "sha256": "a336755c694191f9abc155a85bb91fdabc917f8f65bcb7a047a73b712701def8",
       "sources": [
         "generated/fork_stats.json",
         "overrides/equipment-projections.json",
@@ -1929,7 +1920,7 @@
       ],
       "status": "partial",
       "warnings": [
-        "Les projections structurées des bonus sont conservées dans overrides/equipment-projections.json et validées contre le catalogue dataminé."
+        "Les projections structur\u00E9es des bonus sont conserv\u00E9es dans overrides/equipment-projections.json et valid\u00E9es contre le catalogue datamin\u00E9."
       ]
     },
     {
@@ -1967,7 +1958,7 @@
     {
       "path": "locales/en.json",
       "schema_version": 1,
-      "sha256": "1f6ce6dd7d8d9d297b3ab80d84a4ce5bf3b638f1f380517896554a82510f9235",
+      "sha256": "fc704f3a47399ff4976424b3faeb056419ce85e543cd18afb6aa25c92482a759",
       "sources": [
         "datamine/data/localization/en.json",
         "datamine/data/datatables/DataTable/Character/DT_Character.json",
@@ -1988,7 +1979,7 @@
     {
       "path": "locales/fr.json",
       "schema_version": 1,
-      "sha256": "e78c002b223324c22031d371335fca360007529d5a2f50ae35c8153830952e34",
+      "sha256": "667c451c85fe53a787446dcd7ef2946f62cb824ba83a480740b366d8a3438a4b",
       "sources": [
         "datamine/data/localization/fr.json",
         "datamine/data/datatables/DataTable/Character/DT_Character.json",
