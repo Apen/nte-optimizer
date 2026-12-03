@@ -32,7 +32,7 @@ func accountPropertyMessage(name string, payload []byte) completedMessage {
 
 func TestDecoderPersistsStagesImmediatelyAndReturnsLogFailures(t *testing.T) {
 	var events []scanlog.Event
-	_, err := analyzeUDP(context.Background(), nil, 0, "", "", "", "", "", false, func(event scanlog.Event) error {
+	_, err := analyzeUDP(context.Background(), nil, 0, "", "", "", "", "", false, false, func(event scanlog.Event) error {
 		events = append(events, event)
 		return nil
 	})
@@ -40,7 +40,7 @@ func TestDecoderPersistsStagesImmediatelyAndReturnsLogFailures(t *testing.T) {
 		t.Fatalf("stages not persisted: %+v, %v", events, err)
 	}
 	writeFailure := errors.New("synthetic log write failure")
-	_, err = analyzeUDP(context.Background(), nil, 0, "", "", "", "", "", false, func(scanlog.Event) error { return writeFailure })
+	_, err = analyzeUDP(context.Background(), nil, 0, "", "", "", "", "", false, false, func(scanlog.Event) error { return writeFailure })
 	if !errors.Is(err, writeFailure) {
 		t.Fatalf("log write failure lost: %v", err)
 	}

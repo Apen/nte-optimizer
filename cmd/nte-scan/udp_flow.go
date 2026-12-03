@@ -1,10 +1,11 @@
 package main
 
 import (
+	"cmp"
+	"context"
 	"encoding/binary"
-	"fmt"
 	"net"
-	"sort"
+	"slices"
 
 	scannerunreal "nte-optimizer/internal/scanner/unreal"
 )
@@ -37,7 +38,7 @@ type timedUDPPacket struct {
 	data []byte
 }
 
-const maxUDPFlowCandidates = 5
+const maxUDPRecoveryAttempts = 5
 
 type udpFlow struct {
 	key     flowKey
@@ -45,8 +46,8 @@ type udpFlow struct {
 	bytes   int
 }
 
-func rankedUDPFlows(packets []packet, port uint16) []udpFlow {
-	flows := map[flowKey][]timedUDPPacket{}
+func collectUDPFlows(packets []packet, port uint16) map[flowKey]udpFlow {
+	flows := map[flowKey]udpFlow{}
 	for _, packet := range packets {
 		data := packet.data
 		if len(data) < 42 || binary.BigEndian.Uint16(data[12:14]) != 0x0800 {
@@ -82,54 +83,66 @@ func rankedUDPFlows(packets []packet, port uint16) []udpFlow {
 		if isPrivateIPv4(key.src) && isPrivateIPv4(key.dst) {
 			continue
 		}
-		flows[key] = append(flows[key], timedUDPPacket{ts: packet.ts, data: append([]byte(nil), data[udpOffset+8:end]...)})
+		payload := append([]byte(nil), data[udpOffset+8:end]...)
+		flow := flows[key]
+		flow.key = key
+		flow.bytes += len(payload)
+		flow.packets = append(flow.packets, timedUDPPacket{ts: packet.ts, data: payload})
+		flows[key] = flow
 	}
-	candidates := make([]udpFlow, 0, len(flows))
-	for key, flow := range flows {
-		payloadBytes := 0
-		for _, packet := range flow {
-			payloadBytes += len(packet.data)
-		}
-		candidates = append(candidates, udpFlow{key: key, packets: flow, bytes: payloadBytes})
-	}
-	// Order by size, then by key, so ties are deterministic.
-	sort.Slice(candidates, func(i, j int) bool {
-		if candidates[i].bytes != candidates[j].bytes {
-			return candidates[i].bytes > candidates[j].bytes
-		}
-		return fmt.Sprint(candidates[i].key) < fmt.Sprint(candidates[j].key)
-	})
-	if len(candidates) == 0 {
-		return nil
-	}
-	if len(candidates) > maxUDPFlowCandidates {
-		candidates = candidates[:maxUDPFlowCandidates]
-	}
-	return candidates
+	return flows
 }
 
-// selectPrimaryUDPFlow returns the flow carrying the most Unreal game packets
-// among the largest candidates. Size alone is unreliable: tunnels, voice or
-// streaming traffic can exceed the game flow. Without any Unreal packet the
-// largest flow is returned.
-func selectPrimaryUDPFlow(packets []packet, port uint16) (flowKey, []timedUDPPacket, int) {
-	candidates := rankedUDPFlows(packets, port)
-	if len(candidates) == 0 {
-		return flowKey{}, nil, 0
+func compareUDPFlows(a, b udpFlow) int {
+	return cmp.Or(cmp.Compare(b.bytes, a.bytes),
+		cmp.Compare(a.key.src, b.key.src), cmp.Compare(a.key.sport, b.key.sport),
+		cmp.Compare(a.key.dst, b.key.dst), cmp.Compare(a.key.dport, b.key.dport))
+}
+
+func selectPrimaryUDPFlow(flows map[flowKey]udpFlow) udpFlow {
+	var best udpFlow
+	for _, flow := range flows {
+		if flow.bytes > 0 && compareUDPFlows(flow, best) < 0 {
+			best = flow
+		}
 	}
-	best, bestUnreal := candidates[0], -1
-	for _, candidate := range candidates {
+	return best
+}
+
+// Unreal parsing ranks recovery candidates. A parser match alone does not
+// establish that a flow contains account data.
+func rankUDPRecoveryFlows(ctx context.Context, flows map[flowKey]udpFlow, primary flowKey) ([]udpFlow, error) {
+	type scoredFlow struct {
+		flow   udpFlow
+		unreal int
+	}
+	var scored []scoredFlow
+	for key, flow := range flows {
+		if key == primary || flow.bytes == 0 {
+			continue
+		}
 		unreal := 0
-		for _, packet := range candidate.packets {
+		for _, packet := range flow.packets {
+			if err := ctx.Err(); err != nil {
+				return nil, err
+			}
 			if _, ok := scannerunreal.ParsePacket(packet.data); ok {
 				unreal++
 			}
 		}
-		if unreal > bestUnreal {
-			best, bestUnreal = candidate, unreal
+		if unreal > 0 {
+			scored = append(scored, scoredFlow{flow: flow, unreal: unreal})
 		}
 	}
-	return best.key, best.packets, best.bytes
+	slices.SortFunc(scored, func(a, b scoredFlow) int {
+		return cmp.Or(cmp.Compare(b.unreal, a.unreal), compareUDPFlows(a.flow, b.flow))
+	})
+	scored = scored[:min(len(scored), maxUDPRecoveryAttempts)]
+	candidates := make([]udpFlow, 0, len(scored))
+	for _, candidate := range scored {
+		candidates = append(candidates, candidate.flow)
+	}
+	return candidates, nil
 }
 
 func measureUDPFlow(packets []timedUDPPacket) (largest, peakBytes int, peakAt float64) {

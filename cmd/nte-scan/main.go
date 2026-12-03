@@ -202,7 +202,7 @@ func main() {
 	must(scanlog.AppendEvent(*scanLog, coverage))
 	r := report{Input: *input, RawPackets: len(packets), UniquePackets: len(unique), DuplicateAppearances: len(packets) - len(unique)}
 	_ = scanlog.Append(*scanLog, "decode", "started", nil)
-	r.UDP, err = analyzeUDP(ctx, unique, 0, *dumpUDP, *catalog, *characterCatalogPath, *forkCatalogPath, *resourceCatalogPath, *characterProbeOut != "", func(event scanlog.Event) error {
+	r.UDP, err = analyzeUDP(ctx, unique, 0, *dumpUDP, *catalog, *characterCatalogPath, *forkCatalogPath, *resourceCatalogPath, *characterProbeOut != "", *loginCapture, func(event scanlog.Event) error {
 		return scanlog.AppendEvent(*scanLog, event)
 	})
 	if err != nil {
@@ -211,7 +211,7 @@ func main() {
 	must(err)
 	_ = scanlog.Append(*scanLog, "decode", "complete", map[string]int{"udp_packets": r.UDP.Packets, "equipment": r.UDP.DecodedItems, "characters": len(r.UDP.Characters), "arcs": len(r.UDP.Weapons), "resources": len(r.UDP.Resources)})
 	mustScanContext(ctx)
-	if *loginCapture && (r.UDP.DecodedItems == 0 || len(r.UDP.Characters) == 0 || len(r.UDP.Weapons) == 0) {
+	if *loginCapture && !r.UDP.hasRequiredAccountData() {
 		_ = scanlog.AppendWithCode(*scanLog, "validation", "incomplete", "capture_incomplete", map[string]int{
 			"udp_packets": r.UDP.Packets,
 			"equipment":   r.UDP.DecodedItems,
@@ -374,12 +374,72 @@ func recordNames(b []byte) []string {
 	return out
 }
 
-func analyzeUDP(ctx context.Context, ps []packet, port uint16, dumpDir, catalogPath, characterCatalogPath, forkCatalogPath, resourceCatalogPath string, probeCharacters bool, writeDiagnostic func(scanlog.Event) error) (udpReport, error) {
+func (r udpReport) hasRequiredAccountData() bool {
+	return r.DecodedItems > 0 && len(r.Characters) > 0 && len(r.Weapons) > 0
+}
+
+func analyzeUDP(ctx context.Context, ps []packet, port uint16, dumpDir, catalogPath, characterCatalogPath, forkCatalogPath, resourceCatalogPath string, probeCharacters, guided bool, writeDiagnostic func(scanlog.Event) error) (udpReport, error) {
 	if err := ctx.Err(); err != nil {
 		return udpReport{}, err
 	}
-	key, packets, best := selectPrimaryUDPFlow(ps, port)
-	r := udpReport{Flow: fmt.Sprintf("%s:%d -> %s:%d", key.src, key.sport, key.dst, key.dport), Packets: len(packets), PayloadBytes: best, writeDiagnostic: writeDiagnostic}
+	flows := collectUDPFlows(ps, port)
+	primary := selectPrimaryUDPFlow(flows)
+	decode := func(flow udpFlow, dump string, diagnostic func(scanlog.Event) error) (udpReport, error) {
+		return analyzeUDPFlow(ctx, flow, dump, catalogPath, characterCatalogPath, forkCatalogPath, resourceCatalogPath, probeCharacters, diagnostic)
+	}
+	if !guided {
+		return decode(primary, dumpDir, writeDiagnostic)
+	}
+	initial, err := decode(primary, "", writeDiagnostic)
+	if err != nil {
+		return initial, err
+	}
+	selected, result, err := recoverUDPFlow(ctx, flows, primary, initial, func(flow udpFlow) (udpReport, error) {
+		return decode(flow, "", nil)
+	})
+	if err != nil {
+		return result, err
+	}
+	if selected.key != primary.key && writeDiagnostic != nil {
+		for _, event := range result.Diagnostics {
+			if err := writeDiagnostic(event); err != nil {
+				return result, err
+			}
+		}
+	}
+	// Generate optional dumps only for the flow whose report will be returned.
+	if dumpDir != "" {
+		_, err = decode(selected, dumpDir, nil)
+	}
+	return result, err
+}
+
+func recoverUDPFlow(ctx context.Context, flows map[flowKey]udpFlow, primary udpFlow, initial udpReport, decode func(udpFlow) (udpReport, error)) (udpFlow, udpReport, error) {
+	if initial.hasRequiredAccountData() || len(flows) < 2 {
+		return primary, initial, ctx.Err()
+	}
+	candidates, err := rankUDPRecoveryFlows(ctx, flows, primary.key)
+	if err != nil {
+		return primary, initial, err
+	}
+	for _, candidate := range candidates {
+		result, err := decode(candidate)
+		if err != nil {
+			return primary, initial, err
+		}
+		if result.hasRequiredAccountData() {
+			return candidate, result, nil
+		}
+	}
+	return primary, initial, ctx.Err()
+}
+
+func analyzeUDPFlow(ctx context.Context, flow udpFlow, dumpDir, catalogPath, characterCatalogPath, forkCatalogPath, resourceCatalogPath string, probeCharacters bool, writeDiagnostic func(scanlog.Event) error) (udpReport, error) {
+	if err := ctx.Err(); err != nil {
+		return udpReport{}, err
+	}
+	key, packets := flow.key, flow.packets
+	r := udpReport{Flow: fmt.Sprintf("%s:%d -> %s:%d", key.src, key.sport, key.dst, key.dport), Packets: len(packets), PayloadBytes: flow.bytes, writeDiagnostic: writeDiagnostic}
 	r.diagnostic("decode_transport", "started", "", map[string]int{"udp_packets": len(packets)})
 	if r.diagnosticErr != nil {
 		return r, r.diagnosticErr

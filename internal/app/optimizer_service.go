@@ -332,7 +332,7 @@ func (s OptimizerService) optimizeTunedWithArc(ctx context.Context, inv nte.Inve
 		return OptimizationResult{}, err
 	}
 	if progression.Arc != nil && arcs.option == nil {
-		return OptimizationResult{}, invalidArcProgression(fmt.Errorf("Arc progression simulation requires a selected owned Arc"))
+		return OptimizationResult{}, invalidArcProgression(fmt.Errorf("progression simulation requires a selected owned Arc"))
 	}
 	additional := arcs.additional[""]
 	var arcOption *optimizer.ArcOption
