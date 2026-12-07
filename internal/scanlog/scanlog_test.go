@@ -3,6 +3,8 @@ package scanlog
 import (
 	"path/filepath"
 	"testing"
+
+	"nte-optimizer/internal/buildinfo"
 )
 
 func TestStartAppendAndRead(t *testing.T) {
@@ -10,11 +12,12 @@ func TestStartAppendAndRead(t *testing.T) {
 	if err := Start(path, 35); err != nil {
 		t.Fatal(err)
 	}
-	if err := Append(path, "capture", "complete", map[string]int{"packets": 42}); err != nil {
+	if err := AppendVersion(path, "diagnostic_log", "complete", nil); err != nil {
 		t.Fatal(err)
 	}
 	events, err := Read(path)
-	if err != nil || len(events) != 2 || events[0].Counts["duration_seconds"] != 35 || events[1].Counts["packets"] != 42 {
+	if err != nil || len(events) != 2 || events[0].Counts["duration_seconds"] != 35 ||
+		events[0].Version != buildinfo.Version || events[1].Version != buildinfo.Version {
 		t.Fatalf("events=%#v err=%v", events, err)
 	}
 	if err := Start(path, 60); err != nil {

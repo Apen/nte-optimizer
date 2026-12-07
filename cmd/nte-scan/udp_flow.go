@@ -46,25 +46,44 @@ type udpFlow struct {
 	bytes   int
 }
 
-func collectUDPFlows(packets []packet, port uint16) map[flowKey]udpFlow {
+type udpFilterCounts struct {
+	admitted, portExcluded, privateEndpoints, malformed int
+}
+
+func (c udpFilterCounts) counts() map[string]int {
+	return map[string]int{
+		"udp_admitted":          c.admitted,
+		"udp_port_excluded":     c.portExcluded,
+		"udp_private_endpoints": c.privateEndpoints,
+		"udp_malformed":         c.malformed,
+	}
+}
+
+func collectUDPFlows(packets []packet, port uint16, counts *udpFilterCounts) map[flowKey]udpFlow {
+	if counts == nil {
+		counts = &udpFilterCounts{}
+	}
 	flows := map[flowKey]udpFlow{}
 	for _, packet := range packets {
 		data := packet.data
-		if len(data) < 42 || binary.BigEndian.Uint16(data[12:14]) != 0x0800 {
+		if len(data) < 24 || binary.BigEndian.Uint16(data[12:14]) != 0x0800 || data[23] != 17 {
 			continue
 		}
 		ipOffset := 14
 		headerLength := int(data[ipOffset]&15) * 4
-		if headerLength < 20 || len(data) < ipOffset+headerLength+8 || data[ipOffset+9] != 17 {
+		if headerLength < 20 || len(data) < ipOffset+headerLength+8 {
+			counts.malformed++
 			continue
 		}
 		udpOffset := ipOffset + headerLength
 		sourcePort := binary.BigEndian.Uint16(data[udpOffset : udpOffset+2])
 		destinationPort := binary.BigEndian.Uint16(data[udpOffset+2 : udpOffset+4])
 		if port != 0 && sourcePort != port && destinationPort != port {
+			counts.portExcluded++
 			continue
 		}
 		if port == 0 && (sourcePort == 53 || destinationPort == 53 || sourcePort == 443 || destinationPort == 443 || sourcePort == 5353 || destinationPort == 5353) {
+			counts.portExcluded++
 			continue
 		}
 		end := udpOffset + int(binary.BigEndian.Uint16(data[udpOffset+4:udpOffset+6]))
@@ -72,6 +91,7 @@ func collectUDPFlows(packets []packet, port uint16) map[flowKey]udpFlow {
 			end = len(data)
 		}
 		if udpOffset+8 > end {
+			counts.malformed++
 			continue
 		}
 		key := flowKey{
@@ -81,6 +101,7 @@ func collectUDPFlows(packets []packet, port uint16) map[flowKey]udpFlow {
 			dport: destinationPort,
 		}
 		if isPrivateIPv4(key.src) && isPrivateIPv4(key.dst) {
+			counts.privateEndpoints++
 			continue
 		}
 		payload := append([]byte(nil), data[udpOffset+8:end]...)
@@ -89,6 +110,7 @@ func collectUDPFlows(packets []packet, port uint16) map[flowKey]udpFlow {
 		flow.bytes += len(payload)
 		flow.packets = append(flow.packets, timedUDPPacket{ts: packet.ts, data: payload})
 		flows[key] = flow
+		counts.admitted++
 	}
 	return flows
 }
@@ -111,7 +133,7 @@ func selectPrimaryUDPFlow(flows map[flowKey]udpFlow) udpFlow {
 
 // Unreal parsing ranks recovery candidates. A parser match alone does not
 // establish that a flow contains account data.
-func rankUDPRecoveryFlows(ctx context.Context, flows map[flowKey]udpFlow, primary flowKey) ([]udpFlow, error) {
+func rankUDPRecoveryFlows(ctx context.Context, flows map[flowKey]udpFlow, primary flowKey) ([]udpFlow, int, error) {
 	type scoredFlow struct {
 		flow   udpFlow
 		unreal int
@@ -124,7 +146,7 @@ func rankUDPRecoveryFlows(ctx context.Context, flows map[flowKey]udpFlow, primar
 		unreal := 0
 		for _, packet := range flow.packets {
 			if err := ctx.Err(); err != nil {
-				return nil, err
+				return nil, 0, err
 			}
 			if _, ok := scannerunreal.ParsePacket(packet.data); ok {
 				unreal++
@@ -137,12 +159,13 @@ func rankUDPRecoveryFlows(ctx context.Context, flows map[flowKey]udpFlow, primar
 	slices.SortFunc(scored, func(a, b scoredFlow) int {
 		return cmp.Or(cmp.Compare(b.unreal, a.unreal), compareUDPFlows(a.flow, b.flow))
 	})
-	scored = scored[:min(len(scored), maxUDPRecoveryAttempts)]
+	eligible := len(scored)
+	scored = scored[:min(eligible, maxUDPRecoveryAttempts)]
 	candidates := make([]udpFlow, 0, len(scored))
 	for _, candidate := range scored {
 		candidates = append(candidates, candidate.flow)
 	}
-	return candidates, nil
+	return candidates, eligible, nil
 }
 
 func measureUDPFlow(packets []timedUDPPacket) (largest, peakBytes int, peakAt float64) {

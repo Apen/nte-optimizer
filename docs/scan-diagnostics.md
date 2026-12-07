@@ -64,6 +64,22 @@ million packets. It retains IPv4 Ethernet UDP packets and TCP port 30031, matchi
 the scanner's current transport consumers. Unrelated TCP bytes are never retained
 in the packet set. Unsupported network formats are not inferred.
 
+When the primary UDP flow lacks required account records, the log reports
+how many flows passed UDP filtering, how many alternatives matched the Unreal
+parser and how many were scheduled for a retry. Each completed retry reports
+packet and decoded record counts. A successful retry also publishes its detailed
+decoder stages. Flow endpoints are omitted from the diagnostic log.
+The scan start records the application version, and the diagnostic log stage
+records the scanner executable version. The structure stage and retry summaries
+contain aggregate counts of unparsed UDP packets, distinct Unreal channels,
+fragment assemblies, export blocks and recognized `InventoryComponent` blocks.
+They omit channel numbers, export identifiers and payload bytes.
+Each retry records its ordinal before decoding and reports the candidate
+sightings and rejection phases for each record domain reached. An interrupted
+retry keeps the stages written so far. The IPv4 UDP flow filter counts retained,
+port-filtered, private-to-private and malformed packets within the IPv4 UDP input
+that reached it after packet selection and deduplication.
+
 The coverage interval uses all source packets, including excluded TCP traffic,
 so filtering cannot hide a shortened recording. Guided scans warn when packet
 timestamps cover over two seconds less than requested. A quiet beginning or end
@@ -210,11 +226,13 @@ if (-not $retainedFile) { throw 'No retained capture exists.' }
 $replayDirectory = Join-Path ([IO.Path]::GetTempPath()) ('nte-replay-' + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $replayDirectory | Out-Null
 $replayLog = Join-Path $replayDirectory 'scan-diagnostic.jsonl'
-New-Item -ItemType File -Path $replayLog | Out-Null
-& .\nte-scan.exe -input $retainedFile.FullName -scan-log $replayLog
+& .\nte-scan.exe -replay-guided -input $retainedFile.FullName -scan-log $replayLog
 ```
 
-Only `scan-diagnostic.jsonl` is designed for sharing. The helper's normal
+Guided replay uses the same UDP recovery and required-account-data check as a
+live guided scan. It creates a new diagnostic log and exits with an error when the
+required data is missing. Plain `-input` still decodes the primary flow for
+offline analysis. Only `scan-diagnostic.jsonl` is designed for sharing. The helper's normal
 console output and optional raw exports are separate private research data.
 
 Synthetic scanner tests cover absent properties, unaligned envelopes, truncated

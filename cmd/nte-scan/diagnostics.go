@@ -68,3 +68,23 @@ func (r *udpReport) domainDiagnostic(stage string, d *recordDiagnostics, unique 
 	}
 	r.diagnostic(stage, status, code, d.counts)
 }
+
+func (r *udpReport) structureCounts() map[string]int {
+	return map[string]int{
+		"udp_unparsed_packets":         r.Packets - r.UnrealPackets,
+		"unreal_channels":              len(r.Channels),
+		"unreal_fragment_assemblies":   r.Assemblies,
+		"unreal_export_blocks":         r.ExportBunches,
+		"unreal_decoded_export_blocks": r.ExportParseSuccess,
+		"inventory_component_payloads": r.InventoryPayloads,
+	}
+}
+
+func isRecordDomain(stage string) bool {
+	switch stage {
+	case "decode_equipment", "decode_characters", "decode_arcs", "decode_resources":
+		return true
+	default:
+		return false
+	}
+}

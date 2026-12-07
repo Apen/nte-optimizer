@@ -7,6 +7,8 @@ import (
 	"os"
 	"path/filepath"
 	"time"
+
+	"nte-optimizer/internal/buildinfo"
 )
 
 // Event contains only fixed diagnostic codes and aggregate counts. Never add
@@ -15,6 +17,8 @@ type Event struct {
 	Time   string `json:"time"`
 	Stage  string `json:"stage"`
 	Status string `json:"status"`
+	// Version comes from the executable writing the event.
+	Version string `json:"version,omitempty"`
 	// Code is a fixed, privacy-safe diagnostic identifier. Never put raw errors,
 	// paths, packet contents, or account identifiers here.
 	Code   string         `json:"code,omitempty"`
@@ -30,7 +34,11 @@ func Start(path string, seconds int) error {
 	if err := os.WriteFile(path, nil, 0o600); err != nil {
 		return err
 	}
-	return Append(path, "scan", "started", map[string]int{"duration_seconds": seconds})
+	return AppendVersion(path, "scan", "started", map[string]int{"duration_seconds": seconds})
+}
+
+func AppendVersion(path, stage, status string, counts map[string]int) error {
+	return AppendEvent(path, Event{Time: time.Now().UTC().Format(time.RFC3339), Stage: stage, Status: status, Version: buildinfo.Version, Counts: counts})
 }
 
 func Append(path, stage, status string, counts map[string]int) error {

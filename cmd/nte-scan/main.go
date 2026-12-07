@@ -119,6 +119,7 @@ func main() {
 	resourceCatalogPath := flag.String("resource-catalog", "resources.json", "NTE resources.json catalog")
 	outputDir := flag.String("output-dir", "", "write all domain JSON files to this directory")
 	loginCapture := flag.Bool("login-capture", false, "capture login traffic and export all JSON files")
+	replayGuided := flag.Bool("replay-guided", false, "validate an existing PCAPNG using guided UDP recovery and write only the diagnostic log")
 	retainCapture := flag.Bool("retain-capture", false, "keep a private PCAPNG copy outside temporary input for offline diagnosis")
 	stopPktmonFirst := flag.Bool("stop-pktmon-first", false, "stop all Pktmon collection before a user-requested recovery scan")
 	loginSeconds := flag.Int("login-seconds", 30, "maximum guided capture duration")
@@ -138,6 +139,12 @@ func main() {
 	if *retainCapture && !*loginCapture {
 		must(fmt.Errorf("-retain-capture requires -login-capture"))
 	}
+	if *replayGuided && (*loginCapture || *capture != "" || *scanLog == "" || *jsonOut ||
+		*dumpUDP != "" || *outputDir != "" || *inventoryOut != "" || *charactersOut != "" ||
+		*characterProbeOut != "" || *weaponsOut != "") {
+		must(fmt.Errorf("-replay-guided requires a new -scan-log path and accepts no capture or export options"))
+	}
+	guided := *loginCapture || *replayGuided
 	*catalog = resolveDataFile(*catalog, "equipment.json")
 	*characterCatalogPath = resolveDataFile(*characterCatalogPath, "characters.json")
 	*forkCatalogPath = resolveDataFile(*forkCatalogPath, "forks.json")
@@ -146,10 +153,17 @@ func main() {
 		must(captureMode(ctx, *capture))
 		return
 	}
-	if *loginCapture {
-		if err := scanlog.AppendWithCode(*scanLog, "diagnostic_log", "complete", "", nil); err != nil {
-			must(&captureDiagnosticError{code: "diagnostic_log_not_writable", err: fmt.Errorf("local scan diagnostic is not writable: %w", err)})
+	if *replayGuided {
+		logFile, err := os.OpenFile(*scanLog, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)
+		if err != nil {
+			must(fmt.Errorf("create guided replay log: %w", err))
 		}
+		must(logFile.Close())
+	}
+	if err := scanlog.AppendVersion(*scanLog, "diagnostic_log", "complete", nil); err != nil {
+		must(&captureDiagnosticError{code: "diagnostic_log_not_writable", err: fmt.Errorf("local scan diagnostic is not writable: %w", err)})
+	}
+	if *loginCapture {
 		_ = scanlog.Append(*scanLog, "capture", "started", nil)
 		pcap, err := captureLoginAutoWithProgressAndRecovery(ctx, "", time.Duration(*loginSeconds)*time.Second, *stopPktmonFirst, func(stage, status string) {
 			code := ""
@@ -202,7 +216,7 @@ func main() {
 	must(scanlog.AppendEvent(*scanLog, coverage))
 	r := report{Input: *input, RawPackets: len(packets), UniquePackets: len(unique), DuplicateAppearances: len(packets) - len(unique)}
 	_ = scanlog.Append(*scanLog, "decode", "started", nil)
-	r.UDP, err = analyzeUDP(ctx, unique, 0, *dumpUDP, *catalog, *characterCatalogPath, *forkCatalogPath, *resourceCatalogPath, *characterProbeOut != "", *loginCapture, func(event scanlog.Event) error {
+	r.UDP, err = analyzeUDP(ctx, unique, 0, *dumpUDP, *catalog, *characterCatalogPath, *forkCatalogPath, *resourceCatalogPath, *characterProbeOut != "", guided, func(event scanlog.Event) error {
 		return scanlog.AppendEvent(*scanLog, event)
 	})
 	if err != nil {
@@ -211,14 +225,22 @@ func main() {
 	must(err)
 	_ = scanlog.Append(*scanLog, "decode", "complete", map[string]int{"udp_packets": r.UDP.Packets, "equipment": r.UDP.DecodedItems, "characters": len(r.UDP.Characters), "arcs": len(r.UDP.Weapons), "resources": len(r.UDP.Resources)})
 	mustScanContext(ctx)
-	if *loginCapture && !r.UDP.hasRequiredAccountData() {
+	if guided && !r.UDP.hasRequiredAccountData() {
 		_ = scanlog.AppendWithCode(*scanLog, "validation", "incomplete", "capture_incomplete", map[string]int{
 			"udp_packets": r.UDP.Packets,
 			"equipment":   r.UDP.DecodedItems,
 			"characters":  len(r.UDP.Characters),
 			"arcs":        len(r.UDP.Weapons),
 		})
-		must(fmt.Errorf("incomplete capture: equipment=%d, characters=%d, Arcs=%d; start another guided scan and log in while the capture is active", r.UDP.DecodedItems, len(r.UDP.Characters), len(r.UDP.Weapons)))
+		message := fmt.Sprintf("incomplete capture: equipment=%d, characters=%d, Arcs=%d", r.UDP.DecodedItems, len(r.UDP.Characters), len(r.UDP.Weapons))
+		if *loginCapture {
+			message += "; start another guided scan and log in while the capture is active"
+		}
+		must(errors.New(message))
+	}
+	if *replayGuided {
+		must(scanlog.Append(*scanLog, "validation", "complete", nil))
+		return
 	}
 	if *inventoryOut != "" {
 		b, err := json.MarshalIndent(r.UDP.Items, "", "  ")
@@ -382,7 +404,8 @@ func analyzeUDP(ctx context.Context, ps []packet, port uint16, dumpDir, catalogP
 	if err := ctx.Err(); err != nil {
 		return udpReport{}, err
 	}
-	flows := collectUDPFlows(ps, port)
+	filter := udpFilterCounts{}
+	flows := collectUDPFlows(ps, port, &filter)
 	primary := selectPrimaryUDPFlow(flows)
 	decode := func(flow udpFlow, dump string, diagnostic func(scanlog.Event) error) (udpReport, error) {
 		return analyzeUDPFlow(ctx, flow, dump, catalogPath, characterCatalogPath, forkCatalogPath, resourceCatalogPath, probeCharacters, diagnostic)
@@ -390,18 +413,26 @@ func analyzeUDP(ctx context.Context, ps []packet, port uint16, dumpDir, catalogP
 	if !guided {
 		return decode(primary, dumpDir, writeDiagnostic)
 	}
+	selection := udpReport{writeDiagnostic: writeDiagnostic}
+	selection.diagnostic("decode_udp_filter", "complete", "", filter.counts())
+	if selection.diagnosticErr != nil {
+		return udpReport{}, selection.diagnosticErr
+	}
 	initial, err := decode(primary, "", writeDiagnostic)
 	if err != nil {
 		return initial, err
 	}
-	selected, result, err := recoverUDPFlow(ctx, flows, primary, initial, func(flow udpFlow) (udpReport, error) {
-		return decode(flow, "", nil)
+	selected, result, err := recoverUDPFlow(ctx, flows, primary, initial, func(flow udpFlow, diagnostic func(scanlog.Event) error) (udpReport, error) {
+		return decode(flow, "", diagnostic)
 	})
 	if err != nil {
 		return result, err
 	}
 	if selected.key != primary.key && writeDiagnostic != nil {
 		for _, event := range result.Diagnostics {
+			if isRecordDomain(event.Stage) {
+				continue
+			}
 			if err := writeDiagnostic(event); err != nil {
 				return result, err
 			}
@@ -414,20 +445,69 @@ func analyzeUDP(ctx context.Context, ps []packet, port uint16, dumpDir, catalogP
 	return result, err
 }
 
-func recoverUDPFlow(ctx context.Context, flows map[flowKey]udpFlow, primary udpFlow, initial udpReport, decode func(udpFlow) (udpReport, error)) (udpFlow, udpReport, error) {
-	if initial.hasRequiredAccountData() || len(flows) < 2 {
+func recoverUDPFlow(ctx context.Context, flows map[flowKey]udpFlow, primary udpFlow, initial udpReport, decode func(udpFlow, func(scanlog.Event) error) (udpReport, error)) (udpFlow, udpReport, error) {
+	if initial.hasRequiredAccountData() {
 		return primary, initial, ctx.Err()
 	}
-	candidates, err := rankUDPRecoveryFlows(ctx, flows, primary.key)
+	candidates, eligible, err := rankUDPRecoveryFlows(ctx, flows, primary.key)
 	if err != nil {
 		return primary, initial, err
 	}
-	for _, candidate := range candidates {
-		result, err := decode(candidate)
-		if err != nil {
-			return primary, initial, err
+	initial.diagnostic("decode_udp_recovery", "started", "udp_recovery_selection", map[string]int{
+		"udp_flows": len(flows), "udp_recovery_eligible": eligible, "udp_recovery_scheduled": len(candidates),
+	})
+	if initial.diagnosticErr != nil {
+		return primary, initial, initial.diagnosticErr
+	}
+	for index, candidate := range candidates {
+		attempt := index + 1
+		initial.diagnostic("decode_udp_recovery_attempt", "started", "", map[string]int{
+			"udp_recovery_attempt": attempt, "udp_packets": len(candidate.packets),
+		})
+		if initial.diagnosticErr != nil {
+			return primary, initial, initial.diagnosticErr
 		}
-		if result.hasRequiredAccountData() {
+		result, err := decode(candidate, func(event scanlog.Event) error {
+			if !isRecordDomain(event.Stage) {
+				return nil
+			}
+			counts := make(map[string]int, len(event.Counts)+3)
+			for key, count := range event.Counts {
+				counts[key] = count
+			}
+			counts["udp_recovery_attempt"] = attempt
+			if event.Status == "complete" || event.Status == "partial" {
+				counts["candidates"] = event.Counts["candidates"]
+				counts["accepted_sightings"] = event.Counts["accepted_sightings"]
+			}
+			event.Counts = counts
+			if initial.writeDiagnostic != nil {
+				return initial.writeDiagnostic(event)
+			}
+			return nil
+		})
+		if err != nil {
+			initial.diagnostic("decode_udp_recovery_attempt", "failed", "decode_failed", map[string]int{"udp_recovery_attempt": attempt})
+			return primary, initial, errors.Join(err, initial.diagnosticErr)
+		}
+		complete := result.hasRequiredAccountData()
+		status := "rejected"
+		if complete {
+			status = "complete"
+		}
+		counts := result.structureCounts()
+		counts["udp_recovery_attempt"] = index + 1
+		counts["udp_packets"] = result.Packets
+		counts["unreal_packets"] = result.UnrealPackets
+		counts["equipment"] = result.DecodedItems
+		counts["characters"] = len(result.Characters)
+		counts["arcs"] = len(result.Weapons)
+		counts["resources"] = len(result.Resources)
+		initial.diagnostic("decode_udp_recovery_attempt", status, "", counts)
+		if initial.diagnosticErr != nil {
+			return primary, initial, initial.diagnosticErr
+		}
+		if complete {
 			return candidate, result, nil
 		}
 	}
@@ -460,6 +540,7 @@ func analyzeUDPFlow(ctx context.Context, flow udpFlow, dumpDir, catalogPath, cha
 	if err := inspectCompletedMessages(ctx, &r, completed, inventoryGUIDs, dumpDir); err != nil {
 		return r, err
 	}
+	r.diagnostic("decode_structure", "complete", "", r.structureCounts())
 	if err := decodeDomains(ctx, &r, packets, completed, catalogPath, characterCatalogPath, forkCatalogPath, resourceCatalogPath, probeCharacters); err != nil {
 		return r, err
 	}
