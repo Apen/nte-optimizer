@@ -139,7 +139,7 @@ if ($DeployDirectory) {
     }
 
     [IO.Directory]::CreateDirectory($launchDirectory) | Out-Null
-    foreach ($entry in @("data", "assets", "internal", "LICENSE-LUCIDE.txt", "nte-scan.exe")) {
+    foreach ($entry in @("data", "assets", "internal", "nte-scan.exe")) {
         Copy-Item -LiteralPath (Join-Path $packageDir $entry) -Destination $launchDirectory -Recurse -Force
     }
     Copy-Item -LiteralPath $executable -Destination $launchExecutable -Force
