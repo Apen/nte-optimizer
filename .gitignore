@@ -2,9 +2,5 @@
 /workspace/
 /*coverage*.out
 /build/
-/frontend/node_modules/
-/frontend/.npm-cache/
-/frontend/dist/*
-!/frontend/dist/.gitkeep
 /IDEAS.md
 /PACKET_MAP.md

@@ -1,12 +1,14 @@
 [CmdletBinding()]
 param(
-    [string]$Archive = ""
+    [string]$Archive = "",
+
+    [string]$ExecutableName = "nte-optimizer-mygo.exe"
 )
 
 $ErrorActionPreference = "Stop"
 $projectDir = Split-Path -Parent $PSScriptRoot
 if ([string]::IsNullOrWhiteSpace($Archive)) {
-    $Archive = Join-Path $projectDir "build\release\nte-optimizer-windows.zip"
+    $Archive = Join-Path $projectDir "build/release/nte-optimizer-mygo-windows.zip"
 }
 $Archive = [System.IO.Path]::GetFullPath($Archive)
 if (-not (Test-Path -LiteralPath $Archive -PathType Leaf)) {
@@ -15,17 +17,19 @@ if (-not (Test-Path -LiteralPath $Archive -PathType Leaf)) {
 
 $smokeRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("nte-optimizer-release-smoke-" + [guid]::NewGuid().ToString("N"))
 $oldLocalAppData = $env:LOCALAPPDATA
-$desktop = $null
+$desktopProcess = $null
 try {
     New-Item -ItemType Directory -Path $smokeRoot | Out-Null
     Expand-Archive -LiteralPath $Archive -DestinationPath $smokeRoot
 
-    $desktopPath = Join-Path $smokeRoot "nte-optimizer.exe"
+    $desktopPath = Join-Path $smokeRoot $ExecutableName
     $scannerPath = Join-Path $smokeRoot "nte-scan.exe"
     $required = @(
         $desktopPath,
         $scannerPath,
+        (Join-Path $smokeRoot "assets\game_ui\characters"),
         (Join-Path $smokeRoot "data\game\account\puka_training.json"),
+        (Join-Path $smokeRoot "data\presentation\fr.json"),
         (Join-Path $smokeRoot "data\optimizer\config.json"),
         (Join-Path $smokeRoot "data\recommendations\targets")
     )
@@ -41,17 +45,20 @@ try {
     }
 
     $env:LOCALAPPDATA = Join-Path $smokeRoot "UserData"
-    $desktop = Start-Process -FilePath $desktopPath -WorkingDirectory $smokeRoot -WindowStyle Hidden -PassThru
+    $desktopProcess = Start-Process -FilePath $desktopPath -WorkingDirectory $smokeRoot -WindowStyle Hidden -PassThru
     Start-Sleep -Seconds 3
-    if ($desktop.HasExited) {
-        throw "Packaged desktop application exited during startup with code $($desktop.ExitCode)."
+    if ($desktopProcess.HasExited) {
+        throw "Packaged desktop application exited during startup with code $($desktopProcess.ExitCode)."
     }
-    Write-Host "[SMOKE] Packaged scanner and desktop started successfully." -ForegroundColor Green
+    if (!(Test-Path -LiteralPath (Join-Path $env:LOCALAPPDATA "NTE Optimizer") -PathType Container)) {
+        throw "Packaged MyGo did not initialize its isolated account workspace."
+    }
+    Write-Host "[SMOKE] Packaged scanner and MyGo desktop started successfully." -ForegroundColor Green
 }
 finally {
-    if ($null -ne $desktop -and -not $desktop.HasExited) {
-        Stop-Process -Id $desktop.Id -Force
-        $desktop.WaitForExit()
+    if ($null -ne $desktopProcess -and -not $desktopProcess.HasExited) {
+        Stop-Process -Id $desktopProcess.Id -Force
+        $desktopProcess.WaitForExit()
     }
     $env:LOCALAPPDATA = $oldLocalAppData
     $expectedPrefix = [System.IO.Path]::GetFullPath([System.IO.Path]::GetTempPath())

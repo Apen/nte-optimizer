@@ -1,6 +1,13 @@
 package updatecheck
 
-import "testing"
+import (
+	"context"
+	"encoding/json"
+	"io"
+	"net/http"
+	"strings"
+	"testing"
+)
 
 func TestCompareVersions(t *testing.T) {
 	for _, test := range []struct {
@@ -17,13 +24,55 @@ func TestCompareVersions(t *testing.T) {
 	}
 }
 
-func TestReleaseDownloadURLPrefersWindowsArchive(t *testing.T) {
-	value := release{HTMLURL: "https://example.test/release"}
-	value.Assets = append(value.Assets, struct {
-		Name               string `json:"name"`
-		BrowserDownloadURL string `json:"browser_download_url"`
-	}{Name: "NTE-Optimizer-Windows.zip", BrowserDownloadURL: "https://example.test/app.zip"})
-	if got := releaseDownloadURL(value); got != "https://example.test/app.zip" {
-		t.Fatalf("unexpected download URL %q", got)
+func TestReleaseDownloadURLRequiresNativeWindowsArchive(t *testing.T) {
+	const oldURL = "https://example.test/nte-optimizer-windows.zip"
+	const nativeURL = releaseDownloadPrefix + "v0.2.0/" + nativeWindowsArchive
+	var published release
+	if err := json.Unmarshal([]byte(`{"tag_name":"v0.2.0","html_url":"https://example.test/release","assets":[{"name":"nte-optimizer-mygo-windows.zip","browser_download_url":"`+nativeURL+`"},{"name":"nte-optimizer-windows.zip","browser_download_url":"`+oldURL+`"}]}`), &published); err != nil {
+		t.Fatal(err)
+	}
+	if got := nativeReleaseDownloadURL(published); got != nativeURL {
+		t.Fatalf("native download = %q, want %q", got, nativeURL)
+	}
+	published.Assets = published.Assets[1:]
+	if got := nativeReleaseDownloadURL(published); got != "" {
+		t.Fatalf("release without MyGo offered %q", got)
+	}
+}
+
+type releaseTransport func(*http.Request) (*http.Response, error)
+
+func (transport releaseTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	return transport(req)
+}
+
+func TestCheckNativeRequiresAnEligibleNewerPackage(t *testing.T) {
+	const eligible = releaseDownloadPrefix + "v0.2.0/" + nativeWindowsArchive
+	for _, test := range []struct {
+		name, current, tag, assetURL string
+		available, fetched           bool
+	}{
+		{"stable update", "v0.1.0", "v0.2.0", eligible, true, true},
+		{"same version", "v0.2.0", "v0.2.0", eligible, false, true},
+		{"development build", "dev", "v0.2.0", eligible, false, false},
+		{"missing package", "v0.1.0", "v0.2.0", "", false, true},
+		{"wrong package", "v0.1.0", "v0.2.0", releaseDownloadPrefix + "v0.2.0/nte-optimizer-windows.zip", false, true},
+		{"native package from another release", "v0.1.0", "v0.2.0", releaseDownloadPrefix + "v0.1.0/" + nativeWindowsArchive, false, true},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			fetched := false
+			client := &http.Client{Transport: releaseTransport(func(req *http.Request) (*http.Response, error) {
+				fetched = true
+				if req.URL.String() != latestReleaseURL || req.Method != http.MethodGet {
+					t.Fatalf("unexpected request %s %s", req.Method, req.URL)
+				}
+				payload := `{"tag_name":"` + test.tag + `","assets":[{"name":"` + nativeWindowsArchive + `","browser_download_url":"` + test.assetURL + `"}]}`
+				return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(payload))}, nil
+			})}
+			update, err := CheckNative(context.Background(), client, test.current)
+			if err != nil || update.Available != test.available || fetched != test.fetched || (test.available && update.DownloadURL != eligible) {
+				t.Fatalf("unexpected update %+v, fetched=%t, err=%v", update, fetched, err)
+			}
+		})
 	}
 }

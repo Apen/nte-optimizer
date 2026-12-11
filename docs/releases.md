@@ -18,8 +18,8 @@ application, smoke-tests the portable archive, creates the GitHub Release, and
 attaches both files:
 
 ```text
-nte-optimizer-windows.zip
-nte-optimizer-windows.zip.sha256
+nte-optimizer-mygo-windows.zip
+nte-optimizer-mygo-windows.zip.sha256
 ```
 
 ## Publish manually
@@ -45,15 +45,14 @@ From a clean repository root:
 .\scripts\build-app.ps1 -Quality -SmokeTest
 ```
 
-The script injects the Git-derived version, commit, and UTC build date, then
+The script injects the requested version (or dev), Git commit, and UTC build date, then
 produces:
 
 ```text
-build/bin/nte-optimizer.exe
-build/bin/nte-scan.exe
-build/release/nte-optimizer/
-build/release/nte-optimizer-windows.zip
-build/release/nte-optimizer-windows.zip.sha256
+build/mygo-portable/<build-id>/portable/nte-optimizer-mygo.exe
+build/mygo-portable/<build-id>/portable/nte-scan.exe
+build/release/nte-optimizer-mygo-windows.zip
+build/release/nte-optimizer-mygo-windows.zip.sha256
 ```
 
 The portable directory and ZIP include both executables and the complete static
@@ -73,13 +72,13 @@ Build to another executable name:
 .\scripts\build-app.ps1 -Name nte-optimizer-dev.exe
 ```
 
-Start the application after a successful build:
+Build and launch MyGo from the stable local directory:
 
 ```powershell
 .\scripts\build-app.ps1 -Launch
 ```
 
-Options can be combined.
+With -Launch alone, the script refreshes build/mygo-portable/current/portable without creating an archive. Use -SmokeTest to also build and verify a release archive.
 
 ### Test the update notification
 
@@ -97,7 +96,7 @@ requires Internet access and a public GitHub Release newer than the value given
 to `-Version`.
 
 Close any running copy of NTE Optimizer before executing the command because
-Windows may otherwise lock the existing executable in `build/release`. The
+Windows may otherwise lock the executable in the portable folder. The
 simulated version changes build metadata only; persistent data under
 `%LOCALAPPDATA%\NTE Optimizer` is not reset or removed.
 

@@ -203,10 +203,15 @@ this scan's private packet capture** before starting a normal or recovery scan.
 The option starts unchecked and does not extend the selected capture window.
 It enables the helper's `-retain-capture` flag, which requires `-login-capture`.
 
-After conversion and before decoding, the helper copies the PCAPNG into
-`%LOCALAPPDATA%\NTE Optimizer\workspace\diagnostic-captures`. Each scan gets a
-separate file. Copies are streamed to disk with a 1 GiB bound. The scanner can
-replay a source of that size incrementally while keeping at most 256 MiB of
+After conversion and before decoding, the helper copies the PCAPNG into the
+active edition's diagnostic capture folder.
+
+- MyGo normally uses `%LOCALAPPDATA%\NTE Optimizer\workspace\diagnostic-captures`.
+- An existing MyGo trial profile uses `%LOCALAPPDATA%\NTE Optimizer MyGo\workspace\diagnostic-captures`.
+- MyGo launched with `-workspace` uses `workspace\diagnostic-captures` under the supplied directory.
+
+Each scan gets a separate file. Copies are streamed to disk with a 1 GiB bound.
+The scanner can replay a source of that size incrementally while keeping at most 256 MiB of
 selected packet bytes in memory. Source and selected-data limits have distinct
 fixed diagnostic codes. ETL
 files and temporary PCAPNG files keep their normal cleanup behavior. Retained
@@ -224,7 +229,9 @@ recent retained capture using the installed catalogs. It creates a separate
 diagnostic log without importing or replacing the current account snapshot:
 
 ```powershell
-$retainedDirectory = Join-Path $env:LOCALAPPDATA 'NTE Optimizer\workspace\diagnostic-captures'
+$editionFolder = 'NTE Optimizer'
+# Use the profile that produced the capture.
+$retainedDirectory = Join-Path $env:LOCALAPPDATA "$editionFolder\workspace\diagnostic-captures"
 $retainedFile = Get-ChildItem -LiteralPath $retainedDirectory -Filter '*.pcapng' -File |
     Sort-Object LastWriteTime -Descending | Select-Object -First 1
 if (-not $retainedFile) { throw 'No retained capture exists.' }

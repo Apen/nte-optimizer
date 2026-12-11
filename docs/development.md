@@ -2,84 +2,32 @@
 
 ## Prerequisites
 
-- Windows 10/11;
-- Go 1.25;
-- Node.js 22 and npm;
-- Git;
-- Wails CLI v2.16 only for integrated development and binding generation.
+- Windows 10/11
+- Go and Git
 
-Install the pinned Wails CLI when needed:
-
-```powershell
-go install github.com/wailsapp/wails/v2/cmd/wails@v2.16.0
-```
-
-## Initial setup
+## Build and launch MyGo
 
 From the repository root:
 
 ```powershell
-cd frontend
-npm ci
-cd ..
-go test ./...
+.\scripts\build-app.ps1 -Launch
 ```
 
-`npm ci` installs the exact frontend dependency versions from
-`package-lock.json`. Use `npm install` only when intentionally updating that
-lockfile.
+The local build refreshes the executable and data in
+`build/mygo-portable/current/portable`.
 
-## Development commands
-
-Run the Wails development environment:
-
-```powershell
-wails dev
-```
-
-Run only the frontend development server from `frontend`:
-
-```powershell
-npm run dev
-```
-
-After changing a public `DesktopApp` method, regenerate Wails bindings before
-committing if the normal Wails workflow has not already done so.
-When the Wails v2 generator cannot handle the Go toolchain, maintain the explicit
-bridge declarations using named DTOs from `frontend/src/types.ts`. The shared
-sanitized fixture under `internal/testdata/contracts` is checked by Go JSON and
-TypeScript tests. Do not restore `Promise<any>` or cast away contract mismatches.
-
-## Tests and quality
-
-The full local quality gate is:
+Run the following to build and smoke-test the Windows release archive:
 
 ```powershell
 .\scripts\build-app.ps1 -Quality -SmokeTest
 ```
 
-It runs:
+The build runs the native UI and shared scanner/backend tests. For standalone
+native tests, run `go test -tags mygo_nowebview ./...` from
+`cmd/nte-optimizer-mygo`. Run `go test ./...` from the repository root for the
+shared Go tests.
 
-- a read-only `gofmt` check of tracked Go sources;
-- `go vet ./...`;
-- `go mod tidy -diff`;
-- `staticcheck v0.8.2`;
-- `govulncheck v1.8.0`;
-- all Go tests and production-data contract tests;
-- Vitest frontend tests;
-- the TypeScript and Vite production build;
-- scanner and desktop compilation;
-- portable archive creation and an extracted-archive smoke test.
-
-Useful focused commands are:
-
-```powershell
-go test ./...
-go vet ./...
-cd frontend
-npm test
-npm run build
-```
+## Coverage
 
 Generate a coverage profile in PowerShell with quoted Go flags:
 
@@ -99,7 +47,7 @@ not part of the local gate.
   separate;
 - keep game facts, optimizer rules, recommendations, and presentation text in
   their dedicated data areas;
-- do not hardcode translated game names in Go or React;
+- do not hardcode translated game names in Go;
 - avoid interfaces for single implementations without a real substitution or
   testing need;
 - preserve transactional account import and cancellation behavior;
@@ -114,6 +62,6 @@ privacy guarantees, counter interpretation and synthetic reproduction tests.
 
 ## CI
 
-The Windows workflow installs locked npm dependencies, checks Go module files,
+The Windows workflow checks both Go modules,
 runs vet, executes the build script, and verifies the portable archive and its
 checksum. Local release creation does not depend on CI.

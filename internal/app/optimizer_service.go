@@ -16,7 +16,7 @@ import (
 	"nte-optimizer/internal/target"
 )
 
-// OptimizerService is the UI-agnostic boundary shared by the CLI and Wails.
+// OptimizerService is the UI-agnostic boundary shared by the CLI and desktop app.
 // It returns data structures and never writes files or logs by itself.
 type WeightOverrides struct {
 	ExcludeEquipped            bool                         `json:"exclude_equipped,omitempty"`

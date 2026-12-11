@@ -182,4 +182,4 @@ Run `go test ./...` for catalog parsing, manifest hashes, all referenced EN/FR
 labels, exact level/character/scenario axes, support-contract arithmetic and the
 existing damage/scanner/equipment regressions. The roster audit exercises the
 actual Damage output; it does not validate a second display calculation against
-itself. Run the frontend suite and production build after interface changes.
+itself. Run the MyGo tests and application build after interface changes.

@@ -69,10 +69,13 @@ model, files written to disk, administrator boundary, and current limitations.
 
 ## Quick start
 
+The [native edition guide](docs/getting-started.md#reuse-an-existing-account)
+explains how to start MyGo with an existing or isolated account workspace.
+
 1. Download the Windows release archive.
 2. Verify its SHA-256 checksum if one is provided with the release.
 3. Extract the archive to a writable folder.
-4. Start `nte-optimizer.exe`.
+4. Start `nte-optimizer-mygo.exe`.
 5. Open **Import**, leave NTE on its login screen, and select **Start guided
    scan**.
 6. Accept the Windows elevation prompt for `nte-scan.exe`.
@@ -133,8 +136,7 @@ For formulas, target utility, caps, set scoring, and search behavior, read
 ## Platform and project status
 
 NTE Optimizer currently targets Windows 10/11 because its guided scanner uses
-Windows `pktmon`. The desktop application is built with Go, Wails v2, React,
-TypeScript, and WebView2.
+Windows `pktmon`. The desktop application is built in Go with MyGo.
 
 The versioned catalog currently includes 23 character grids, 12 module
 geometries, 12 cartridge sets, 22 console traits, 49 Arcs, and English/French
@@ -156,5 +158,5 @@ to grant redistribution or modification rights.
 
 Game images, names, and extracted game data remain the property of their
 respective rights holders. Their presence does not grant a general license to
-redistribute those assets. Third-party Go and npm dependencies retain their own
+redistribute those assets. Third-party Go dependencies retain their own
 licenses.

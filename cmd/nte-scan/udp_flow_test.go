@@ -399,9 +399,16 @@ func TestAnalyzeUDPRecoversCompleteAccountData(t *testing.T) {
 				}
 				pcap := writeUDPTestCapture(t, frames)
 				logPath := filepath.Join(t.TempDir(), "scan.jsonl")
-				cmd := exec.CommandContext(t.Context(), os.Args[0], "-test.run=^TestUDPReplayProcess$", "--",
+				scanner := os.Getenv("NTE_TEST_PACKAGED_SCANNER")
+				args := []string{
 					"-replay-guided", "-input", pcap, "-scan-log", logPath, "-catalog", equipment,
-					"-character-catalog", characters, "-fork-catalog", arcs, "-resource-catalog", resources)
+					"-character-catalog", characters, "-fork-catalog", arcs, "-resource-catalog", resources,
+				}
+				if scanner == "" {
+					scanner = os.Args[0]
+					args = append([]string{"-test.run=^TestUDPReplayProcess$", "--"}, args...)
+				}
+				cmd := exec.CommandContext(t.Context(), scanner, args...)
 				output, err := cmd.CombinedOutput()
 				if (err == nil) != (tc.wantStatus == "complete") {
 					t.Fatalf("unexpected replay exit: %v, %s", err, output)

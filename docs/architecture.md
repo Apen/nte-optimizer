@@ -21,12 +21,10 @@ static game data ─────┤
 recommendations ──────┤
 local preferences ────┤
        │               ▼
-       └────────► OptimizerService ─► placement solver ─► React results
+       └────────► OptimizerService ─► placement solver ─► MyGo results
 ```
 
-The desktop executable embeds the compiled React application with `go:embed`.
-Wails exposes a small Go facade to TypeScript; production does not require a
-separate web server.
+The desktop executable renders the interface with MyGo and loads game assets and data from the portable package.
 
 ## Repository layout
 
@@ -38,7 +36,7 @@ data/optimizer/            optimizer-owned normalization and configuration
 data/presentation/         application interface text
 data/recommendations/      character build recommendations
 docs/                      public and contributor documentation
-frontend/                  React and TypeScript application
+cmd/nte-optimizer-mygo/    native Windows desktop application
 internal/app/              application services and local persistence
 internal/decoded/          scanner export contracts and import normalization
 internal/optimizer/        grid and search engine
@@ -73,7 +71,7 @@ that file during the scan; raw packets and decoded records are never logged.
 
 ## Desktop service boundary
 
-The Wails facade exposes operations for:
+The desktop interface uses the Go services for:
 
 - profiles, recommendations, and editable strategy settings;
 - build workspace, character priority, and saved builds;

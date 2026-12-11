@@ -24,7 +24,7 @@ type clientError struct {
 func (e *clientError) Error() string { return "nte:" + e.code }
 func (e *clientError) Unwrap() error { return e.cause }
 
-// ForClient hides paths and technical prose from Wails' string error transport.
+// ForClient converts errors to display codes without exposing technical details.
 // Callers retain the original error for diagnostics before crossing this boundary.
 func ForClient(err error) error {
 	if err == nil {

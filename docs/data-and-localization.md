@@ -94,7 +94,7 @@ The generated locale contract currently consumes:
 - selected `*_name` entries from skill-description StringTables.
 
 `tables.items` and a separate `locales/items` catalog are not used. Game names
-must not be hardcoded in Go or React as translation fallbacks. If a label is
+must not be hardcoded in Go as translation fallbacks. If a label is
 missing, fix and republish the generated locale source.
 
 Console trait descriptions are display text only. Their numeric stat values
@@ -234,7 +234,7 @@ effect's entire stack pool.
 An extracted curve, a display description, and a runtime effect can disagree
 across game versions. Resolve discrepancies in the datamine source and republish
 the generated catalogs and manifest; never add a character-specific correction
-to Go or React.
+to Go.
 
 The published Prism catalog uses `CT_ForkBuff.buff_Prism_CritUp` values of
 15/18/21/24/27%, matching the public extracted data at the pinned
@@ -261,7 +261,7 @@ To add or update a strategy:
 3. add strategies and compact set variants without duplicating shared data;
 4. verify the character grid in `data/game/equipment/grids.json`;
 5. use `data/presentation` only for application-owned text;
-6. run all Go tests and the frontend build.
+6. run the application build and its Go tests.
 
 ## Visual assets
 
@@ -273,9 +273,7 @@ Runtime game images are stored below `assets/game_ui`:
 - `equipment/core/<set and quality>.png`;
 - `resources/<itemID>.png`.
 
-Vite exposes this directory to the embedded frontend. The build script
-normalizes the multiplication sign in generated filenames because Go embed
-rejects that character in file names.
+The build script copies this directory into the portable package for MyGo.
 
 ## Rights and redistribution
 
@@ -284,7 +282,7 @@ rights holders. Their inclusion does not grant a general redistribution
 license. Before a public release, confirm that distributing every bundled asset
 and generated dataset is permitted.
 
-Third-party Go and npm packages retain the licenses declared by their upstream
-projects and lockfiles. The repository currently has no root source-code
+Third-party Go packages retain the licenses declared by their upstream
+projects. The repository currently has no root source-code
 license; add one deliberately before accepting external contributions or
 redistribution.

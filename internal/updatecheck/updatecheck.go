@@ -10,6 +10,8 @@ import (
 	"time"
 )
 
+const nativeWindowsArchive = "nte-optimizer-mygo-windows.zip"
+const releaseDownloadPrefix = "https://github.com/Apen/nte-optimizer/releases/download/"
 const latestReleaseURL = "https://api.github.com/repos/Apen/nte-optimizer/releases/latest"
 
 type Result struct {
@@ -21,14 +23,13 @@ type Result struct {
 
 type release struct {
 	TagName string `json:"tag_name"`
-	HTMLURL string `json:"html_url"`
 	Assets  []struct {
 		Name               string `json:"name"`
 		BrowserDownloadURL string `json:"browser_download_url"`
 	} `json:"assets"`
 }
 
-func Check(ctx context.Context, client *http.Client, currentVersion string) (Result, error) {
+func CheckNative(ctx context.Context, client *http.Client, currentVersion string) (Result, error) {
 	result := Result{CurrentVersion: currentVersion}
 	if isDevelopmentVersion(currentVersion) {
 		return result, nil
@@ -52,7 +53,7 @@ func Check(ctx context.Context, client *http.Client, currentVersion string) (Res
 		return result, fmt.Errorf("decode latest release: %w", err)
 	}
 	result.LatestVersion = latest.TagName
-	result.DownloadURL = releaseDownloadURL(latest)
+	result.DownloadURL = nativeReleaseDownloadURL(latest)
 	result.Available = compareVersions(latest.TagName, currentVersion) > 0 && result.DownloadURL != ""
 	return result, nil
 }
@@ -66,14 +67,25 @@ func isDevelopmentVersion(version string) bool {
 	return version == "" || strings.EqualFold(version, "dev") || strings.EqualFold(version, "unknown")
 }
 
-func releaseDownloadURL(value release) string {
+func nativeReleaseDownloadURL(value release) string {
 	for _, asset := range value.Assets {
-		name := strings.ToLower(asset.Name)
-		if strings.Contains(name, "windows") && strings.HasSuffix(name, ".zip") && asset.BrowserDownloadURL != "" {
+		if strings.EqualFold(asset.Name, nativeWindowsArchive) &&
+			NativeDownloadURL(asset.BrowserDownloadURL) &&
+			strings.HasPrefix(asset.BrowserDownloadURL, releaseDownloadPrefix+value.TagName+"/") {
 			return asset.BrowserDownloadURL
 		}
 	}
-	return value.HTMLURL
+	return ""
+}
+
+// NativeDownloadURL reports whether value identifies a MyGo release archive.
+func NativeDownloadURL(value string) bool {
+	path, ok := strings.CutPrefix(value, releaseDownloadPrefix)
+	if !ok {
+		return false
+	}
+	tag, asset, ok := strings.Cut(path, "/")
+	return ok && tag != "" && !strings.ContainsAny(tag, "?#%\\") && strings.EqualFold(asset, nativeWindowsArchive)
 }
 
 func compareVersions(left, right string) int {

@@ -57,30 +57,18 @@ jobs:
           go-version: '1.27.4'
           cache: true
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-
-      - name: Install frontend dependencies
-        working-directory: frontend
-        run: npm ci
-
       - name: Build and smoke-test release
         shell: pwsh
         env:
           RELEASE_VERSION: ${{ steps.version.outputs.value }}
         run: ./scripts/build-app.ps1 -Version $env:RELEASE_VERSION -SmokeTest
-
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:
           name: nte-optimizer-${{ steps.version.outputs.value }}-windows
           path: |
-            build/release/nte-optimizer-windows.zip
-            build/release/nte-optimizer-windows.zip.sha256
+            build/release/nte-optimizer-mygo-windows.zip
+            build/release/nte-optimizer-mygo-windows.zip.sha256
           if-no-files-found: error
 
       - name: Publish GitHub release
@@ -90,7 +78,7 @@ jobs:
           RELEASE_VERSION: ${{ steps.version.outputs.value }}
           IS_PRERELEASE: ${{ steps.version.outputs.prerelease }}
         run: |
-          $archive = "build/release/nte-optimizer-windows.zip"
+          $archive = "build/release/nte-optimizer-mygo-windows.zip"
           $checksum = "$archive.sha256"
           $arguments = @(
             "release", "create", $env:RELEASE_VERSION,
