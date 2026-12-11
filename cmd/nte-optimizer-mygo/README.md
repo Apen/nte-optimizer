@@ -3,10 +3,10 @@
 From the repository root in PowerShell, build and test the portable package:
 
 ```powershell
-.\scripts\build-mygo.ps1
+.\scripts\build-app.ps1
 ```
 
-For repeated local builds, run `.\scripts\build-mygo.ps1 -Local`. It refreshes
+For repeated local builds, run `.\scripts\build-app.ps1 -Local`. It refreshes
 `build/mygo-portable/current/portable/nte-optimizer-mygo.exe` without creating
 an archive. Close the local test application before rebuilding it.
 

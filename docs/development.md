@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - Windows 10/11
-- Go and Git
+- Go (see the minimum version in the root `go.mod`) and Git
 
 ## Build and launch MyGo
 
@@ -16,11 +16,14 @@ From the repository root:
 The local build refreshes the executable and data in
 `build/mygo-portable/current/portable`.
 
-To refresh an existing installation when running `-Launch`, put its absolute
-directory path on a single line in the local `build/deploy-directory.txt` file.
-Use `-DeployDirectory <path>` to select a directory for one build. The deployment
-copies the application as `nte-optimizer.exe`, the scanner, and bundled files.
-Account data stays in LocalAppData.
+To refresh an existing installation, pass its absolute path for one build:
+
+```powershell
+.\scripts\build-app.ps1 -Launch -DeployDirectory 'C:\Apps\NTE Optimizer'
+```
+
+The deployment copies the application as `nte-optimizer.exe`, the scanner, and
+bundled files. Account data stays in LocalAppData.
 
 Run the following to build and smoke-test the Windows release archive:
 
@@ -28,10 +31,11 @@ Run the following to build and smoke-test the Windows release archive:
 .\scripts\build-app.ps1 -Quality -SmokeTest
 ```
 
-The build runs the native UI and shared scanner/backend tests. For standalone
-native tests, run `go test -tags mygo_nowebview ./...` from
-`cmd/nte-optimizer-mygo`. Run `go test ./...` from the repository root for the
-shared Go tests.
+The repository root `go.mod` provides the minimum Go version for every
+command. CI and releases read that file when selecting the Go toolchain.
+
+The build runs the scanner, optimizer, and native UI tests in the same module.
+To run them from the repository root, use `go test -tags mygo_nowebview ./...`.
 
 ## Coverage
 

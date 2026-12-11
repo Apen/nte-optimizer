@@ -11,7 +11,7 @@ try {
     & (Join-Path $PSScriptRoot "check-format.ps1")
 
     Write-Host "[QUALITY] go vet" -ForegroundColor Cyan
-    & go vet ./...
+    & go vet -tags mygo_nowebview ./...
     if ($LASTEXITCODE -ne 0) { throw "go vet failed with exit code $LASTEXITCODE." }
 
     Write-Host "[QUALITY] go mod tidy -diff" -ForegroundColor Cyan
@@ -19,11 +19,11 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "go.mod or go.sum is not tidy." }
 
     Write-Host "[QUALITY] staticcheck $staticcheckVersion" -ForegroundColor Cyan
-    & go run "honnef.co/go/tools/cmd/staticcheck@$staticcheckVersion" ./...
+    & go run "honnef.co/go/tools/cmd/staticcheck@$staticcheckVersion" -tags mygo_nowebview ./...
     if ($LASTEXITCODE -ne 0) { throw "staticcheck failed with exit code $LASTEXITCODE." }
 
     Write-Host "[SECURITY] govulncheck $govulncheckVersion" -ForegroundColor Cyan
-    & go run "golang.org/x/vuln/cmd/govulncheck@$govulncheckVersion" ./...
+    & go run "golang.org/x/vuln/cmd/govulncheck@$govulncheckVersion" -tags mygo_nowebview ./...
     if ($LASTEXITCODE -ne 0) { throw "govulncheck failed with exit code $LASTEXITCODE." }
 }
 finally {

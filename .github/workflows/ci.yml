@@ -37,15 +37,7 @@ jobs:
         run: go mod tidy -diff
 
       - name: Vet Go code
-        run: go vet ./...
-
-      - name: Check MyGo Go module and vet
-        working-directory: cmd/nte-optimizer-mygo
-        shell: pwsh
-        run: |
-          go mod tidy -diff
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          go vet -tags mygo_nowebview ./...
+        run: go vet -tags mygo_nowebview ./...
 
       - name: Verify portable package
         shell: pwsh
