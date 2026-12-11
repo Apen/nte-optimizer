@@ -2,6 +2,13 @@ package pcap
 
 import "encoding/binary"
 
+// NormalizePacketMonitorFrame applies the same link-layer handling used for
+// Packet Monitor files to a frame from its live stream.
+func NormalizePacketMonitorFrame(data []byte) []byte {
+	frame, _ := normalizeFrame(linkTypeEthernet, data, nil)
+	return frame
+}
+
 // On Wi-Fi adapters pktmon can record native 802.11 frames while labelling the
 // interface as Ethernet. The decoders expect Ethernet II, so 802.11 data and
 // raw IP frames are rewritten with an Ethernet header. Invalid raw IP is

@@ -163,6 +163,11 @@ func main() {
 	if err := scanlog.AppendVersion(*scanLog, "diagnostic_log", "complete", nil); err != nil {
 		must(&captureDiagnosticError{code: "diagnostic_log_not_writable", err: fmt.Errorf("local scan diagnostic is not writable: %w", err)})
 	}
+	var observation loginObservation
+	logObservation := observationLogger(*scanLog)
+	decodeObservation := func(ctx context.Context, flow udpFlow) (udpReport, error) {
+		return analyzeUDPFlow(ctx, flow, "", *catalog, *characterCatalogPath, *forkCatalogPath, *resourceCatalogPath, false, nil)
+	}
 	if *loginCapture {
 		_ = scanlog.Append(*scanLog, "capture", "started", nil)
 		pcap, err := captureLoginAutoWithProgressAndRecovery(ctx, "", time.Duration(*loginSeconds)*time.Second, *stopPktmonFirst, func(stage, status string) {
@@ -171,6 +176,12 @@ func main() {
 				code = "pktmon_already_running"
 			}
 			_ = scanlog.AppendWithCode(*scanLog, stage, status, code, nil)
+			if stage == "capture" && status == "ready" && *scanLog != "" {
+				observation = startLoginObservation(ctx, *resourceCatalogPath, decodeObservation, logObservation)
+			}
+			if stage == "capture" && (status == "window_complete" || status == "interrupted") && observation.stop != nil {
+				observation.stop()
+			}
 		})
 		if err != nil {
 			_ = scanlog.AppendWithCode(*scanLog, "capture", "failed", captureFailureCode(err), nil)
@@ -224,6 +235,7 @@ func main() {
 	}
 	must(err)
 	_ = scanlog.Append(*scanLog, "decode", "complete", map[string]int{"udp_packets": r.UDP.Packets, "equipment": r.UDP.DecodedItems, "characters": len(r.UDP.Characters), "arcs": len(r.UDP.Weapons), "resources": len(r.UDP.Resources)})
+	observation.finish(ctx, unique, r.UDP, decodeObservation, logObservation)
 	mustScanContext(ctx)
 	if guided && !r.UDP.hasRequiredAccountData() {
 		_ = scanlog.AppendWithCode(*scanLog, "validation", "incomplete", "capture_incomplete", map[string]int{

@@ -13,6 +13,8 @@ last reached stage in the log. The Import page reloads the log after the scan.
 - Capture coverage: observed source-packet duration compared with the requested
   guided window. A short interval warns about quiet traffic or overwritten
   events; it does not prove either explanation.
+- Live early-stop observation: elapsed times for the start pattern and the
+  hypothetical stop, plus aggregate differences against the complete scan.
 - Packet selection: source, selected and excluded counts. The source is streamed
   and only supported transport packets are retained for decoding.
 - UDP reconstruction: Unreal packet, bunch, fragmented bunch and completed
@@ -100,6 +102,9 @@ decoded records can mean absent traffic, a missing catalog entry or a changed
 wire format. The scanner cannot prove completeness without an independent
 expected inventory count. Typed JSON import checks preserve existing validation;
 they are not a complete semantic validator for every optional game field.
+
+See [inventory capture completion research](inventory-capture-completion.md)
+for the channel 3 message comparison and early-stop replay experiments.
 
 ## Module placement failure localization
 
