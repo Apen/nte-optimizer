@@ -21,8 +21,8 @@ checks and Windows build as CI on the release revision. It smoke-tests the
 portable archive before creating the GitHub Release and attaching both files:
 
 ```text
-nte-optimizer-mygo-windows.zip
-nte-optimizer-mygo-windows.zip.sha256
+nte-optimizer-windows.zip
+nte-optimizer-windows.zip.sha256
 ```
 
 ## Publish manually
@@ -52,10 +52,10 @@ The script injects the requested version (or dev), Git commit, and UTC build dat
 produces:
 
 ```text
-build/mygo-portable/<build-id>/portable/nte-optimizer-mygo.exe
-build/mygo-portable/<build-id>/portable/nte-scan.exe
-build/release/nte-optimizer-mygo-windows.zip
-build/release/nte-optimizer-mygo-windows.zip.sha256
+build/nte-optimizer-portable/<build-id>/portable/nte-optimizer.exe
+build/nte-optimizer-portable/<build-id>/portable/nte-scan.exe
+build/release/nte-optimizer-windows.zip
+build/release/nte-optimizer-windows.zip.sha256
 ```
 
 The portable directory and ZIP include both executables and the complete static
@@ -66,7 +66,7 @@ The portable directory and ZIP include both executables and the complete static
 Use an explicit release version:
 
 ```powershell
-.\scripts\build-app.ps1 -Version v1.0.0
+.\scripts\build-app.ps1 -Version v1.5.1
 ```
 
 Build to another executable name:
@@ -75,22 +75,22 @@ Build to another executable name:
 .\scripts\build-app.ps1 -Name nte-optimizer-dev.exe
 ```
 
-Build and launch MyGo from the stable local directory:
+Build and launch NTE Optimizer from the stable local directory:
 
 ```powershell
 .\scripts\build-app.ps1 -Launch
 ```
 
-With -Launch alone, the script refreshes build/mygo-portable/current/portable without creating an archive. Use -SmokeTest to also build and verify a release archive.
+With -Launch alone, the script refreshes build/nte-optimizer-portable/current/portable without creating an archive. Use -SmokeTest to also build and verify a release archive.
 
 ### Test the update notification
 
 Use `-Version` to simulate an installed version older than the latest GitHub
 Release, and combine it with `-Launch` to start that build immediately. For
-example, while `v0.1.3` is the latest published release:
+example, from this checkout when `v1.5.1` or later is available:
 
 ```powershell
-.\scripts\build-app.ps1 -Version v0.1.2 -Launch
+.\scripts\build-app.ps1 -Version v1.5.0 -Launch
 ```
 
 At startup, the application should display the localized update dialog and its

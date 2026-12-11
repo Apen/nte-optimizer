@@ -10,7 +10,7 @@ import (
 	"time"
 )
 
-const nativeWindowsArchive = "nte-optimizer-mygo-windows.zip"
+const nativeWindowsArchive = "nte-optimizer-windows.zip"
 const releaseDownloadPrefix = "https://github.com/Apen/nte-optimizer/releases/download/"
 const latestReleaseURL = "https://api.github.com/repos/Apen/nte-optimizer/releases/latest"
 
@@ -78,7 +78,7 @@ func nativeReleaseDownloadURL(value release) string {
 	return ""
 }
 
-// NativeDownloadURL reports whether value identifies a MyGo release archive.
+// NativeDownloadURL reports whether value identifies an NTE Optimizer Windows release archive.
 func NativeDownloadURL(value string) bool {
 	path, ok := strings.CutPrefix(value, releaseDownloadPrefix)
 	if !ok {

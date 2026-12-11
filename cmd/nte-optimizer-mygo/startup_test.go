@@ -35,11 +35,11 @@ func TestNativeRootPrefersPortableDataToWorkingDirectory(t *testing.T) {
 	portable, working := t.TempDir(), t.TempDir()
 	setup(portable)
 	setup(working)
-	root, err := findNativeRoot("", filepath.Join(portable, "nte-optimizer-mygo.exe"), working)
+	root, err := findNativeRoot("", filepath.Join(portable, "nte-optimizer.exe"), working)
 	if err != nil || root != portable {
 		t.Fatalf("portable root = %q, err = %v", root, err)
 	}
-	root, err = findNativeRoot(working, filepath.Join(portable, "nte-optimizer-mygo.exe"), working)
+	root, err = findNativeRoot(working, filepath.Join(portable, "nte-optimizer.exe"), working)
 	if err != nil || root != working {
 		t.Fatalf("explicit root = %q, err = %v", root, err)
 	}

@@ -25,10 +25,10 @@ func TestCompareVersions(t *testing.T) {
 }
 
 func TestReleaseDownloadURLRequiresNativeWindowsArchive(t *testing.T) {
-	const oldURL = "https://example.test/nte-optimizer-windows.zip"
-	const nativeURL = releaseDownloadPrefix + "v0.2.0/" + nativeWindowsArchive
+	const legacyURL = releaseDownloadPrefix + "v1.5.1/nte-optimizer-mygo-windows.zip"
+	const nativeURL = releaseDownloadPrefix + "v1.5.1/nte-optimizer-windows.zip"
 	var published release
-	if err := json.Unmarshal([]byte(`{"tag_name":"v0.2.0","html_url":"https://example.test/release","assets":[{"name":"nte-optimizer-mygo-windows.zip","browser_download_url":"`+nativeURL+`"},{"name":"nte-optimizer-windows.zip","browser_download_url":"`+oldURL+`"}]}`), &published); err != nil {
+	if err := json.Unmarshal([]byte(`{"tag_name":"v1.5.1","assets":[{"name":"nte-optimizer-windows.zip","browser_download_url":"`+nativeURL+`"},{"name":"nte-optimizer-mygo-windows.zip","browser_download_url":"`+legacyURL+`"}]}`), &published); err != nil {
 		t.Fatal(err)
 	}
 	if got := nativeReleaseDownloadURL(published); got != nativeURL {
@@ -36,7 +36,7 @@ func TestReleaseDownloadURLRequiresNativeWindowsArchive(t *testing.T) {
 	}
 	published.Assets = published.Assets[1:]
 	if got := nativeReleaseDownloadURL(published); got != "" {
-		t.Fatalf("release without MyGo offered %q", got)
+		t.Fatalf("release without the expected Windows archive offered %q", got)
 	}
 }
 
@@ -56,7 +56,7 @@ func TestCheckNativeRequiresAnEligibleNewerPackage(t *testing.T) {
 		{"same version", "v0.2.0", "v0.2.0", eligible, false, true},
 		{"development build", "dev", "v0.2.0", eligible, false, false},
 		{"missing package", "v0.1.0", "v0.2.0", "", false, true},
-		{"wrong package", "v0.1.0", "v0.2.0", releaseDownloadPrefix + "v0.2.0/nte-optimizer-windows.zip", false, true},
+		{"wrong package", "v0.1.0", "v0.2.0", releaseDownloadPrefix + "v0.2.0/nte-optimizer-mygo-windows.zip", false, true},
 		{"native package from another release", "v0.1.0", "v0.2.0", releaseDownloadPrefix + "v0.1.0/" + nativeWindowsArchive, false, true},
 	} {
 		t.Run(test.name, func(t *testing.T) {

@@ -70,12 +70,12 @@ model, files written to disk, administrator boundary, and current limitations.
 ## Quick start
 
 The [native edition guide](docs/getting-started.md#reuse-an-existing-account)
-explains how to start MyGo with an existing or isolated account workspace.
+explains how to start NTE Optimizer with an existing or isolated account workspace.
 
 1. Download the Windows release archive.
 2. Verify its SHA-256 checksum if one is provided with the release.
 3. Extract the archive to a writable folder.
-4. Start `nte-optimizer-mygo.exe`.
+4. Start `nte-optimizer.exe`.
 5. Open **Import**, leave NTE on its login screen, and select **Start guided
    scan**.
 6. Accept the Windows elevation prompt for `nte-scan.exe`.

@@ -2,13 +2,13 @@
 param(
     [string]$Archive = "",
 
-    [string]$ExecutableName = "nte-optimizer-mygo.exe"
+    [string]$ExecutableName = "nte-optimizer.exe"
 )
 
 $ErrorActionPreference = "Stop"
 $projectDir = Split-Path -Parent $PSScriptRoot
 if ([string]::IsNullOrWhiteSpace($Archive)) {
-    $Archive = Join-Path $projectDir "build/release/nte-optimizer-mygo-windows.zip"
+    $Archive = Join-Path $projectDir "build/release/nte-optimizer-windows.zip"
 }
 $Archive = [System.IO.Path]::GetFullPath($Archive)
 if (-not (Test-Path -LiteralPath $Archive -PathType Leaf)) {
@@ -55,9 +55,9 @@ try {
         throw "Packaged desktop application exited during startup with code $($desktopProcess.ExitCode)."
     }
     if (!(Test-Path -LiteralPath (Join-Path $env:LOCALAPPDATA "NTE Optimizer") -PathType Container)) {
-        throw "Packaged MyGo did not initialize its isolated account workspace."
+        throw "Packaged NTE Optimizer did not initialize its isolated account workspace."
     }
-    Write-Host "[SMOKE] Packaged scanner and MyGo desktop started successfully." -ForegroundColor Green
+    Write-Host "[SMOKE] Packaged scanner and NTE Optimizer started successfully." -ForegroundColor Green
 }
 finally {
     if ($null -ne $desktopProcess -and -not $desktopProcess.HasExited) {

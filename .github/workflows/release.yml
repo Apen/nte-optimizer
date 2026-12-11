@@ -67,8 +67,8 @@ jobs:
         with:
           name: nte-optimizer-${{ steps.version.outputs.value }}-windows
           path: |
-            build/release/nte-optimizer-mygo-windows.zip
-            build/release/nte-optimizer-mygo-windows.zip.sha256
+            build/release/nte-optimizer-windows.zip
+            build/release/nte-optimizer-windows.zip.sha256
           if-no-files-found: error
 
       - name: Publish GitHub release
@@ -78,7 +78,7 @@ jobs:
           RELEASE_VERSION: ${{ steps.version.outputs.value }}
           IS_PRERELEASE: ${{ steps.version.outputs.prerelease }}
         run: |
-          $archive = "build/release/nte-optimizer-mygo-windows.zip"
+          $archive = "build/release/nte-optimizer-windows.zip"
           $checksum = "$archive.sha256"
           $arguments = @(
             "release", "create", $env:RELEASE_VERSION,

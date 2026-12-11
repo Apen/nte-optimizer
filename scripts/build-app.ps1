@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [ValidatePattern('^[a-zA-Z0-9][a-zA-Z0-9._-]*\.exe$')]
-    [string]$Name = "nte-optimizer-mygo.exe",
+    [string]$Name = "nte-optimizer.exe",
     [ValidatePattern('^(dev|v?[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?)$')]
     [string]$Version = "dev",
     [string]$BuildDirectory,
@@ -19,7 +19,7 @@ if ($Quality) {
 
 $projectDir = Split-Path -Parent $PSScriptRoot
 $nativeDir = Join-Path $projectDir "cmd\nte-optimizer-mygo"
-$outputRoot = Join-Path $projectDir "build\mygo-portable"
+$outputRoot = Join-Path $projectDir "build\nte-optimizer-portable"
 $buildDate = [DateTime]::UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ")
 $uniqueName = "{0}-{1}" -f [DateTime]::UtcNow.ToString("yyyyMMdd-HHmmss"), [guid]::NewGuid().ToString("N").Substring(0,8)
 if ($Local -and ($BuildDirectory -or $SmokeTest)) {
@@ -48,12 +48,12 @@ if ($localBuild) {
     } else {
         Join-Path $projectDir "build\release"
     }
-    $archiveName = "nte-optimizer-mygo-windows.zip"
+    $archiveName = "nte-optimizer-windows.zip"
     $archivePath = Join-Path $archiveDirectory $archiveName
     $checksumPath = "$archivePath.sha256"
     foreach ($path in @($archivePath, $checksumPath)) {
         if (Test-Path -LiteralPath $path) {
-            throw "An existing MyGo artifact uses the requested output path: $path"
+            throw "An existing NTE Optimizer artifact uses the requested output path: $path"
         }
     }
 }

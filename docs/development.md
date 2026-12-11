@@ -5,7 +5,7 @@
 - Windows 10/11
 - Go (see the minimum version in the root `go.mod`) and Git
 
-## Build and launch MyGo
+## Build and launch NTE Optimizer
 
 From the repository root:
 
@@ -14,7 +14,7 @@ From the repository root:
 ```
 
 The local build refreshes the executable and data in
-`build/mygo-portable/current/portable`.
+`build/nte-optimizer-portable/current/portable`.
 
 To refresh an existing installation, pass its absolute path for one build:
 

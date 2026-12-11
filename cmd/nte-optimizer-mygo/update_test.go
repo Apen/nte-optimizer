@@ -87,7 +87,7 @@ func TestNativeUpdateDialogDownloadAndDismiss(t *testing.T) {
 		t.Fatal(err)
 	}
 	tUI := catalog.UI
-	const download = "https://github.com/Apen/nte-optimizer/releases/download/v2.0.0/nte-optimizer-mygo-windows.zip"
+	const download = "https://github.com/Apen/nte-optimizer/releases/download/v2.0.0/nte-optimizer-windows.zip"
 	var opened string
 	var status *ui.Signal[*updatecheck.Result]
 	tester := ui.NewTester(func() {
@@ -110,7 +110,7 @@ func TestNativeUpdateDialogDownloadAndDismiss(t *testing.T) {
 		t.Fatal("dialog was not dismissed")
 	}
 	opened = ""
-	status.Set(&updatecheck.Result{Available: true, CurrentVersion: "v1.0.0", LatestVersion: "v2.0.0", DownloadURL: "https://github.com/Apen/nte-optimizer/releases/download/v2.0.0/nte-optimizer-windows.zip"})
+	status.Set(&updatecheck.Result{Available: true, CurrentVersion: "v1.0.0", LatestVersion: "v2.0.0", DownloadURL: "https://github.com/Apen/nte-optimizer/releases/download/v2.0.0/nte-optimizer-mygo-windows.zip"})
 	tester.Frame()
 	button, ok := tester.AccessByRole(ui.RoleButton, tUI["update_download"])
 	if !ok || !button.Disabled || opened != "" {

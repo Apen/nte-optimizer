@@ -1,4 +1,4 @@
-# MyGo desktop application
+# Windows desktop application
 
 From the repository root in PowerShell, build and test the portable package:
 
@@ -7,15 +7,15 @@ From the repository root in PowerShell, build and test the portable package:
 ```
 
 For repeated local builds, run `.\scripts\build-app.ps1 -Local`. It refreshes
-`build/mygo-portable/current/portable/nte-optimizer-mygo.exe` without creating
+`build/nte-optimizer-portable/current/portable/nte-optimizer.exe` without creating
 an archive. Close the local test application before rebuilding it.
 
-Open `nte-optimizer-mygo.exe` in the printed package directory or extract
-`nte-optimizer-mygo-windows.zip` and open it from there. The package
+Open `nte-optimizer.exe` in the printed package directory or extract
+`nte-optimizer-windows.zip` and open it from there. The package
 contains the scanner helper, game data, localizations and images. It does not
-require Node.js or WebView2 at runtime. By default, MyGo stores account data and
+require Node.js or WebView2 at runtime. By default, the application stores account data and
 preferences in the existing `%LOCALAPPDATA%\NTE Optimizer` profile.
-If that directory is absent, MyGo can reopen an existing trial profile under
+If that directory is absent, the application can reopen an existing trial profile under
 `%LOCALAPPDATA%\NTE Optimizer MyGo`. To select an isolated account, pass the parent of
 its `workspace` directory as `-workspace`. Imports, priority changes, strategy
 settings, and saved builds are written to the selected workspace.
@@ -24,7 +24,7 @@ To test the optimizer with the synthetic inventory, run the executable from its
 portable directory:
 
 ```powershell
-.\nte-optimizer-mygo.exe -demo
+.\nte-optimizer.exe -demo
 ```
 
 From a source checkout, use:

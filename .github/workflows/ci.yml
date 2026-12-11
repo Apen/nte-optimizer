@@ -26,14 +26,14 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      - name: Check quality, build, and smoke-test MyGo
+      - name: Check quality, build, and smoke-test Windows package
         shell: pwsh
         run: ./scripts/build-app.ps1 -Quality -SmokeTest
 
       - name: Verify portable package
         shell: pwsh
         run: |
-          $archive = "build/release/nte-optimizer-mygo-windows.zip"
+          $archive = "build/release/nte-optimizer-windows.zip"
           $checksum = "$archive.sha256"
           $required = @(
             $archive,
@@ -53,7 +53,7 @@ jobs:
           $zip = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path $archive))
           try {
             $entries = @($zip.Entries.FullName)
-            foreach ($entry in @("nte-optimizer-mygo.exe", "nte-scan.exe")) {
+            foreach ($entry in @("nte-optimizer.exe", "nte-scan.exe")) {
               if ($entry -notin $entries) {
                 throw "Missing archive entry: $entry"
               }

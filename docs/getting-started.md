@@ -13,15 +13,15 @@ The packaged application does not require Go, Node.js, npm, or WebView2.
 
 ## Install
 
-1. Download `nte-optimizer-mygo-windows.zip` and its `.sha256` file from the release.
+1. Download `nte-optimizer-windows.zip` and its `.sha256` file from the release.
 2. Optionally verify the archive from PowerShell:
 
    ```powershell
-   Get-FileHash .\nte-optimizer-mygo-windows.zip -Algorithm SHA256
+   Get-FileHash .\nte-optimizer-windows.zip -Algorithm SHA256
    ```
 
 3. Extract the archive to a writable folder.
-4. Start `nte-optimizer-mygo.exe`.
+4. Start `nte-optimizer.exe`.
 
 The archive contains the desktop application, the scanner helper, and the
 static data required by the optimizer. It does not install a Windows service or
@@ -29,15 +29,15 @@ add a startup task.
 
 ## Reuse an existing account
 
-MyGo opens the existing account in `%LOCALAPPDATA%\NTE Optimizer` by default,
+NTE Optimizer opens the existing account in `%LOCALAPPDATA%\NTE Optimizer` by default,
 including the inventory, saved builds, character priority, and strategy settings.
-If that directory is absent, MyGo can reopen an existing `NTE Optimizer MyGo`
+If that directory is absent, the application can reopen an existing `NTE Optimizer MyGo`
 trial profile.
 
 To open a separate workspace, pass its root on the command line:
 
 ```powershell
-.\nte-optimizer-mygo.exe -workspace (Join-Path $env:LOCALAPPDATA 'NTE Optimizer Test')
+.\nte-optimizer.exe -workspace (Join-Path $env:LOCALAPPDATA 'NTE Optimizer Test')
 ```
 
 ## Import an account
@@ -117,10 +117,13 @@ Direct folder import is intentionally not exposed in the user interface.
 
 ## Update
 
+If you are upgrading from v1.5.0, download the new Windows ZIP directly from
+the release page. The updater in v1.5.0 looks for the previous archive name.
+
 1. Close NTE Optimizer.
 2. Extract the new archive over the previous application folder, or replace the
    old folder with the new one.
-3. Start `nte-optimizer-mygo.exe`.
+3. Start `nte-optimizer.exe`.
 
 Account data and preferences live under `%LOCALAPPDATA%\NTE Optimizer`, outside
 the extracted application folder, so replacing the application does not erase
@@ -174,7 +177,7 @@ The last successful import remains untouched.
 
 ### The scanner helper is missing
 
-Use the complete release archive. `nte-optimizer-mygo.exe`, `nte-scan.exe`, and the
+Use the complete release archive. `nte-optimizer.exe`, `nte-scan.exe`, and the
 `data` directory must remain together.
 
 ### Windows blocks the executable
