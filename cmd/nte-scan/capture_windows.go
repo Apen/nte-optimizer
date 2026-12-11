@@ -187,8 +187,8 @@ func captureMode(ctx context.Context, name string) error {
 	return nil
 }
 
-func captureLoginAutoWithProgressAndRecovery(ctx context.Context, name string, maxDuration time.Duration, stopPktmonFirst bool, progress func(string, string)) (string, error) {
-	return captureLoginAutoWithStatusAndRecovery(ctx, name, maxDuration, runPktmon, queryPktmonStatus, waitForLoginCapture, stopPktmonFirst, progress)
+func captureLoginAutoWithProgressAndRecovery(ctx context.Context, root, name string, maxDuration time.Duration, stopPktmonFirst bool, progress func(string, string)) (string, error) {
+	return captureLoginAutoWithStatusAndRecovery(ctx, root, name, maxDuration, runPktmon, queryPktmonStatus, waitForLoginCapture, stopPktmonFirst, progress)
 }
 
 func captureLoginAutoWithRunner(ctx context.Context, name string, maxDuration time.Duration, run pktmonRunner) (string, error) {
@@ -204,10 +204,10 @@ func captureLoginAutoWithDependenciesAndProgress(ctx context.Context, name strin
 }
 
 func captureLoginAutoWithStatus(ctx context.Context, name string, maxDuration time.Duration, run pktmonRunner, statusRunner pktmonStatusRunner, wait captureWaiter, progress func(string, string)) (string, error) {
-	return captureLoginAutoWithStatusAndRecovery(ctx, name, maxDuration, run, statusRunner, wait, false, progress)
+	return captureLoginAutoWithStatusAndRecovery(ctx, "", name, maxDuration, run, statusRunner, wait, false, progress)
 }
 
-func captureLoginAutoWithStatusAndRecovery(ctx context.Context, name string, maxDuration time.Duration, run pktmonRunner, statusRunner pktmonStatusRunner, wait captureWaiter, stopPktmonFirst bool, progress func(string, string)) (string, error) {
+func captureLoginAutoWithStatusAndRecovery(ctx context.Context, root, name string, maxDuration time.Duration, run pktmonRunner, statusRunner pktmonStatusRunner, wait captureWaiter, stopPktmonFirst bool, progress func(string, string)) (string, error) {
 	report := func(stage, status string) {
 		if progress != nil {
 			progress(stage, status)
@@ -219,7 +219,7 @@ func captureLoginAutoWithStatusAndRecovery(ctx context.Context, name string, max
 	}
 	name = regexp.MustCompile(`[^a-zA-Z0-9_-]+`).ReplaceAllString(name, "-")
 	report("preflight", "started")
-	dir, err := os.Getwd()
+	dir, err := filepath.Abs(root)
 	if err != nil {
 		return "", &captureDiagnosticError{code: "capture_directory_failed", err: err}
 	}
@@ -364,6 +364,17 @@ func cleanInputDirectory(dir string) error {
 	}
 	if !strings.EqualFold(filepath.Base(abs), "input") || filepath.Dir(abs) == abs {
 		return fmt.Errorf("refusing to clean an unsafe directory: %s", abs)
+	}
+	parent, err := filepath.EvalSymlinks(filepath.Dir(abs))
+	if err != nil {
+		return fmt.Errorf("resolve input parent directory: %w", err)
+	}
+	resolved, err := filepath.EvalSymlinks(abs)
+	if err != nil {
+		return fmt.Errorf("resolve input directory: %w", err)
+	}
+	if !strings.EqualFold(resolved, filepath.Join(parent, filepath.Base(abs))) {
+		return fmt.Errorf("refusing to clean a redirected input directory")
 	}
 	entries, err := os.ReadDir(abs)
 	if err != nil {

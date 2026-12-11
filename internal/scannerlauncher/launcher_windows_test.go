@@ -14,8 +14,9 @@ import (
 func TestRunElevatedBuildsNativeProcessRequest(t *testing.T) {
 	const helper = `C:\Program Files\NTE's\nte-scan.exe`
 	const workingDirectory = `C:\NTE's`
+	const profile = `C:\Users\Test User\AppData\Local\NTE Optimizer`
 	var gotHelper, gotWorkingDirectory, arguments string
-	err := runElevatedWithRunner(helper, workingDirectory, `C:\Users\Test User\AppData\Local\NTE Optimizer\workspace\scan-output`, `C:\Users\Test User\AppData\Local\NTE Optimizer\cancel`, 35, func(gotFile, gotDirectory, gotArguments string) ([]byte, error) {
+	err := runElevatedWithRunner(helper, workingDirectory, profile+`\workspace\scan-output`, profile+`\cancel`, 35, func(gotFile, gotDirectory, gotArguments string) ([]byte, error) {
 		gotHelper, gotWorkingDirectory, arguments = gotFile, gotDirectory, gotArguments
 		return nil, nil
 	})
@@ -25,7 +26,14 @@ func TestRunElevatedBuildsNativeProcessRequest(t *testing.T) {
 	if gotHelper != helper || gotWorkingDirectory != workingDirectory {
 		t.Fatalf("runner received helper %q and directory %q", gotHelper, gotWorkingDirectory)
 	}
-	for _, want := range []string{"-login-capture", "-login-seconds 35", `-output-dir "C:\Users\Test User\AppData\Local\NTE Optimizer\workspace\scan-output"`, `-cancel-file "C:\Users\Test User\AppData\Local\NTE Optimizer\cancel"`, `-scan-log "C:\Users\Test User\AppData\Local\NTE Optimizer\scan-diagnostic.jsonl"`} {
+	for _, want := range []string{
+		"-login-capture",
+		"-login-seconds 35",
+		`-capture-root "` + profile + `"`,
+		`-output-dir "` + profile + `\workspace\scan-output"`,
+		`-cancel-file "` + profile + `\cancel"`,
+		`-scan-log "` + profile + `\scan-diagnostic.jsonl"`,
+	} {
 		if !strings.Contains(arguments, want) {
 			t.Fatalf("scanner arguments do not contain %q: %s", want, arguments)
 		}

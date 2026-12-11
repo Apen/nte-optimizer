@@ -38,12 +38,14 @@ func runElevatedWithOptions(helper, projectDir, outputDir, cancelFile string, op
 }
 
 func runElevatedOptionsWithRunner(helper, projectDir, outputDir, cancelFile string, options Options, run func(string, string, string) ([]byte, error)) error {
+	stateDir := filepath.Dir(filepath.Dir(outputDir))
 	argumentList := []string{
 		"-login-capture",
 		"-login-seconds", strconv.Itoa(options.Seconds),
+		"-capture-root", syscall.EscapeArg(stateDir),
 		"-output-dir", syscall.EscapeArg(outputDir),
 		"-cancel-file", syscall.EscapeArg(cancelFile),
-		"-scan-log", syscall.EscapeArg(scanlog.Path(filepath.Dir(filepath.Dir(outputDir)))),
+		"-scan-log", syscall.EscapeArg(scanlog.Path(stateDir)),
 	}
 	if options.StopPktmonFirst {
 		argumentList = append(argumentList, "-stop-pktmon-first")

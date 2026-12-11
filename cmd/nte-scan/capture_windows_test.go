@@ -158,10 +158,11 @@ func TestPktmonStopperRunsOnlyOnce(t *testing.T) {
 
 func TestCaptureLoginRecoveryStopsThenStartsWithoutParsingStatus(t *testing.T) {
 	useWorkingDirectory(t)
+	profile := t.TempDir()
 	var commands [][]string
 	statusCalls := 0
 	var events []string
-	pcap, err := captureLoginAutoWithStatusAndRecovery(context.Background(), "test", time.Second, func(args ...string) error {
+	pcap, err := captureLoginAutoWithStatusAndRecovery(context.Background(), profile, "test", time.Second, func(args ...string) error {
 		commands = append(commands, append([]string(nil), args...))
 		return nil
 	}, func() (string, error) {
@@ -173,10 +174,13 @@ func TestCaptureLoginRecoveryStopsThenStartsWithoutParsingStatus(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if filepath.Base(pcap) != "test.pcapng" {
-		t.Fatalf("pcap = %q", pcap)
+	if want := filepath.Join(profile, "input", "test.pcapng"); pcap != want {
+		t.Fatalf("pcap = %q, want %q", pcap, want)
 	}
 	assertCommandNames(t, commands, "stop", "start", "stop", "etl2pcap")
+	if start := commands[1]; start[len(start)-1] != filepath.Join(profile, "input", "test.etl") {
+		t.Fatalf("capture did not use the profile input directory: %v", start)
+	}
 	if statusCalls != 0 {
 		t.Fatalf("status calls = %d, want none after explicit recovery", statusCalls)
 	}
@@ -192,7 +196,7 @@ func TestCaptureLoginRecoveryStopsThenStartsWithoutParsingStatus(t *testing.T) {
 
 	wantErr := errors.New("access denied")
 	commands = nil
-	_, err = captureLoginAutoWithStatusAndRecovery(context.Background(), "test", time.Second, func(args ...string) error {
+	_, err = captureLoginAutoWithStatusAndRecovery(context.Background(), profile, "test", time.Second, func(args ...string) error {
 		commands = append(commands, append([]string(nil), args...))
 		if args[0] == "stop" {
 			return wantErr

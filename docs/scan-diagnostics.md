@@ -203,6 +203,10 @@ this scan's private packet capture** before starting a normal or recovery scan.
 The option starts unchecked and does not extend the selected capture window.
 It enables the helper's `-retain-capture` flag, which requires `-login-capture`.
 
+During a scan started from MyGo, temporary ETL and PCAPNG files go into the
+active profile's `input` subdirectory, normally `%LOCALAPPDATA%\NTE Optimizer\input`.
+The helper removes them after it publishes the validated export.
+
 After conversion and before decoding, the helper copies the PCAPNG into the
 active edition's diagnostic capture folder.
 

@@ -119,6 +119,7 @@ func main() {
 	resourceCatalogPath := flag.String("resource-catalog", "resources.json", "NTE resources.json catalog")
 	outputDir := flag.String("output-dir", "", "write all domain JSON files to this directory")
 	loginCapture := flag.Bool("login-capture", false, "capture login traffic and export all JSON files")
+	captureRoot := flag.String("capture-root", "", "place temporary guided capture files in the input subdirectory of this directory")
 	replayGuided := flag.Bool("replay-guided", false, "validate an existing PCAPNG using guided UDP recovery and write only the diagnostic log")
 	retainCapture := flag.Bool("retain-capture", false, "keep a private PCAPNG copy outside temporary input for offline diagnosis")
 	stopPktmonFirst := flag.Bool("stop-pktmon-first", false, "stop all Pktmon collection before a user-requested recovery scan")
@@ -138,6 +139,9 @@ func main() {
 	}
 	if *retainCapture && !*loginCapture {
 		must(fmt.Errorf("-retain-capture requires -login-capture"))
+	}
+	if *captureRoot != "" && !*loginCapture {
+		must(fmt.Errorf("-capture-root requires -login-capture"))
 	}
 	if *replayGuided && (*loginCapture || *capture != "" || *scanLog == "" || *jsonOut ||
 		*dumpUDP != "" || *outputDir != "" || *inventoryOut != "" || *charactersOut != "" ||
@@ -170,7 +174,7 @@ func main() {
 	}
 	if *loginCapture {
 		_ = scanlog.Append(*scanLog, "capture", "started", nil)
-		pcap, err := captureLoginAutoWithProgressAndRecovery(ctx, "", time.Duration(*loginSeconds)*time.Second, *stopPktmonFirst, func(stage, status string) {
+		pcap, err := captureLoginAutoWithProgressAndRecovery(ctx, *captureRoot, "", time.Duration(*loginSeconds)*time.Second, *stopPktmonFirst, func(stage, status string) {
 			code := ""
 			if stage == "pktmon_status" && status == "already_running" {
 				code = "pktmon_already_running"
