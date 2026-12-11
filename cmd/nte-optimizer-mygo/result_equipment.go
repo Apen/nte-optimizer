@@ -149,28 +149,32 @@ func (p prototype) resultAccountGear(result app.OptimizationResult, characters [
 				ui.Text(t["level"] + " " + strconv.Itoa(char.Level) + " · " + ascension(char.BreakthroughLevel) + " · " + t["awakening_short"] + strconv.Itoa(char.AwakenLevel)).Style(s.TextColor(s.Palette.TextMuted))
 			})
 		})
-		ui.Box().Style(s.Width(s.Fill), s.Height(1), s.Background(s.Palette.Border))
-		arcLabel := label("arc_counted", result.Progression != nil && result.Progression.Arc != nil)
-		weapon := result.Weapon
-		if weapon == nil {
+	})
+	arcLabel := label("arc_counted", result.Progression != nil && result.Progression.Arc != nil)
+	weapon := result.Weapon
+	if weapon == nil {
+		resultGearCard(func() {
 			ui.Text(arcLabel).Style(s.TextColor(s.Palette.TextMuted))
 			ui.Text(t["unknown_arc"])
-			return
-		}
-		ui.Row().Style(s.Width(s.Fill), s.Gap(8), s.Align(s.Start)).Children(func() {
-			name := firstLabel(weapon.Name, weapon.ForkID)
-			p.gameImage(assetFile("forks", weapon.ForkID), name, 54, 54, true)
+		})
+		return
+	}
+	name := firstLabel(weapon.Name, weapon.ForkID)
+	equipmentCard(name, func() {
+		equipmentCardHeader("arcs", func() {
+			p.gameImage(assetFile("forks", weapon.ForkID), name, 48, 48, true)
 			ui.Column().Style(s.Gap(4), s.Grow(1), s.MinWidth(0)).Children(func() {
 				ui.Text(arcLabel).Style(s.TextColor(s.Palette.TextMuted))
-				ui.Text(name).Style(s.FontWeight(s.Bold))
+				ui.Text(name).Style(s.FontSize(15), s.FontWeight(s.Bold))
 				ui.Text(t["level"] + " " + strconv.Itoa(weapon.Level) + " · " + ascension(weapon.Breakthrough) + " · " + t["upgrade"] + " " + strconv.Itoa(weapon.Star)).Style(s.TextColor(s.Palette.TextMuted))
 				if weapon.EquippedCharacterID != 0 {
 					p.gearOwner(characters, weapon.EquippedCharacterID, "", "")
 				}
-				effect, parameters := p.arcEffectText(weapon)
-				p.gameEffectText(effect, parameters, printer)
 			})
 		})
+		if effect, parameters := p.arcEffectText(weapon); effect != "" {
+			arcCardEffect(t["arc_effect"], func() { p.gameEffectText(effect, parameters, printer) })
+		}
 	})
 }
 

@@ -189,13 +189,20 @@ func TestNativeArcInventoryPrefersLocalizedUpgradeEffect(t *testing.T) {
 	if got := page.cards[0].description; got != expected {
 		t.Fatalf("description = %q, want %q", got, expected)
 	}
-	tester := ui.NewTester(func() { inventoryView(page, catalog, "", "en") }, 900, 600)
+	tester := ui.NewTester(func() {
+		ui.Current().SetTheme(applicationTheme())
+		inventoryView(page, catalog, "", "en")
+	}, 900, 600)
 	defer tester.Close()
 	search := strings.ReplaceAll(catalog.UI["search_collection"], "{title}", strings.ToLower(page.title))
 	if err := tester.Click(search); err != nil {
 		t.Fatal(err)
 	}
 	tester.Type("compatible character")
+	if !tester.HasExactText(catalog.UI["arc_effect"]) || !tester.HasExactText(expected) {
+		t.Fatalf("Arc card did not display its effect: %v", tester.Texts())
+	}
+	snapshotLayout(t, tester, "arc-inventory-card.png")
 	if err := tester.Click("Test Arc"); err != nil {
 		t.Fatal(err)
 	}

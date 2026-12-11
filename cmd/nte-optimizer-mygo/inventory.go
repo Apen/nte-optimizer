@@ -327,7 +327,7 @@ func inventoryView(page inventoryPage, catalog locale.PresentationCatalog, root,
 		if picture := imageFor(item.asset); picture != nil {
 			ui.Button("").Label(t["enlarge_image"]+" · "+item.title).Style(s.Padding(3), s.Background(s.Hex("#171b24")), s.BorderColor(s.Hex("#171b24"))).OnClick(func() { zoom.Set(&item) }).Children(func() {
 				size := float32(48)
-				if page.kind == "resources" || page.kind == "arcs" {
+				if page.kind == "resources" {
 					size = 76
 				}
 				ui.Image(picture).Style(s.Width(size), s.Height(size))
@@ -448,11 +448,16 @@ func inventoryView(page inventoryPage, catalog locale.PresentationCatalog, root,
 							ui.Text(meta).Style(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
 						}
 						renderOwner(item)
-						if page.kind == "arcs" && item.description != "" {
-							ui.Text(item.description).Style(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
-						}
 					})
 				})
+				if page.kind == "arcs" {
+					if item.description != "" {
+						arcCardEffect(t["arc_effect"], func() {
+							ui.Text(item.description).Style(s.FontSize(12))
+						})
+					}
+					return
+				}
 				ui.Column().Style(s.Width(s.Fill), s.Padding(12), s.Gap(8)).Children(func() {
 					mainLabel := t["main_attributes"]
 					if page.kind == "cartridges" {

@@ -1,12 +1,15 @@
 # Release process
 
+Optimizer releases use the version of NTE supported by the bundled game
+catalogs. For example, NTE 1.5 is published as `v1.5.0`.
+
 ## Publish from a Git tag
 
 Push a semantic version tag to create a GitHub Release automatically:
 
 ```powershell
-git tag v1.0.0
-git push origin v1.0.0
+git tag -a v1.5.0 -m "Release v1.5.0"
+git push origin v1.5.0
 ```
 
 Tags must use `vMAJOR.MINOR.PATCH`, with an optional suffix such as
@@ -29,7 +32,7 @@ The same workflow can be started without creating the tag locally:
 1. open **Actions**;
 2. select **Release**;
 3. choose **Run workflow**;
-4. enter a version such as `v1.0.0` or `v1.0.0-preview.1`;
+4. enter a version such as `v1.5.0` or `v1.5.0-preview.1`;
 5. select whether the version is a prerelease;
 6. run the workflow.
 

@@ -122,25 +122,27 @@ func (p prototype) characterSnapshot(snapshot app.CharacterGameState) {
 	currentGameStats(snapshot.ObservedPanelStats, snapshot.Stats, p.catalog, p.lang)
 	ui.Text(t["equipped_gear"]).Role(ui.RoleHeading).Level(2).Style(s.FontSize(20), s.FontWeight(s.Bold))
 	ui.Row().Style(s.Gap(10), s.Align(s.Start), s.Wrap(true)).Children(func() {
-		ui.Column().Style(s.Grow(1), s.MinWidth(250), s.Padding(12), s.Gap(7), s.Radius(8), s.Background(s.Hex("#202632"))).Children(func() {
+		ui.Column().Style(s.Grow(1), s.MinWidth(250)).Children(func() {
 			if snapshot.Weapon == nil {
-				ui.Text(t["no_arc_equipped"])
+				resultGearCard(func() { ui.Text(t["no_arc_equipped"]) })
 				return
 			}
 			weapon := snapshot.Weapon
 			name := firstLabel(weapon.Name, weapon.ForkID)
-			ui.Row().Style(s.Gap(10), s.Align(s.Center)).Children(func() {
-				p.gameImage(assetFile("forks", weapon.ForkID), name, 66, 66, true)
-				ui.Column().Style(s.Gap(3), s.Grow(1)).Children(func() {
-					ui.Text(t["equipped_arc"]).Style(s.TextColor(s.Palette.TextMuted))
-					ui.Text(name).Style(s.FontSize(18), s.FontWeight(s.Bold))
+			equipmentCard(name, func() {
+				equipmentCardHeader("arcs", func() {
+					p.gameImage(assetFile("forks", weapon.ForkID), name, 48, 48, true)
+					ui.Column().Style(s.Gap(4), s.Grow(1), s.MinWidth(0)).Children(func() {
+						ui.Text(t["equipped_arc"]).Style(s.TextColor(s.Palette.TextMuted))
+						ui.Text(name).Style(s.FontSize(15), s.FontWeight(s.Bold))
+						ui.Text(strings.Join([]string{t["level"] + " " + strconv.Itoa(weapon.Level), t["breakthrough"] + " " + strconv.Itoa(weapon.Breakthrough), t["refinement"] + " " + strconv.Itoa(weapon.Star)}, " · ")).Style(s.TextColor(s.Palette.TextMuted))
+					})
 				})
+				key := weapon.ForkID + "_" + strconv.Itoa(weapon.Star)
+				if text := p.catalog.ForkEffects[key]; text != "" {
+					arcCardEffect(t["arc_effect"], func() { p.gameEffectText(text, p.catalog.ForkEffectParameters[key], printer) })
+				}
 			})
-			ui.Text(strings.Join([]string{t["level"] + " " + strconv.Itoa(weapon.Level), t["breakthrough"] + " " + strconv.Itoa(weapon.Breakthrough), t["refinement"] + " " + strconv.Itoa(weapon.Star)}, " · "))
-			key := weapon.ForkID + "_" + strconv.Itoa(weapon.Star)
-			if text := p.catalog.ForkEffects[key]; text != "" {
-				p.gameEffectText(text, p.catalog.ForkEffectParameters[key], printer)
-			}
 		})
 		if len(snapshot.Cartridges) == 0 {
 			ui.Column().Style(s.Grow(1), s.MinWidth(250), s.Padding(12), s.Radius(8), s.Background(s.Hex("#202632"))).Children(func() { ui.Text(t["no_cartridge_equipped"]) })

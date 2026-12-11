@@ -39,20 +39,30 @@ func equipmentCard(label string, content func()) {
 }
 
 func equipmentCardHeader(kind string, content func()) {
-	align, background := s.Center, s.Hex("#202632")
+	background := s.Hex("#202632")
+	tinted := true
 	switch kind {
 	case "modules":
 		background = s.Hex("#382016")
 	case "cartridges":
 		background = s.Hex("#261844")
 	case "arcs":
-		align = s.Start
+		background = s.Hex("#172e4d")
+	default:
+		tinted = false
 	}
-	heading := ui.Row().Style(s.Width(s.Fill), s.Gap(10), s.Padding(14), s.Align(align), s.Background(background))
-	if kind == "modules" || kind == "cartridges" {
+	heading := ui.Row().Style(s.Width(s.Fill), s.Gap(10), s.Padding(14), s.Align(s.Center), s.Background(background))
+	if tinted {
 		heading.Style(ui.GradientFill(ui.LinearGradient{From: background, To: s.Hex("#191d27"), Angle: 90}), s.BorderStyle(s.Solid), s.BorderWidth(0, 0, 1, 0), s.BorderColor(background))
 	}
 	heading.Children(content)
+}
+
+func arcCardEffect(label string, render func()) {
+	ui.Column().Style(s.Width(s.Fill), s.Padding(12), s.Gap(5)).Children(func() {
+		ui.Text(label).Style(s.FontSize(11), s.FontWeight(s.Bold), s.TextColor(s.Palette.TextMuted))
+		render()
+	})
 }
 
 func characterPill(name string, portrait func()) {

@@ -354,7 +354,10 @@ func TestNativeEquipmentLayoutAndCartridgeEffects(t *testing.T) {
 			{Module: nte.Module{LocalID: "third"}}, {Module: nte.Module{LocalID: "fourth"}}, {Module: nte.Module{LocalID: "fifth"}},
 		},
 	}
-	tester := ui.NewTester(func() { p.resultEquipment(result, buildResultActions{}, message.NewPrinter(language.English)) }, 1712, 960)
+	tester := ui.NewTester(func() {
+		ui.Current().SetTheme(applicationTheme())
+		p.resultEquipment(result, buildResultActions{}, message.NewPrinter(language.English))
+	}, 1712, 960)
 	defer tester.Close()
 	labels := catalog.UI
 	for _, label := range []string{"Two-piece effect.", "Four-piece effect."} {
@@ -370,8 +373,13 @@ func TestNativeEquipmentLayoutAndCartridgeEffects(t *testing.T) {
 		}
 		return box
 	}
-	if title, effect := get("Test Arc"), get("Arc effect in the equipment summary."); title.X != effect.X || title.Y >= effect.Y {
-		t.Fatalf("the Arc effect was not aligned with its summary: %v %v", title, effect)
+	arc, ok := tester.AccessByRole(ui.RoleGroup, "Test Arc")
+	heading := get(labels["arc_counted"])
+	effectLabel, effect := get(labels["arc_effect"]), get("Arc effect in the equipment summary.")
+	if !ok || heading.Y >= effectLabel.Y || effectLabel.Y >= effect.Y || effectLabel.X != effect.X ||
+		effect.X < arc.Bounds.X || effect.X+effect.W > arc.Bounds.X+arc.Bounds.W ||
+		effect.Y+effect.H > arc.Bounds.Y+arc.Bounds.H {
+		t.Fatalf("the Arc effect was not below the header and inside its card: card=%v heading=%v label=%v effect=%v", arc.Bounds, heading, effectLabel, effect)
 	}
 	console, cartridge := get(labels["console_grid"]), get(labels["selected_cartridge"])
 	if console.X >= cartridge.X || console.Y != cartridge.Y {
