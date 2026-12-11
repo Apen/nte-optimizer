@@ -117,3 +117,20 @@ func writeTestFile(t *testing.T, path, content string) {
 		t.Fatal(err)
 	}
 }
+
+func TestLoadEquipmentCatalogKeepsEmptyImportedCollectionsAsArrays(t *testing.T) {
+	workspace := t.TempDir()
+	if err := ensureWorkspace(workspace); err != nil {
+		t.Fatal(err)
+	}
+	if err := writeAccountData(workspace, nte.Inventory{}, decoded.State{}); err != nil {
+		t.Fatal(err)
+	}
+	catalog, err := LoadEquipmentCatalog(workspace, filepath.Join("..", "..", "data"), "en")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if catalog.Modules == nil || catalog.Cartridges == nil || catalog.Arcs == nil || catalog.Resources == nil {
+		t.Fatalf("empty imported collections must encode as JSON arrays: %#v", catalog)
+	}
+}

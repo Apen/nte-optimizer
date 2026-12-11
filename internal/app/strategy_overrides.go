@@ -60,6 +60,9 @@ func saveProfileSettings(projectDir, profileID string, settings WeightOverrides,
 	if err != nil {
 		return WeightOverrides{}, err
 	}
+	if err := ensureWorkspace(projectDir); err != nil {
+		return WeightOverrides{}, err
+	}
 	state.Profiles[profileID] = settings
 	return settings, writeJSON(workspaceFile(projectDir, "strategy_overrides.json"), state)
 }
@@ -101,6 +104,9 @@ func DeleteProfileStrategy(projectDir, profileID string) error {
 	state, err := LoadStrategyOverrides(projectDir)
 	if err != nil {
 		return err
+	}
+	if _, exists := state.Profiles[profileID]; !exists {
+		return nil
 	}
 	delete(state.Profiles, profileID)
 	return writeJSON(workspaceFile(projectDir, "strategy_overrides.json"), state)

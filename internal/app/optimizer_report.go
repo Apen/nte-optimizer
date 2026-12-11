@@ -123,8 +123,8 @@ func publicOptimizationMode(plan searchPlan) string {
 	if plan.requestedMode == "beta" {
 		return "beta"
 	}
-	if plan.requestedMode == "exact-objective" {
-		return "exact-objective"
+	if plan.requestedMode == "exact-objective" || plan.requestedMode == "exact-score" {
+		return plan.requestedMode
 	}
 	if plan.solverMode == "objective" {
 		return "fast"

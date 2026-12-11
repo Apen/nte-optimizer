@@ -40,8 +40,8 @@ func LoadEquipmentCatalog(projectDir, dataDir, language string) (EquipmentCatalo
 }
 
 func (s OptimizerService) equipmentCatalog(inventory nte.Inventory, state decoded.State, language string) (EquipmentCatalog, error) {
-	inventory.Modules = append([]nte.Module(nil), inventory.Modules...)
-	inventory.Cartridges = append([]nte.Cartridge(nil), inventory.Cartridges...)
+	inventory.Modules = append([]nte.Module{}, inventory.Modules...)
+	inventory.Cartridges = append([]nte.Cartridge{}, inventory.Cartridges...)
 	if err := s.normalizeInventory(&inventory); err != nil {
 		return EquipmentCatalog{}, err
 	}
@@ -88,7 +88,7 @@ func (s OptimizerService) equipmentCatalog(inventory nte.Inventory, state decode
 		}
 		arcs = append(arcs, EquipmentCatalogArc{Weapon: weapon, EquippedCharacterName: characterNames[weapon.EquippedCharacterID], CompatibleCharacters: compatibleCharacters})
 	}
-	resources := append([]decoded.Resource(nil), state.Resources...)
+	resources := append([]decoded.Resource{}, state.Resources...)
 	for index := range resources {
 		resources[index].Name = catalog.ResourceName(resources[index].ItemID, resources[index].Name)
 	}
