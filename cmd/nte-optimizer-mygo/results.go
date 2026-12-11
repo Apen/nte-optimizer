@@ -355,6 +355,7 @@ func (p prototype) rankingTable(builds []rankedBuild, ids []string, selected *ui
 	}, func(a, b []rankedBuild) bool {
 		return slices.EqualFunc(a, b, func(a, b rankedBuild) bool { return a.rank == b.rank })
 	})
+	ui.Text(t["ranking_damage_context"]).Style(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
 	buildTable(data, func(row rankedBuild) int { return row.rank }, columns, float32(min(len(builds), 10)*37+36), func(row rankedBuild, col int) {
 		id := columns[col].ID
 		if id == "rank" {

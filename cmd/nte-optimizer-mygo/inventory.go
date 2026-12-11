@@ -100,14 +100,22 @@ func makeInventoryPage(kind string, equipment app.EquipmentCatalog, characters [
 	case "modules":
 		view.groupLabel = t["shape"]
 		for _, item := range equipment.Modules {
-			shape := firstLabel(catalog.Geometries[item.Geometry], item.Geometry)
-			title := firstLabel(item.SetName, strings.ReplaceAll(t["module_label"], "{number}", shape))
-			meta := append(details(item.Quality, item.Level, item.Locked), shape)
-			cells := t["cells"]
-			if item.Area == 1 {
-				cells = t["cell"]
+			localizedShape := catalog.Geometries[item.Geometry]
+			shape := firstLabel(localizedShape, item.Geometry)
+			title := item.SetName
+			meta := details(item.Quality, item.Level, item.Locked)
+			if title == "" {
+				title = strings.ReplaceAll(t["module_label"], "{number}", shape)
+			} else if title != shape && shape != "" {
+				meta = append(meta, shape)
 			}
-			meta = append(meta, number.Sprintf("%d %s", item.Area, cells))
+			if localizedShape == "" && item.Area > 0 {
+				cells := t["cells"]
+				if item.Area == 1 {
+					cells = t["cell"]
+				}
+				meta = append(meta, number.Sprintf("%d %s", item.Area, cells))
+			}
 			if item.SimulatedMainStatLevel > 0 {
 				meta = append(meta, moduleUpgradeLabel(t, item))
 			}
@@ -359,32 +367,54 @@ func inventoryView(page inventoryPage, catalog locale.PresentationCatalog, root,
 		})
 		ui.Box().Style(s.Width(s.Fill), s.Height(1), s.Background(s.Palette.Border))
 		if page.groupLabel != "" {
-			ui.Row().Style(s.Width(s.Fill), s.Padding(8), s.Gap(9), s.Align(s.End), s.Wrap(true), s.Radius(8), s.Background(s.Hex("#1c222d")), s.BorderStyle(s.Solid), s.BorderWidth(1), s.BorderColor(s.Palette.Border)).Children(func() {
-				filter := func(label string, content func()) {
-					ui.Column().Style(s.Grow(1), s.MinWidth(138), s.Gap(4)).Children(func() {
-						ui.Text(strings.ToUpper(label)).Style(s.FontSize(10), s.TextColor(s.Palette.TextMuted), s.FontWeight(s.Bold))
-						content()
+			mainOptions, subOptions := optionList(mains), optionList(subs)
+			idle := ui.NewSignal(false)
+			picker := func(selected *ui.Signal[[]string], options []selectOption, label string) {
+				removableOptionPicker(selected, options, idle, label, func() string {
+					if len(selected.Get()) == 0 {
+						return t["all"]
+					}
+					return t["add"]
+				}, s.Width(s.Fill))
+			}
+			ui.Column().Style(s.Width(s.Fill), s.Padding(8), s.Gap(8), s.Radius(8), s.Background(s.Hex("#1c222d")), s.BorderStyle(s.Solid), s.BorderWidth(1), s.BorderColor(s.Palette.Border)).Children(func() {
+				ui.Row().Style(s.Width(s.Fill), s.Gap(9), s.Align(s.End), s.Wrap(true)).Children(func() {
+					filter := func(label string, content func()) {
+						ui.Column().Style(s.Grow(1), s.MinWidth(138), s.Gap(4)).Children(func() {
+							ui.Text(strings.ToUpper(label)).Style(s.FontSize(10), s.TextColor(s.Palette.TextMuted), s.FontWeight(s.Bold))
+							content()
+						})
+					}
+					filter(page.groupLabel, func() {
+						optionSelect(ui.SelectBase(group), func() []selectOption { return optionList(groups) }, page.groupLabel, func() string {
+							return groups[group.Get()]
+						}, func(id string) bool { return group.Get() == id })
+					})
+					filter(t["main_attributes"], func() {
+						picker(main, mainOptions, t["main_attributes"])
+					})
+					filter(t["secondary_attributes"], func() {
+						picker(sub, subOptions, t["secondary_attributes"])
+					})
+					ui.Text(func() string {
+						n := len(visible.Get())
+						key := "many_" + page.kind
+						if n == 1 {
+							key = "one_" + strings.TrimSuffix(page.kind, "s")
+						}
+						return printer.Sprintf("%d", n) + " " + t[key]
+					}).Style(s.Padding(5, 9), s.Radius(9), s.Background(s.Palette.SurfacePressed), s.FontSize(11))
+				})
+				activeFilters := func(selected *ui.Signal[[]string], options []selectOption, label string) {
+					ui.Show(func() bool { return len(selected.Get()) > 0 }, func() {
+						ui.Row().Style(s.Width(s.Fill), s.Gap(5), s.Align(s.Center), s.Wrap(true)).Children(func() {
+							ui.Text(label).Style(s.FontSize(11), s.TextColor(s.Palette.TextMuted))
+							removableOptionChips(selected, options, idle, t["remove_filter"])
+						})
 					})
 				}
-				filter(page.groupLabel, func() {
-					optionSelect(ui.SelectBase(group), func() []selectOption { return optionList(groups) }, page.groupLabel, func() string {
-						return groups[group.Get()]
-					}, func(id string) bool { return group.Get() == id })
-				})
-				filter(t["main_attributes"], func() {
-					inventoryStatFilter(main, optionList(mains), catalog, t["main_attributes"])
-				})
-				filter(t["secondary_attributes"], func() {
-					inventoryStatFilter(sub, optionList(subs), catalog, t["secondary_attributes"])
-				})
-				ui.Text(func() string {
-					n := len(visible.Get())
-					key := "many_" + page.kind
-					if n == 1 {
-						key = "one_" + strings.TrimSuffix(page.kind, "s")
-					}
-					return printer.Sprintf("%d", n) + " " + t[key]
-				}).Style(s.Padding(5, 9), s.Radius(9), s.Background(s.Palette.SurfacePressed), s.FontSize(11))
+				activeFilters(main, mainOptions, t["main_attributes"])
+				activeFilters(sub, subOptions, t["secondary_attributes"])
 			})
 		}
 		ui.Show(func() bool { return len(visible.Get()) == 0 }, func() {
@@ -506,14 +536,4 @@ func inventoryView(page inventoryPage, catalog locale.PresentationCatalog, root,
 			})
 		})
 	})
-}
-
-func inventoryStatFilter(selected *ui.Signal[[]string], options []selectOption, catalog locale.PresentationCatalog, label string) {
-	t := catalog.UI
-	removableOptions(selected, options, ui.NewSignal(false), label, t["remove_filter"], func() string {
-		if len(selected.Get()) == 0 {
-			return t["all"]
-		}
-		return t["add"]
-	}, false)
 }

@@ -214,7 +214,7 @@ func strategyEditor(d *strategyDraft, catalog locale.PresentationCatalog, busy, 
 		ui.Row().Style(s.Width(s.Fill), s.Gap(10), s.Align(s.Center), s.Wrap(true)).Children(func() {
 			ui.Text(strings.ToUpper(t["stats_main"])).Style(s.FontSize(11), s.FontWeight(s.Bold), s.TextColor(s.Palette.TextMuted))
 			ui.Column().Style(s.Width(0), s.Grow(1), s.MinWidth(180)).Children(func() {
-				removableOptions(main, mainOptions, busy, t["add_main_stat"], t["remove_filter"], func() string { return t["add_option"] }, true)
+				removableOptions(main, mainOptions, busy, t["add_main_stat"], t["remove_filter"], func() string { return t["add_option"] })
 			})
 		})
 		ui.Show(func() bool { return len(main.Get()) == 0 }, func() {
@@ -497,11 +497,33 @@ func optionSelect(parts *ui.SelectParts[string], options func() []selectOption, 
 	return trigger
 }
 
-func removableOptions(selected *ui.Signal[[]string], options []selectOption, busy *ui.Signal[bool], label, removeLabel string, caption func() string, compactSelect bool) {
+func removableOptions(selected *ui.Signal[[]string], options []selectOption, busy *ui.Signal[bool], label, removeLabel string, caption func() string) {
+	ui.Row().Style(s.Width(s.Fill), s.Align(s.Center), s.Gap(4), s.Wrap(true)).Children(func() {
+		removableOptionChips(selected, options, busy, removeLabel)
+		ui.Box().Style(s.Width(0), s.Grow(1))
+		removableOptionPicker(selected, options, busy, label, caption, s.Of(s.Width(158), s.NoShrink(true)))
+	})
+}
+
+func removableOptionChips(selected *ui.Signal[[]string], options []selectOption, busy *ui.Signal[bool], removeLabel string) {
 	names := make(map[string]string, len(options))
 	for _, option := range options {
 		names[option.id] = option.label
 	}
+	ui.For(selected.Get, func(id string) string { return id }, func(id string) {
+		name := firstLabel(names[id], id)
+		ui.Button(name+" ×").
+			Label(removeLabel+" · "+name).
+			Tooltip(removeLabel).
+			Disabled(busy).
+			Style(s.Padding(3, 6), s.Radius(12), s.FontSize(11)).
+			OnClick(func() {
+				selected.Set(slices.DeleteFunc(slices.Clone(selected.Peek()), func(value string) bool { return value == id }))
+			})
+	})
+}
+
+func removableOptionPicker(selected *ui.Signal[[]string], options []selectOption, busy *ui.Signal[bool], label string, caption func() string, size s.Attr) {
 	choice := ui.NewSignal("")
 	watchStrategyInput(choice, func(id string) {
 		if id == "" {
@@ -512,30 +534,12 @@ func removableOptions(selected *ui.Signal[[]string], options []selectOption, bus
 		}
 		choice.Set("")
 	})
-	ui.Row().Style(s.Width(s.Fill), s.Align(s.Center), s.Gap(4), s.Wrap(true)).Children(func() {
-		ui.For(selected.Get, func(id string) string { return id }, func(id string) {
-			name := firstLabel(names[id], id)
-			ui.Button(name+" ×").
-				Label(removeLabel+" · "+name).
-				Tooltip(removeLabel).
-				Disabled(busy).
-				Style(s.Padding(3, 6), s.Radius(12), s.FontSize(11)).
-				OnClick(func() {
-					selected.Set(slices.DeleteFunc(slices.Clone(selected.Peek()), func(value string) bool { return value == id }))
-				})
+	optionSelect(ui.SelectBase(choice), func() []selectOption {
+		active := selected.Peek()
+		return slices.DeleteFunc(slices.Clone(options), func(option selectOption) bool {
+			return slices.Contains(active, option.id)
 		})
-		selectSize := s.Of(s.Width(75), s.Grow(1))
-		if compactSelect {
-			ui.Box().Style(s.Width(0), s.Grow(1))
-			selectSize = s.Of(s.Width(158), s.NoShrink(true))
-		}
-		optionSelect(ui.SelectBase(choice), func() []selectOption {
-			active := selected.Peek()
-			return slices.DeleteFunc(slices.Clone(options), func(option selectOption) bool {
-				return slices.Contains(active, option.id)
-			})
-		}, label, caption, func(string) bool { return false }).Style(selectSize).Disabled(func() bool {
-			return busy.Get() || len(selected.Get()) == len(options)
-		})
+	}, label, caption, func(string) bool { return false }).Style(size).Disabled(func() bool {
+		return busy.Get() || len(selected.Get()) == len(options)
 	})
 }

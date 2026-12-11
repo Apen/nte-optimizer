@@ -300,6 +300,9 @@ func TestNativeRankingSortKeepsTheSelectedBuild(t *testing.T) {
 		p.rankingTable([]rankedBuild{third, second, first}, []string{"AverageDamageGain"}, selected, message.NewPrinter(language.English))
 	}, 900, 400)
 	defer tester.Close()
+	if !tester.HasExactText(catalog.UI["ranking_damage_context"]) {
+		t.Fatalf("ranking or damage comparison context missing: %v", tester.Texts())
+	}
 	assertOrder := func(expected []string) {
 		t.Helper()
 		var actual []string

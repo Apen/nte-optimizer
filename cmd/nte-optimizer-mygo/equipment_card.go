@@ -80,7 +80,7 @@ func equipmentStatGroup(catalog locale.PresentationCatalog, printer *message.Pri
 		return
 	}
 	ui.Column().Style(s.Width(s.Fill), s.Gap(4), s.BorderStyle(s.Solid), s.BorderWidth(1, 0, 0, 0), s.BorderColor(s.Palette.Border), s.Padding(6, 0, 0, 0)).Children(func() {
-		ui.Text(strings.ToUpper(label)).Style(s.FontSize(10), s.FontWeight(s.Bold), s.TextColor(s.Palette.TextMuted))
+		ui.Text(strings.ToUpper(label)).Style(s.FontSize(11), s.FontWeight(s.Bold), s.TextColor(s.Palette.TextMuted))
 		for first := 0; first < len(stats); first += 2 {
 			ui.Row().Style(s.Width(s.Fill), s.Gap(4)).Children(func() {
 				for _, stat := range stats[first:min(first+2, len(stats))] {
@@ -91,8 +91,8 @@ func equipmentStatGroup(catalog locale.PresentationCatalog, printer *message.Pri
 						color = s.Hex("#8593a9")
 					}
 					ui.Row().Style(s.Width(0), s.Grow(1), s.Gap(4), s.Padding(4), s.Align(s.Center), s.Radius(4), s.Background(s.Hex("#171b24"))).Children(func() {
-						ui.Text(label).Style(s.Width(0), s.Grow(1), s.SingleLine(true), s.FontSize(11), s.TextColor(s.Palette.TextMuted)).Tooltip(label)
-						ui.Text(display).Style(s.FontSize(11), s.FontWeight(s.Bold), s.TextColor(color))
+						ui.Text(label).Style(s.Width(0), s.Grow(1), s.FontSize(12), s.TextColor(s.Palette.TextMuted)).Tooltip(label)
+						ui.Text(display).Style(s.FontSize(12), s.NoShrink(true), s.FontWeight(s.Bold), s.TextColor(color))
 					})
 				}
 				if first+2 > len(stats) {

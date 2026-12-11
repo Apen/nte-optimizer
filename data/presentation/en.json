@@ -373,6 +373,7 @@
     "build_section": "BUILD",
     "basic_damage": "Basic DMG",
     "average_damage_gain": "Avg. DMG gain",
+    "ranking_damage_context": "Rank is based on objective points. Average damage gain compares each build with your equipped gear.",
     "average_damage_gain_detail": "Mean percentage change versus equipped gear across comparable actions and reactions. Each action has equal weight. Uses average damage before optional buffs. Mutually exclusive scenarios with unknown buff state are excluded.",
     "build_crit": "Build CRIT",
     "build_details": "Build details",

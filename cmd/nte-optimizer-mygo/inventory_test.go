@@ -86,6 +86,32 @@ func TestNativeModuleInventoryCombinesFiltersAndOpensDetails(t *testing.T) {
 	assert("Critical Module", "Plain Module", "Other Module")
 }
 
+func TestModuleInventoryShowsLocalizedGeometryOnce(t *testing.T) {
+	for _, lang := range []string{"en", "fr"} {
+		t.Run(lang, func(t *testing.T) {
+			catalog, err := locale.LoadPresentation(filepath.Join("..", "..", "data"), lang)
+			if err != nil {
+				t.Fatal(err)
+			}
+			shape := catalog.Geometries["H_3"]
+			count := "3 " + catalog.UI["cells"]
+			if !strings.Contains(shape, count) {
+				t.Fatalf("fixture geometry does not describe the area: %q", shape)
+			}
+			gear := app.EquipmentCatalog{Modules: []nte.Module{
+				{LocalID: "plain", Geometry: "H_3", Area: 3},
+				{LocalID: "set", Geometry: "H_3", Area: 3, SetName: "Example Set"},
+			}}
+			for _, card := range makeInventoryPage("modules", gear, nil, catalog, nil, lang).cards {
+				text := card.title + " " + strings.Join(card.meta, " ")
+				if strings.Count(text, shape) != 1 || strings.Count(text, count) != 1 {
+					t.Fatalf("geometry or area repeated or missing: %q", text)
+				}
+			}
+		})
+	}
+}
+
 func TestInventoryResourceOrderAndIconAlias(t *testing.T) {
 	equipment := app.EquipmentCatalog{Resources: []decoded.Resource{
 		{ItemID: "x1", Name: "Small", Quantity: 2},
@@ -367,6 +393,9 @@ func TestNativeInventoryStatFiltersSupportMultipleRemovableValuesAtNarrowWidth(t
 	button, ok := tester.AccessByRole(ui.RoleButton, remove)
 	if !ok || button.Bounds.X < 0 || button.Bounds.X+button.Bounds.W > 600 {
 		t.Fatalf("remove button is outside the window: %+v", button)
+	}
+	if button.Bounds.Y < picker.Bounds.Y+picker.Bounds.H {
+		t.Fatalf("active filter overlaps the picker row: button=%+v picker=%+v", button.Bounds, picker.Bounds)
 	}
 	snapshotLayout(t, tester, "inventory-filters-narrow.png")
 	if err := tester.Focus(remove); err != nil {

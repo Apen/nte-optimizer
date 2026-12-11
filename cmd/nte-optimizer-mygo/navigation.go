@@ -24,7 +24,7 @@ func applicationTheme() *ui.Theme {
 	theme.Text = s.Hex("#f1f4f8")
 	theme.TextMuted = s.Hex("#aab5c5")
 	theme.Accent = s.Hex("#db2777")
-	theme.AccentHover = s.Hex("#e3448b")
+	theme.AccentHover = s.Hex("#cc246f")
 	theme.AccentPressed = s.Hex("#b81d61")
 	theme.AccentText = s.Hex("#ffffff")
 	theme.Focus = s.Hex("#ef9abd")
@@ -37,9 +37,6 @@ func applicationTheme() *ui.Theme {
 var navigationIcons embed.FS
 
 func navigationIcon(page string) (*ui.SVG, error) {
-	if page == "account-buffs" {
-		page = "builds"
-	}
 	data, err := navigationIcons.ReadFile("navigation-icons/" + page + ".svg")
 	if err != nil {
 		return nil, err
