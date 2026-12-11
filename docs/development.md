@@ -16,6 +16,12 @@ From the repository root:
 The local build refreshes the executable and data in
 `build/mygo-portable/current/portable`.
 
+To refresh an existing installation when running `-Launch`, put its absolute
+directory path on a single line in the local `build/deploy-directory.txt` file.
+Use `-DeployDirectory <path>` to select a directory for one build. The deployment
+copies the application as `nte-optimizer.exe`, the scanner, and bundled files.
+Account data stays in LocalAppData.
+
 Run the following to build and smoke-test the Windows release archive:
 
 ```powershell

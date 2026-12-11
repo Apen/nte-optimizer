@@ -3,6 +3,7 @@ param(
     [ValidatePattern('^(dev|v?[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?)$')]
     [string]$Version = "dev",
     [string]$ArchiveDirectory,
+    [string]$DeployDirectory,
     [switch]$Local,
     [ValidatePattern('^[a-zA-Z0-9][a-zA-Z0-9._-]*\.exe$')]
     [string]$Name = "nte-optimizer-mygo.exe",
@@ -23,14 +24,18 @@ $artifactDir = if ($Local) { Join-Path $outputRoot "current" } else { Join-Path 
 $packageDir = Join-Path $artifactDir "portable"
 $executable = Join-Path $packageDir $Name
 
-if ($Launch -and $Local) {
-    $running = @(Get-Process -Name ([IO.Path]::GetFileNameWithoutExtension($Name)) -ErrorAction SilentlyContinue |
-        Where-Object { $_.Path -eq $executable })
+function Close-RunningApp {
+    param([string]$ExecutablePath)
+    $running = @(Get-Process -Name ([IO.Path]::GetFileNameWithoutExtension($ExecutablePath)) -ErrorAction SilentlyContinue |
+        Where-Object { $_.Path -eq $ExecutablePath })
     foreach ($instance in $running) {
-        if (!$instance.HasExited -and (!$instance.CloseMainWindow() -or !$instance.WaitForExit(5000))) {
-            throw "Close the running local MyGo application before rebuilding: $executable"
+        if (!$instance.HasExited -and (!$Launch -or !$instance.CloseMainWindow() -or !$instance.WaitForExit(5000))) {
+            throw "Close the running application before updating: $ExecutablePath"
         }
     }
+}
+if ($Local) {
+    Close-RunningApp $executable
 }
 if ([string]::IsNullOrWhiteSpace($ArchiveDirectory)) {
     $ArchiveDirectory = $artifactDir
@@ -122,7 +127,25 @@ if (!$Local) {
     }
 }
 
+$launchDirectory = $packageDir
+$launchExecutable = $executable
+if ($DeployDirectory) {
+    $launchDirectory = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($DeployDirectory)
+    $launchExecutable = Join-Path $launchDirectory "nte-optimizer.exe"
+    Close-RunningApp $launchExecutable
+    $installedScanner = Join-Path $launchDirectory "nte-scan.exe"
+    if (Get-Process -Name "nte-scan" -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $installedScanner }) {
+        throw "Wait for the installed scanner to exit before updating: $installedScanner"
+    }
+
+    [IO.Directory]::CreateDirectory($launchDirectory) | Out-Null
+    foreach ($entry in @("data", "assets", "internal", "LICENSE-LUCIDE.txt", "nte-scan.exe")) {
+        Copy-Item -LiteralPath (Join-Path $packageDir $entry) -Destination $launchDirectory -Recurse -Force
+    }
+    Copy-Item -LiteralPath $executable -Destination $launchExecutable -Force
+    Write-Host "[DEPLOY] $launchDirectory"
+}
 if ($Launch) {
-    Write-Host "[RUN] $executable"
-    Start-Process -FilePath $executable -WorkingDirectory $packageDir
+    Write-Host "[RUN] $launchExecutable"
+    Start-Process -FilePath $launchExecutable -WorkingDirectory $launchDirectory
 }
