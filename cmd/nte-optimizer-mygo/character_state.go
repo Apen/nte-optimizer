@@ -4,7 +4,6 @@ import (
 	"log"
 	"math"
 	"os"
-	"path/filepath"
 	"regexp"
 	"slices"
 	"strconv"
@@ -19,6 +18,7 @@ import (
 
 	"nte-optimizer/internal/app"
 	"nte-optimizer/internal/apperrors"
+	"nte-optimizer/internal/datafiles"
 	"nte-optimizer/internal/decoded"
 	"nte-optimizer/internal/locale"
 	"nte-optimizer/internal/nte"
@@ -290,7 +290,7 @@ func (p prototype) gameImage(asset, label string, width, height float32, enlarge
 	if asset == "" || p.service.DataDir == "" {
 		return
 	}
-	raw, err := os.ReadFile(filepath.Join(filepath.Dir(p.service.DataDir), "assets", "game_ui", asset))
+	raw, err := os.ReadFile(datafiles.New(p.service.DataDir).Game("images", asset))
 	if err != nil {
 		if !os.IsNotExist(err) {
 			log.Print(err)

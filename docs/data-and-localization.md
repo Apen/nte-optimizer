@@ -4,13 +4,14 @@ The `data` directory is organized by responsibility and source of truth.
 
 ```text
 data/
-├── game/                    generated facts from the game
+├── game/                    generated game catalogs and game images
 │   ├── account/             cumulative Puka Boot Camp rank modifiers
 │   ├── characters/          base stats, awakening resonances and character decode projection
 │   ├── combat/              structured damage rules
 │   ├── equipment/           Arcs, traits, grids, sets, shapes, decode data
 │   ├── forks/               Arc network decode projection
 │   ├── housing/             extracted special-furniture modifiers
+│   ├── images/              game images used by the application
 │   ├── locales/             one generated file per language
 │   └── resources/           resource network decode projection
 ├── optimizer/               optimizer normalization and configuration
@@ -28,12 +29,12 @@ Percentages are stored as decimals: `0.24` represents 24%.
 
 ## Generated game data
 
-Files under `data/game` are generated and deployed from the datamine pipeline.
+The catalogs under `data/game` are generated and deployed from the datamine pipeline.
 They are the source of truth for game labels and game-derived calculations in
 this repository. Do not patch them manually: the next data deployment would
 overwrite the change.
 
-`data/game/manifest.json` records each generated file's schema version, SHA-256
+`data/game/manifest.json` records each generated catalog's schema version, SHA-256
 hash, generation sources, status, and warnings.
 
 The scanner `decode.json` files are intentionally minimal projections. They
@@ -265,7 +266,7 @@ To add or update a strategy:
 
 ## Visual assets
 
-Runtime game images are stored below `assets/game_ui`:
+Runtime game images are stored below `data/game/images`:
 
 - `characters/<characterID>.png`;
 - `forks/<forkID>.png`;
@@ -273,7 +274,8 @@ Runtime game images are stored below `assets/game_ui`:
 - `equipment/core/<set and quality>.png`;
 - `resources/<itemID>.png`.
 
-The build script copies this directory into the portable package for MyGo.
+The build script includes these images when it copies `data` into the portable
+package for MyGo.
 
 ## Rights and redistribution
 

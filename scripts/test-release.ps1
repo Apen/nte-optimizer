@@ -27,7 +27,11 @@ try {
     $required = @(
         $desktopPath,
         $scannerPath,
-        (Join-Path $smokeRoot "assets\game_ui\characters"),
+        (Join-Path $smokeRoot "data\game\images\characters"),
+        (Join-Path $smokeRoot "data\game\images\equipment\core"),
+        (Join-Path $smokeRoot "data\game\images\equipment\module"),
+        (Join-Path $smokeRoot "data\game\images\forks"),
+        (Join-Path $smokeRoot "data\game\images\resources"),
         (Join-Path $smokeRoot "data\game\account\puka_training.json"),
         (Join-Path $smokeRoot "data\presentation\fr.json"),
         (Join-Path $smokeRoot "data\optimizer\config.json"),

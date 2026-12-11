@@ -29,9 +29,8 @@ The desktop executable renders the interface with MyGo and loads game assets and
 ## Repository layout
 
 ```text
-assets/                    game images used by the interface
 cmd/nte-scan/              scanner CLI and domain decoders
-data/game/                 generated facts extracted from the game
+data/game/                 generated game catalogs and game images
 data/optimizer/            optimizer-owned normalization and configuration
 data/presentation/         application interface text
 data/recommendations/      character build recommendations

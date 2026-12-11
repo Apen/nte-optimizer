@@ -106,8 +106,6 @@ finally {
 }
 
 Copy-Item -LiteralPath (Join-Path $projectDir "data") -Destination $packageDir -Recurse -Force
-New-Item -ItemType Directory -Path (Join-Path $packageDir "assets") -Force | Out-Null
-Copy-Item -LiteralPath (Join-Path $projectDir "assets\game_ui") -Destination (Join-Path $packageDir "assets") -Recurse -Force
 $demoPath = "internal\testdata\optimizer\native_demo_inventory.json"
 $demoDestination = Join-Path $packageDir $demoPath
 New-Item -ItemType Directory -Path (Split-Path -Parent $demoDestination) -Force | Out-Null
@@ -139,7 +137,7 @@ if ($DeployDirectory) {
     }
 
     [IO.Directory]::CreateDirectory($launchDirectory) | Out-Null
-    foreach ($entry in @("data", "assets", "internal", "nte-scan.exe")) {
+    foreach ($entry in @("data", "internal", "nte-scan.exe")) {
         Copy-Item -LiteralPath (Join-Path $packageDir $entry) -Destination $launchDirectory -Recurse -Force
     }
     Copy-Item -LiteralPath $executable -Destination $launchExecutable -Force

@@ -78,7 +78,7 @@ func TestGame15CharacterFactsAndDamageUseOwnEffectsWithAssumedLevelReviews(t *te
 				t.Fatalf("projection coverage %d, want %d", covered, want)
 			}
 		}
-		file, err := os.Open(filepath.Join("..", "..", "assets", "game_ui", "characters", strconv.Itoa(tc.id)+".png"))
+		file, err := os.Open(filepath.Join("..", "..", "data", "game", "images", "characters", strconv.Itoa(tc.id)+".png"))
 		if err != nil {
 			t.Fatal(err)
 		}

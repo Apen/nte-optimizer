@@ -17,6 +17,7 @@ import (
 	"golang.org/x/text/message"
 
 	"nte-optimizer/internal/app"
+	"nte-optimizer/internal/datafiles"
 	"nte-optimizer/internal/decoded"
 	"nte-optimizer/internal/locale"
 	"nte-optimizer/internal/nte"
@@ -42,7 +43,7 @@ func (p prototype) inventory(kind string, characters []app.WorkspaceCharacter, e
 		ui.Text(p.catalog.UI["error"])
 		return
 	}
-	root := filepath.Join(filepath.Dir(p.service.DataDir), "assets", "game_ui")
+	root := datafiles.New(p.service.DataDir).Game("images")
 	aliases := map[string]string{}
 	if kind == "resources" {
 		data, err := os.ReadFile(filepath.Join(root, "resources", "aliases.json"))
