@@ -13,9 +13,9 @@ Tags must use `vMAJOR.MINOR.PATCH`, with an optional suffix such as
 `v1.0.0-preview.1`. A suffix automatically marks the GitHub Release as a
 prerelease.
 
-The **Release** workflow validates the version, builds and tests the Windows
-application, smoke-tests the portable archive, creates the GitHub Release, and
-attaches both files:
+The **Release** workflow validates the version and runs the same quality
+checks and Windows build as CI on the release revision. It smoke-tests the
+portable archive before creating the GitHub Release and attaching both files:
 
 ```text
 nte-optimizer-mygo-windows.zip

@@ -183,6 +183,7 @@
   },
   "ui": {
     "error_operation_failed": "The operation could not be completed. See diagnostics for details.",
+    "error_saved_build_schema_unsupported": "The saved builds use an unsupported format. Open them with a compatible version of NTE Optimizer.",
     "error_data_missing": "Required game data is missing. Update the application data and try again.",
     "error_data_unavailable": "Required local data could not be read.",
     "error_account_required": "Import an account before viewing character statistics.",
@@ -489,6 +490,7 @@
     "language_en": "English",
     "language_fr": "French",
     "last_calculation_log": "Last calculation log",
+    "optimality_unconfirmed": "The search was approximate or interrupted. The result is not confirmed optimal.",
     "latest_import": "Latest import",
     "level": "Level",
     "bond_level": "Bond level",
@@ -856,6 +858,7 @@
     "scan_log_code_equipment_owner_unresolved": "Some equipment references characters missing from the decoded roster. The equipment was kept without a character assignment or grid placement.",
     "scan_log_code_output_relations_invalid": "The decoded data failed validation before export.",
     "scan_log_code_export_write_failed": "The scanner could not write the decoded export.",
+    "scan_log_code_export_directory_unrecognized": "The scanner kept the existing files because the output folder could not be recognized as a previous export.",
     "scan_log_code_capture_cleanup_failed": "The scanner could not remove its temporary capture files.",
     "scan_log_code_import_failed": "The application could not import the decoded account data.",
     "scan_log_code_uac_cancelled": "The Windows administrator request was declined or cancelled.",

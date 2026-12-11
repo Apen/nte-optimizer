@@ -18,10 +18,16 @@ func TestWriteOutputDirMergesCharacterExports(t *testing.T) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	for _, legacy := range []string{"characters.json", "character-progression.json", "equipment-loadouts.json"} {
-		if err := os.WriteFile(filepath.Join(dir, legacy), []byte("legacy"), 0644); err != nil {
+	legacyFiles := []string{"characters.json", "character-progression.json", "equipment-loadouts.json"}
+	for _, legacy := range legacyFiles {
+		if err := writeJSON(filepath.Join(dir, legacy), map[string]any{}); err != nil {
 			t.Fatal(err)
 		}
+	}
+	if err := writeJSON(filepath.Join(dir, "manifest.json"), map[string]any{
+		"format": "nte-scan-output", "formatVersion": 2, "files": legacyFiles,
+	}); err != nil {
+		t.Fatal(err)
 	}
 	characterNetID := itemNetID{Solt: 10, Serial: 20}
 	characterID := uint32(1036)
@@ -45,7 +51,7 @@ func TestWriteOutputDirMergesCharacterExports(t *testing.T) {
 	if err := writeOutputDir(dir, &report); err != nil {
 		t.Fatal(err)
 	}
-	for _, legacy := range []string{"characters.json", "character-progression.json", "equipment-loadouts.json"} {
+	for _, legacy := range legacyFiles {
 		if _, err := os.Stat(filepath.Join(dir, legacy)); !os.IsNotExist(err) {
 			t.Fatalf("legacy export %s was not removed", legacy)
 		}
@@ -114,6 +120,21 @@ func TestWriteOutputDirKeepsPreviousGenerationWhenStagingFails(t *testing.T) {
 	content, readErr := os.ReadFile(marker)
 	if readErr != nil || string(content) != "valid" {
 		t.Fatalf("previous generation was not preserved: content=%q err=%v", content, readErr)
+	}
+}
+
+func TestWriteOutputDirReportsUnrecognizedDirectory(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "notes.txt"), []byte("keep"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	r := &report{}
+	if err := writeOutputDir(dir, r); err == nil {
+		t.Fatal("unexpected success for a directory containing unrelated files")
+	}
+	events := r.UDP.Diagnostics
+	if last := events[len(events)-1]; last.Stage != "export" || last.Status != "failed" || last.Code != "export_directory_unrecognized" {
+		t.Fatalf("unexpected export diagnostic: %+v", last)
 	}
 }
 

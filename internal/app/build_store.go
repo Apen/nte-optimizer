@@ -7,6 +7,7 @@ import (
 	"strings"
 	"time"
 
+	"nte-optimizer/internal/apperrors"
 	"nte-optimizer/internal/datafiles"
 	"nte-optimizer/internal/decoded"
 	ntelocale "nte-optimizer/internal/locale"
@@ -222,20 +223,20 @@ func SaveLocalBuild(projectDir, profileID string, characterID int, moduleIDs []s
 
 // prepareLocalBuild validates and updates memory without replacing persistent state.
 func prepareLocalBuild(projectDir, profileID string, characterID int, moduleIDs []string, cartridgeID string, stats map[string]float64, arcIDs ...string) (LocalBuildState, error) {
-	state, builds, err := loadBuildData(projectDir)
+	inventory, account, loaded, err := loadAccountData(projectDir)
 	if err != nil {
 		return LocalBuildState{}, err
 	}
-	builds.normalize(state.Characters)
-	if !containsCharacter(state.Characters, characterID) {
-		return LocalBuildState{}, fmt.Errorf("unknown account character %d", characterID)
-	}
-	inventory, account, loaded, err := loadAccountData(projectDir)
+	builds, err := loadLocalBuilds(projectDir, loaded)
 	if err != nil {
 		return LocalBuildState{}, err
 	}
 	if !loaded {
 		return LocalBuildState{}, fmt.Errorf("no account has been imported")
+	}
+	builds.normalize(account.Characters)
+	if !containsCharacter(account.Characters, characterID) {
+		return LocalBuildState{}, fmt.Errorf("unknown account character %d", characterID)
 	}
 	availableModules := make(map[string]bool, len(inventory.Modules))
 	for _, module := range inventory.Modules {
@@ -309,13 +310,8 @@ func HigherPriorityReservationsWithArcs(projectDir string, characterID int) (map
 		return nil, nil, nil, err
 	}
 	if !loaded {
-		var builds LocalBuildState
-		buildsLoaded, buildsErr := readOptionalJSON(workspaceFile(projectDir, "local_builds.json"), &builds)
-		if buildsErr != nil {
-			return nil, nil, nil, buildsErr
-		}
-		if buildsLoaded {
-			return nil, nil, nil, fmt.Errorf("incomplete account workspace: local builds exist without decoded account state")
+		if _, err := loadLocalBuilds(projectDir, false); err != nil {
+			return nil, nil, nil, err
 		}
 		return nil, nil, nil, fmt.Errorf("no account has been imported")
 	}
@@ -325,12 +321,9 @@ func HigherPriorityReservationsWithArcs(projectDir string, characterID int) (map
 // higherPriorityReservationsWithSnapshot derives reservations from the account
 // data already loaded by a caller, keeping experiment variants on one snapshot.
 func higherPriorityReservationsWithSnapshot(projectDir string, characterID int, inventory nte.Inventory, account decoded.State) (map[string]bool, map[string]bool, map[string]bool, error) {
-	builds := LocalBuildState{SchemaVersion: localBuildSchemaVersion, Builds: map[string]LocalBuild{}}
-	if _, err := readOptionalJSON(workspaceFile(projectDir, "local_builds.json"), &builds); err != nil {
+	builds, err := loadLocalBuilds(projectDir, true)
+	if err != nil {
 		return nil, nil, nil, err
-	}
-	if builds.Builds == nil {
-		builds.Builds = map[string]LocalBuild{}
 	}
 	builds.normalize(account.Characters)
 	modules, cartridges, arcs := map[string]bool{}, map[string]bool{}, map[string]bool{}
@@ -393,6 +386,9 @@ func loadLocalBuilds(projectDir string, stateLoaded bool) (LocalBuildState, erro
 	if err != nil {
 		return LocalBuildState{}, err
 	}
+	if buildsLoaded && builds.SchemaVersion != localBuildSchemaVersion {
+		return LocalBuildState{}, apperrors.New("saved_build_schema_unsupported", fmt.Errorf("unsupported local builds schema version %d", builds.SchemaVersion))
+	}
 	if !stateLoaded && buildsLoaded {
 		return LocalBuildState{}, fmt.Errorf("incomplete account workspace: local builds exist without decoded account state")
 	}
@@ -422,7 +418,6 @@ func (s *LocalBuildState) normalize(characters []decoded.Character) {
 	}
 	sort.Ints(rest)
 	s.Priority = append(priority, rest...)
-	s.SchemaVersion = localBuildSchemaVersion
 }
 
 func containsCharacter(characters []decoded.Character, id int) bool {

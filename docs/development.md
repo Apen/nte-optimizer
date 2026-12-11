@@ -72,6 +72,7 @@ privacy guarantees, counter interpretation and synthetic reproduction tests.
 
 ## CI
 
-The Windows workflow checks both Go modules,
-runs vet, executes the build script, and verifies the portable archive and its
-checksum. Local release creation does not depend on CI.
+Windows CI and the release workflow both run `build-app.ps1 -Quality -SmokeTest`
+on the checked-out revision. The quality gate checks formatting, vet, module
+tidiness, Staticcheck, and govulncheck before the build and smoke test.
+CI also verifies the portable archive and checksum.

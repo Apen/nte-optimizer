@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"path/filepath"
 	"testing"
@@ -29,9 +30,9 @@ func TestCurrentBuildSeedReconstructsEquippedLayout(t *testing.T) {
 		{Module: modules[0]}, {Module: modules[1]}, {Module: modules[2]},
 	}
 
-	got := currentBuildSeed(grid, shapes, modules, 1036, candidates)
-	if len(got) != 2 {
-		t.Fatalf("current build seed = %#v", got)
+	got, err := currentBuildSeed(t.Context(), grid, shapes, modules, 1036, candidates, currentBuildSeedSearchLimit)
+	if err != nil || len(got) != 2 {
+		t.Fatalf("current build seed = %#v, %v", got, err)
 	}
 	ids := map[string]bool{}
 	occupied := grid.Clone()
@@ -63,8 +64,8 @@ func TestCurrentBuildSeedSkipsUnreconstructableLoadout(t *testing.T) {
 	}
 	candidates := []optimizer.Candidate{{Module: modules[0]}, {Module: modules[1]}}
 
-	if got := currentBuildSeed(grid, shapes, modules, 1036, candidates); len(got) != 0 {
-		t.Fatalf("seed for incomplete equipped layout = %#v, want none", got)
+	if got, err := currentBuildSeed(t.Context(), grid, shapes, modules, 1036, candidates, currentBuildSeedSearchLimit); err != nil || len(got) != 0 {
+		t.Fatalf("seed for incomplete equipped layout = %#v, %v; want none", got, err)
 	}
 }
 
@@ -79,10 +80,55 @@ func TestCurrentBuildSeedFitsOffOriginGeometry(t *testing.T) {
 	modules := []nte.Module{{LocalID: "off-origin-shape", Geometry: "L_3_TL", EquippedCharacterID: 1036}}
 	candidates := []optimizer.Candidate{{Module: modules[0]}}
 
-	got := currentBuildSeed(grid, shapes, modules, 1036, candidates)
-	if len(got) != 1 || len(got[0].Cells) != 3 {
-		t.Fatalf("current build seed = %#v, want the L shape", got)
+	got, err := currentBuildSeed(t.Context(), grid, shapes, modules, 1036, candidates, currentBuildSeedSearchLimit)
+	if err != nil || len(got) != 1 || len(got[0].Cells) != 3 {
+		t.Fatalf("current build seed = %#v, %v; want the L shape", got, err)
 	}
+}
+
+func TestCurrentBuildSeedReportsCancellationAndBudget(t *testing.T) {
+	grid, shapes, modules, candidates := denseEquippedFixture(t)
+	ctx, cancel := context.WithCancel(t.Context())
+	cancel()
+	if seed, err := currentBuildSeed(ctx, grid, shapes, modules, 1036, candidates, 1); seed != nil || !errors.Is(err, context.Canceled) {
+		t.Fatalf("canceled preparation = %v, %v", seed, err)
+	}
+	if seed, err := currentBuildSeed(t.Context(), grid, shapes, modules, 1036, candidates, 1); seed != nil || !errors.Is(err, errCurrentBuildSeedBudget) {
+		t.Fatalf("over-budget preparation = %v, %v", seed, err)
+	}
+	if seed, err := currentBuildSeed(t.Context(), grid, shapes, modules, 1036, candidates, currentBuildSeedSearchLimit); len(seed) != len(modules) || err != nil {
+		t.Fatalf("complete preparation = %v, %v", seed, err)
+	}
+}
+
+func BenchmarkCurrentBuildSeedDense(b *testing.B) {
+	grid, shapes, modules, candidates := denseEquippedFixture(b)
+	ctx := b.Context()
+	for b.Loop() {
+		seed, err := currentBuildSeed(ctx, grid, shapes, modules, 1036, candidates, currentBuildSeedSearchLimit)
+		if err != nil || len(seed) != len(modules) {
+			b.Fatalf("dense equipped layout = %v, %v", seed, err)
+		}
+	}
+}
+
+// Twelve dominoes fill every cell of a 6x4 board.
+func denseEquippedFixture(tb testing.TB) (optimizer.Grid, optimizer.ShapeCatalog, []nte.Module, []optimizer.Candidate) {
+	tb.Helper()
+	grid, err := optimizer.NewGrid(6, 4, nil)
+	if err != nil {
+		tb.Fatal(err)
+	}
+	shapes := optimizer.ShapeCatalog{Shapes: map[string]optimizer.Shape{
+		"H_2": {ID: "H_2", Cells: []optimizer.Point{{X: 0, Y: 0}, {X: 1, Y: 0}}, AllowRotations: true},
+	}}
+	modules := make([]nte.Module, 12)
+	candidates := make([]optimizer.Candidate, len(modules))
+	for i := range modules {
+		modules[i] = nte.Module{LocalID: fmt.Sprintf("equipped-%02d", i), Geometry: "H_2", EquippedCharacterID: 1036}
+		candidates[i] = optimizer.Candidate{Module: modules[i]}
+	}
+	return grid, shapes, modules, candidates
 }
 
 func TestExecuteSearchRetainsSeedWhenApproximateSearchIsInterrupted(t *testing.T) {

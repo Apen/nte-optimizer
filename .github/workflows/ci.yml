@@ -26,18 +26,9 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      - name: Build and smoke-test MyGo
+      - name: Check quality, build, and smoke-test MyGo
         shell: pwsh
-        run: ./scripts/build-app.ps1 -SmokeTest
-      - name: Check Go formatting
-        shell: pwsh
-        run: ./scripts/check-format.ps1
-
-      - name: Check Go module files
-        run: go mod tidy -diff
-
-      - name: Vet Go code
-        run: go vet -tags mygo_nowebview ./...
+        run: ./scripts/build-app.ps1 -Quality -SmokeTest
 
       - name: Verify portable package
         shell: pwsh

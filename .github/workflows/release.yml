@@ -57,11 +57,11 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      - name: Build and smoke-test release
+      - name: Check quality, build, and smoke-test release
         shell: pwsh
         env:
           RELEASE_VERSION: ${{ steps.version.outputs.value }}
-        run: ./scripts/build-app.ps1 -Version $env:RELEASE_VERSION -SmokeTest
+        run: ./scripts/build-app.ps1 -Version $env:RELEASE_VERSION -Quality -SmokeTest
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:

@@ -108,6 +108,7 @@ type OptimizationResult struct {
 	SimulateCartridgeMainStats     bool                      `json:"simulate_cartridge_main_stats,omitempty"`
 	Progression                    *ProgressionSimulation    `json:"progression,omitempty"`
 	PhaseMS                        map[string]int64          `json:"phase_ms,omitempty"`
+	EquippedSeedBudgetExhausted    bool                      `json:"equipped_seed_budget_exhausted,omitempty"`
 	SchemaVersion                  int                       `json:"schema_version"`
 	ProfileID                      string                    `json:"profile_id"`
 	Locale                         string                    `json:"locale"`
@@ -437,8 +438,14 @@ func (s OptimizerService) optimizeTunedWithArc(ctx context.Context, inv nte.Inve
 	excludedEquipped += cartridges.excludedEquipped
 	setup := s.prepareSearch(profile, refs, shapeCatalog, setCatalog, cfg, selected, availableCartridges, objectives, additional, plan, arcOption)
 	var seed []optimizer.Placement
+	seedBudgetExhausted := false
 	if plan.approximate {
-		seed = currentBuildSeed(grid, shapeCatalog, inv.Modules, profile.CharacterID, selected)
+		seed, err = currentBuildSeed(ctx, grid, shapeCatalog, inv.Modules, profile.CharacterID, selected, currentBuildSeedSearchLimit)
+		if err == errCurrentBuildSeedBudget {
+			seedBudgetExhausted = true
+		} else if err != nil {
+			return OptimizationResult{}, err
+		}
 	}
 	searchStarted := time.Now()
 	execution, err := s.executeSearch(ctx, searchRequest{
@@ -499,6 +506,7 @@ func (s OptimizerService) optimizeTunedWithArc(ctx context.Context, inv nte.Inve
 			"evaluator_and_seed": searchStarted.Sub(selectionFinished).Milliseconds(), "search": execution.searchMS,
 		},
 	})
+	result.EquippedSeedBudgetExhausted = seedBudgetExhausted
 	if scenario != nil {
 		result.TeamAllies = scenario.allies
 		result.TeamWarnings = teamWarnings

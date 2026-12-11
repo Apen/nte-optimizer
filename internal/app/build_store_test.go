@@ -6,12 +6,105 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"nte-optimizer/internal/decoded"
 	"nte-optimizer/internal/nte"
 	"nte-optimizer/internal/optimizer"
 )
+
+func TestUnsupportedLocalBuildSchemaPreservesFile(t *testing.T) {
+	dir := t.TempDir()
+	if err := ensureWorkspace(dir); err != nil {
+		t.Fatal(err)
+	}
+	state := decoded.State{Characters: []decoded.Character{{CharacterID: 1036}}}
+	if err := writeAccountData(dir, nte.Inventory{}, state); err != nil {
+		t.Fatal(err)
+	}
+	path := workspaceFile(dir, "local_builds.json")
+	before := []byte(`{"schema_version":2,"priority":[1036],"builds":{},"future":{"sentinel":true}}`)
+	if err := os.WriteFile(path, before, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for name, action := range map[string]func() error{
+		"priority": func() error { _, err := SaveCharacterPriority(dir, []int{1036}); return err },
+		"result": func() error {
+			_, err := SaveOptimizationResult(dir, OptimizationResult{Character: &state.Characters[0]})
+			return err
+		},
+		"reservations": func() error { _, _, _, err := HigherPriorityReservationsWithArcs(dir, 1036); return err },
+	} {
+		t.Run(name, func(t *testing.T) {
+			if err := action(); err == nil || !strings.Contains(err.Error(), "unsupported local builds schema version 2") {
+				t.Fatalf("expected schema rejection, got %v", err)
+			}
+			after, err := os.ReadFile(path)
+			if err != nil || !bytes.Equal(before, after) {
+				t.Fatalf("newer workspace changed: %s (%v)", after, err)
+			}
+		})
+	}
+}
+
+func TestLegacyLocalBuildWithoutVersionIsAccepted(t *testing.T) {
+	dir := t.TempDir()
+	if err := ensureWorkspace(dir); err != nil {
+		t.Fatal(err)
+	}
+	if err := writeAccountData(dir, nte.Inventory{}, decoded.State{Characters: []decoded.Character{{CharacterID: 1036}}}); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(workspaceFile(dir, "local_builds.json"), []byte(`{"priority":[1036],"builds":{}}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	state, err := SaveCharacterPriority(dir, []int{1036})
+	if err != nil || state.SchemaVersion != localBuildSchemaVersion {
+		t.Fatalf("legacy workspace was not saved as current schema: %+v (%v)", state, err)
+	}
+}
+
+func TestSaveBuildValidatesImportedCharacterAndGear(t *testing.T) {
+	dir := t.TempDir()
+	if err := ensureWorkspace(dir); err != nil {
+		t.Fatal(err)
+	}
+	inventory := nte.Inventory{
+		Modules:    []nte.Module{{LocalID: "module"}},
+		Cartridges: []nte.Cartridge{{LocalID: "cartridge"}},
+	}
+	state := decoded.State{Characters: []decoded.Character{{CharacterID: 1036}}}
+	if err := writeAccountData(dir, inventory, state); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		name        string
+		characterID int
+		modules     []string
+		cartridge   string
+		arc         string
+	}{
+		{"character", 1003, []string{"module"}, "cartridge", ""},
+		{"unknown module", 1036, []string{"missing"}, "cartridge", ""},
+		{"duplicate module", 1036, []string{"module", "module"}, "cartridge", ""},
+		{"cartridge", 1036, []string{"module"}, "missing", ""},
+		{"arc", 1036, []string{"module"}, "cartridge", "missing"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if _, err := SaveLocalBuild(dir, "test", tc.characterID, tc.modules, tc.cartridge, nil, tc.arc); err == nil {
+				t.Fatal("saved a build containing invalid account references")
+			}
+			if _, err := os.Stat(workspaceFile(dir, "local_builds.json")); !os.IsNotExist(err) {
+				t.Fatalf("rejected save wrote a workspace file: %v", err)
+			}
+		})
+	}
+	builds, err := SaveLocalBuild(dir, "test", 1036, []string{"module"}, "cartridge", nil)
+	if err != nil || builds.Builds["1036"].CartridgeID != "cartridge" {
+		t.Fatalf("valid build was not saved: %+v (%v)", builds, err)
+	}
+}
 
 func TestFailedDetailedSavePreservesPreviousBuild(t *testing.T) {
 	dir := t.TempDir()

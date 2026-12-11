@@ -148,7 +148,10 @@ func runSyntheticMode(ctx context.Context, fixture syntheticModeFixture, mode st
 	setup.solver.DisableBound = true
 	setup.solver.DisableGroups = true
 	setup.solver.DisableStatReduction = true
-	seed := currentBuildSeed(grid, syntheticShapes(), fixture.modules, fixture.profile.CharacterID, selection.selected)
+	seed, err := currentBuildSeed(ctx, grid, syntheticShapes(), fixture.modules, fixture.profile.CharacterID, selection.selected, currentBuildSeedSearchLimit)
+	if err != nil {
+		return syntheticModeRun{}, err
+	}
 	execution, err := service.executeSearch(ctx, searchRequest{grid: grid, setup: setup, selected: selection.selected, seed: seed})
 	if err != nil {
 		return syntheticModeRun{
@@ -496,7 +499,10 @@ func TestFastAndBetaMatchExhaustiveOracleOnSanitizedGeometryInventory(t *testing
 		setup.solver.DisableBound = true
 		setup.solver.DisableGroups = true
 		setup.solver.DisableStatReduction = true
-		seed := currentBuildSeed(grid, shapes, inventory.Modules, profile.CharacterID, selection.selected)
+		seed, err := currentBuildSeed(t.Context(), grid, shapes, inventory.Modules, profile.CharacterID, selection.selected, currentBuildSeedSearchLimit)
+		if err != nil {
+			t.Fatalf("%s equipped build seed: %v", mode, err)
+		}
 		run, err := service.executeSearch(context.Background(), searchRequest{grid: grid, setup: setup, selected: selection.selected, seed: seed})
 		if err != nil {
 			t.Fatalf("%s search: %v", mode, err)

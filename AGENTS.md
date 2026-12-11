@@ -13,7 +13,7 @@
 
 - Write all source-code comments, technical documentation, commit messages, and developer-facing text in English.
 - Every user-visible frontend or backend message must use the localization system.
-- Do not hardcode English, French, or other user-visible labels directly in React or Go code.
+- Do not hardcode English, French, or other user-visible labels directly in Go code.
 - Keep language-specific content inside the appropriate localization catalogs.
 - English identifiers are the canonical keys whenever a stable textual identifier is required.
 
@@ -28,7 +28,7 @@
 
 ## Architecture
 
-- Keep domain logic out of React components whenever it can be expressed and tested in Go or a dedicated frontend utility.
+- Keep domain logic out of MyGo views. Put testable rules in the owning Go package.
 - Keep filesystem, scanner, packet decoding, import, scoring, optimization, damage calculation, localization, and UI concerns in their respective packages.
 - Avoid duplicated business rules between the frontend and backend.
 - Prefer explicit typed contracts between application layers.
@@ -70,7 +70,7 @@
 - Follow standard Go conventions, including clear package boundaries, small focused functions, explicit error handling, and `gofmt`.
 - Avoid global mutable state, hidden side effects, premature abstractions, and duplicated validation.
 - Prefer typed structures over unstructured maps when the schema is stable.
-- Keep React state minimal and derived values memoized only when it provides a measurable clarity or performance benefit.
+- Keep MyGo state minimal. Cache derived values only when it improves clarity or measured performance.
 - Delete obsolete code, assets, scripts, and documentation only after checking all references.
 - Do not silently swallow errors. Return, wrap, log, or present them at the appropriate application boundary.
 - Add regression tests for every confirmed bug when practical.
@@ -83,11 +83,11 @@
   go test ./...
   ```
 
-- After significant frontend changes, run the frontend tests and production build:
+- After significant desktop UI changes, run the tagged Go tests and portable build:
 
   ```powershell
-  npm test -- --run
-  npm run build
+  go test -tags mygo_nowebview ./...
+  .\scripts\build-app.ps1 -BuildDirectory (Join-Path 'build' ([guid]::NewGuid().ToString('N'))) -SmokeTest
   ```
 
 - Run the complete application build before a release.

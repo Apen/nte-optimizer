@@ -265,8 +265,11 @@ bonuses, so equipment relevance is not added to the ranking a second time. It
 remains visible as a diagnostic and is used only as a stable tie-breaker between
 otherwise equivalent candidates. Constraints only filter admissible builds:
 adding a strict minimum does not change the score of the same build. Fast search
-always retains the selected character's currently equipped modules, allowing
-the current build to remain a baseline candidate after inventory reduction.
+retains the selected character's eligible equipped modules during inventory
+reduction. When it can reconstruct their layout, it starts with that build as
+a baseline candidate. Reconstruction respects cancellation and has a fixed
+visit limit. If the limit is reached, the calculation log records it and the
+search continues with the eligible modules.
 Rankings are useful for comparing candidates under the same character strategy,
 but they are not a universal quality percentage and should not be compared
 across unrelated profiles.

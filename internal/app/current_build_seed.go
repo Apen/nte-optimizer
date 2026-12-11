@@ -1,6 +1,8 @@
 package app
 
 import (
+	"context"
+	"errors"
 	"sort"
 
 	"nte-optimizer/internal/nte"
@@ -9,11 +11,18 @@ import (
 
 const currentBuildSeedSearchLimit = 100_000
 
+var errCurrentBuildSeedBudget = errors.New("equipped build seed visit limit reached")
+
 // currentBuildSeed packs the modules already equipped by the character into a
-// valid layout so an approximate search starts with a known build.
-func currentBuildSeed(grid optimizer.Grid, shapes optimizer.ShapeCatalog, modules []nte.Module, characterID int, candidates []optimizer.Candidate) []optimizer.Placement {
+// valid layout so an approximate search starts with a known build. An absent
+// or infeasible layout has no seed; cancellation and an exhausted budget are
+// reported separately.
+func currentBuildSeed(ctx context.Context, grid optimizer.Grid, shapes optimizer.ShapeCatalog, modules []nte.Module, characterID int, candidates []optimizer.Candidate, visitLimit int) ([]optimizer.Placement, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
 	if characterID == 0 {
-		return nil
+		return nil, nil
 	}
 
 	searchable := make(map[string]bool, len(candidates))
@@ -30,21 +39,24 @@ func currentBuildSeed(grid optimizer.Grid, shapes optimizer.ShapeCatalog, module
 		if module.EquippedCharacterID != characterID {
 			continue
 		}
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
 		if module.LocalID == "" || !searchable[module.LocalID] {
-			return nil
+			return nil, nil
 		}
 		shape, err := shapes.Shape(module.Geometry)
 		if err != nil {
-			return nil
+			return nil, nil
 		}
 		placements := optimizer.GeneratePlacements(grid, module.LocalID, shape)
 		if len(placements) == 0 {
-			return nil
+			return nil, nil
 		}
 		seedModules = append(seedModules, seedModule{id: module.LocalID, area: len(shape.Cells), placements: placements})
 	}
 	if len(seedModules) == 0 {
-		return nil
+		return nil, nil
 	}
 	sort.SliceStable(seedModules, func(i, j int) bool {
 		if len(seedModules[i].placements) != len(seedModules[j].placements) {
@@ -63,15 +75,18 @@ func currentBuildSeed(grid optimizer.Grid, shapes optimizer.ShapeCatalog, module
 		remaining[index] = index
 	}
 	visited := 0
-	var placeCurrent func([]int) bool
-	placeCurrent = func(remaining []int) bool {
+	var placeCurrent func([]int) (bool, error)
+	placeCurrent = func(remaining []int) (bool, error) {
+		if err := ctx.Err(); err != nil {
+			return false, err
+		}
 		if len(remaining) == 0 {
-			return true
+			return true, nil
+		}
+		if visited >= visitLimit {
+			return false, errCurrentBuildSeedBudget
 		}
 		visited++
-		if visited > currentBuildSeedSearchLimit {
-			return false
-		}
 
 		selectedIndex := -1
 		var available []optimizer.Placement
@@ -83,7 +98,7 @@ func currentBuildSeed(grid optimizer.Grid, shapes optimizer.ShapeCatalog, module
 				}
 			}
 			if len(placements) == 0 {
-				return false
+				return false, nil
 			}
 			if selectedIndex < 0 || len(placements) < len(available) {
 				selectedIndex, available = index, placements
@@ -101,19 +116,21 @@ func currentBuildSeed(grid optimizer.Grid, shapes optimizer.ShapeCatalog, module
 				continue
 			}
 			seed = append(seed, placement)
-			if placeCurrent(next) {
-				return true
+			found, err := placeCurrent(next)
+			if found {
+				return true, nil
 			}
 			seed = seed[:len(seed)-1]
 			occupied.Remove(placement.Cells)
-			if visited > currentBuildSeedSearchLimit {
-				return false
+			if err != nil {
+				return false, err
 			}
 		}
-		return false
+		return false, nil
 	}
-	if !placeCurrent(remaining) {
-		return nil
+	found, err := placeCurrent(remaining)
+	if !found {
+		return nil, err
 	}
-	return seed
+	return seed, nil
 }

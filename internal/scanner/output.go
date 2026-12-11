@@ -1,11 +1,12 @@
 package scanner
 
 import (
+	"errors"
 	"fmt"
-	"nte-optimizer/internal/nte"
 	"strings"
 	"time"
 
+	"nte-optimizer/internal/nte"
 	scannerexport "nte-optimizer/internal/scanner/exporter"
 )
 
@@ -226,7 +227,11 @@ func writeOutputDirWithWriter(dir string, r *report, writer func(string, any) er
 		{Name: "manifest.json", Value: manifest},
 	}, writer)
 	if err != nil {
-		r.UDP.diagnostic("export", "failed", "export_write_failed", nil)
+		code := "export_write_failed"
+		if errors.Is(err, scannerexport.ErrUnrecognizedOutput) {
+			code = "export_directory_unrecognized"
+		}
+		r.UDP.diagnostic("export", "failed", code, nil)
 		return err
 	}
 	r.UDP.diagnostic("export", "complete", "", nil)

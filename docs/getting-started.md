@@ -146,6 +146,10 @@ Developers can run the scanner directly from an administrator PowerShell:
 go run .\cmd\nte-scan -login-capture -login-seconds 35 -output-dir "$env:LOCALAPPDATA\NTE Optimizer\workspace\scan-output"
 ```
 
+Use a new or empty output directory, or reuse a previous scanner export.
+The scanner refuses to replace a directory that contains unrelated files or
+lacks a recognizable scanner manifest.
+
 Normal users should prefer the guided scan in the desktop application.
 
 ## Troubleshooting

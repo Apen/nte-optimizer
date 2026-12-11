@@ -13,7 +13,10 @@ type Entry struct {
 	Level   string `json:"level"`
 	Stage   string `json:"stage"`
 	Message string `json:"message"`
+	Code    string `json:"code,omitempty"`
 }
+
+const OptimalityUnconfirmed = "optimality_unconfirmed"
 
 type Log struct {
 	StartedAt  string  `json:"started_at"`
@@ -93,11 +96,14 @@ func (log *Log) Finish(result appservice.OptimizationResult, progress optimizer.
 		log.Entries = append(log.Entries, Entry{Level: "DEBUG", Stage: "timing", Message: fmt.Sprintf("%s=%d ms", name, result.PhaseMS[name])})
 	}
 	m := result.Solution.Metrics
+	if result.EquippedSeedBudgetExhausted {
+		log.Entries = append(log.Entries, Entry{Level: "DEBUG", Stage: "selection", Message: "equipped_seed=visit_limit_reached"})
+	}
 	log.Entries = append(log.Entries,
 		Entry{Level: "DEBUG", Stage: "reduction", Message: fmt.Sprintf("input=%d retained=%d dominated=%d profiles=%d values=%d", m.InputCandidates, m.RetainedCandidates, m.DominatedCandidates, m.StatProfiles, m.StatValues)},
 		Entry{Level: "DEBUG", Stage: "search", Message: fmt.Sprintf("blueprints=%d theoretical=%d before_reduction=%d evaluated=%d pruned=%d cache=%t", m.Blueprints, m.Theoretical, m.TheoreticalBeforeReduction, m.Evaluated, m.Pruned, m.CacheHit)},
 	)
 	if !result.Solution.Complete {
-		log.Entries = append(log.Entries, Entry{Level: "WARN", Stage: "result", Message: "optimality not confirmed: the search was approximate or interrupted"})
+		log.Entries = append(log.Entries, Entry{Level: "WARN", Stage: "result", Code: OptimalityUnconfirmed, Message: "optimality not confirmed: the search was approximate or interrupted"})
 	}
 }

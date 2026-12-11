@@ -73,7 +73,11 @@ func optimizationLogButton(report desktopreport.Log, t map[string]string, lang s
 							}
 							ui.Text(entry.Level).Style(s.Width(52), s.TextColor(levelColor))
 							ui.Text(entry.Stage).Style(s.Width(112), s.FontWeight(s.Bold))
-							ui.Text(entry.Message).Style(s.Grow(1), s.MinWidth(0))
+							message := entry.Message
+							if entry.Code == desktopreport.OptimalityUnconfirmed {
+								message = t["optimality_unconfirmed"]
+							}
+							ui.Text(message).Style(s.Grow(1), s.MinWidth(0))
 						})
 					}
 				})
