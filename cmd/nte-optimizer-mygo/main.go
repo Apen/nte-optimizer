@@ -101,7 +101,7 @@ func run(root, lang, inventory, workspace string, demo bool) error {
 	defer func() { cancel(); workers.Wait() }()
 	p := prototype{service: service, profiles: profiles, catalog: catalog, lang: lang, workspace: workspace, ctx: ctx, workers: &workers}
 	mygo.App.WhenReady(func() {
-		mygo.NewWindow(mygo.WindowOptions{Title: buildinfo.WindowTitle(catalog.UI["app_name"] + " · MyGo"), Width: 1180, Height: 760, MinWidth: 900, MinHeight: 600, Content: ui.View(p.desktop)})
+		mygo.NewWindow(mygo.WindowOptions{Title: buildinfo.WindowTitle(catalog.UI["app_name"]), Width: 1180, Height: 760, MinWidth: 900, MinHeight: 600, Content: ui.View(p.desktop)})
 	})
 	return mygo.App.Run()
 }
