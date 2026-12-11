@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/binary"
 	"encoding/json"
 	"math"
 	"os"
@@ -80,12 +81,12 @@ type invBits struct {
 }
 
 func (r *invBits) bits(n int) (uint64, bool) {
-	if n < 0 || n > 64 || r.cursor+n > r.bitLen {
+	if n < 0 || r.cursor > r.bitLen-n {
 		return 0, false
 	}
-	var v uint64
-	for i := 0; i < n; i++ {
-		v |= uint64((r.data[(r.cursor+i)/8]>>((r.cursor+i)%8))&1) << i
+	v, ok := bitValue(r.data, r.cursor, n)
+	if !ok {
+		return 0, false
 	}
 	r.cursor += n
 	return v, true
@@ -97,17 +98,14 @@ func (r *invBits) i64() (int64, bool)    { v, o := r.bits(64); return int64(v), 
 func (r *invBits) boolean() (bool, bool) { v, o := r.bits(1); return v != 0, o }
 func (r *invBits) f32() (float32, bool)  { v, o := r.u32(); return math.Float32frombits(v), o }
 func (r *invBits) bytes(n int) ([]byte, bool) {
-	if n < 0 || r.cursor+n*8 > r.bitLen {
+	if n < 0 || n > (r.bitLen-r.cursor)/8 {
 		return nil, false
 	}
-	b := make([]byte, n)
-	for i := range b {
-		v, o := r.bits(8)
-		if !o {
-			return nil, false
-		}
-		b[i] = byte(v)
+	b, ok := extractBitRange(r.data, r.cursor, n*8)
+	if !ok {
+		return nil, false
 	}
+	r.cursor += n * 8
 	return b, true
 }
 func (r *invBits) fstring(max int) (string, bool) {
@@ -365,24 +363,51 @@ type invStream struct {
 }
 
 func bitValue(data []byte, off, n int) (uint64, bool) {
-	if n < 0 || n > 64 || off < 0 || off+n > len(data)*8 {
+	if n < 0 || n > 64 || off < 0 || off > len(data)*8-n {
 		return 0, false
 	}
-	var v uint64
-	for i := 0; i < n; i++ {
-		v |= uint64((data[(off+i)/8]>>((off+i)%8))&1) << i
+	if n == 0 {
+		return 0, true
 	}
-	return v, true
+	shift := off & 7
+	source := data[off/8:]
+	if n == 1 {
+		return uint64(source[0]>>shift) & 1, true
+	}
+	// Most reads are in the middle of a payload. Load a little-endian word
+	// even at an unaligned bit offset, then mask to the requested width.
+	var value uint64
+	if len(source) >= 8 {
+		value = binary.LittleEndian.Uint64(source) >> shift
+		if shift+n > 64 {
+			value |= uint64(source[8]) << (64 - shift)
+		}
+	} else {
+		for i := (shift + n - 1) / 8; i >= 0; i-- {
+			value = value<<8 | uint64(source[i])
+		}
+		value >>= shift
+	}
+	return value & (uint64(1)<<n - 1), true
 }
 func extractBitRange(data []byte, off, n int) ([]byte, bool) {
-	if off < 0 || n < 0 || off+n > len(data)*8 {
+	if off < 0 || n < 0 || off > len(data)*8-n {
 		return nil, false
 	}
 	out := make([]byte, (n+7)/8)
-	for i := 0; i < n; i++ {
-		if data[(off+i)/8]&(1<<((off+i)%8)) != 0 {
-			out[i/8] |= 1 << (i % 8)
+	source := data[off/8 : (off+n+7)/8]
+	if shift := off & 7; shift == 0 {
+		copy(out, source)
+	} else {
+		for i := range out {
+			out[i] = source[i] >> shift
+			if i+1 < len(source) {
+				out[i] |= source[i+1] << (8 - shift)
+			}
 		}
+	}
+	if tail := n & 7; tail != 0 {
+		out[len(out)-1] &= byte(1<<tail - 1)
 	}
 	return out, true
 }
