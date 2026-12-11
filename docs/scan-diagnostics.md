@@ -261,5 +261,5 @@ not establish the exact cause of an individual report.
 Run focused diagnostics tests with:
 
 ```powershell
-go test ./cmd/nte-scan ./internal/decoded ./internal/app ./internal/scanlog
+go test ./internal/scanner/... ./internal/decoded ./internal/app ./internal/scanlog
 ```

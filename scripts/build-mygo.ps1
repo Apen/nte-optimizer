@@ -98,7 +98,7 @@ $previousScanner = $env:NTE_TEST_PACKAGED_SCANNER
 Push-Location $projectDir
 try {
     $env:NTE_TEST_PACKAGED_SCANNER = Join-Path $packageDir "nte-scan.exe"
-    Invoke-Go @("test", "-count=1", "-run", "TestAnalyzeUDPRecoversCompleteAccountData/diagnostic_replay_shares_guided_recovery_and_validation", "./cmd/nte-scan")
+    Invoke-Go @("test", "-count=1", "-run", "TestAnalyzeUDPRecoversCompleteAccountData/diagnostic_replay_shares_guided_recovery_and_validation", "./internal/scanner")
 }
 finally {
     $env:NTE_TEST_PACKAGED_SCANNER = $previousScanner

@@ -29,17 +29,18 @@ The desktop executable renders the interface with MyGo and loads game assets and
 ## Repository layout
 
 ```text
-cmd/nte-scan/              scanner CLI and domain decoders
+cmd/nte-scan/              scanner command-line entry point
+cmd/nte-optimize/          optimizer command-line entry point
+cmd/nte-optimizer-mygo/    native Windows desktop application
 data/game/                 generated game catalogs and game images
 data/optimizer/            optimizer-owned normalization and configuration
 data/presentation/         application interface text
 data/recommendations/      character build recommendations
 docs/                      public and contributor documentation
-cmd/nte-optimizer-mygo/    native Windows desktop application
 internal/app/              application services and local persistence
 internal/decoded/          scanner export contracts and import normalization
 internal/optimizer/        grid and search engine
-internal/scanner/          PCAP, Unreal protocol, and transactional publisher
+internal/scanner/          capture, decoding, validation, and export orchestration
 internal/scannerlauncher/  UAC boundary and scanner lifecycle
 scripts/                   quality, build, packaging, and smoke tests
 ```
