@@ -73,9 +73,9 @@ func TestImportNativeOptionsRecoveryAndClipboard(t *testing.T) {
 			t.Fatalf("clipboard missing %q in %q", text, copied)
 		}
 	}
-	click(labels["scan_diagnostics_options"])
 	click(labels["scan_duration"])
 	click("45 s")
+	click(labels["scan_diagnostics_options"])
 	click(labels["scan_retain_capture"])
 	tester.Advance(time.Second)
 	if !strings.Contains(strings.Join(tester.Texts(), " "), filepath.Join("custom", "workspace", "diagnostic-captures")) {
@@ -134,7 +134,11 @@ func TestNativeImportCompletesInTheNewLanguageAndRefreshesTheRoster(t *testing.T
 	if err := os.WriteFile(snapshotPath, oldSnapshot, 0600); err != nil {
 		t.Fatal(err)
 	}
-	started := make(chan string, 1)
+	type startedScan struct {
+		language string
+		options  scannerlauncher.Options
+	}
+	started := make(chan startedScan, 1)
 	release := make(chan struct{})
 	p := prototype{service: app.NewOptimizerService(data), catalog: en, lang: "en", workspace: workspace, ctx: ctx, workers: &workers}
 	tester := ui.NewTester(func() {
@@ -143,8 +147,8 @@ func TestNativeImportCompletesInTheNewLanguageAndRefreshesTheRoster(t *testing.T
 		imported := ui.NewSignal(0)
 		model := p.accountImport(func() string { return catalog.Peek().Locale }, func() {
 			imported.Update(func(value int) int { return value + 1 })
-		}, func(ctx context.Context, _, state, dataDir, lang string, _ scannerlauncher.Options) (app.AccountImportSummary, error) {
-			started <- lang
+		}, func(ctx context.Context, _, state, dataDir, lang string, opts scannerlauncher.Options) (app.AccountImportSummary, error) {
+			started <- startedScan{language: lang, options: opts}
 			select {
 			case <-ctx.Done():
 				return app.AccountImportSummary{}, ctx.Err()
@@ -184,15 +188,15 @@ func TestNativeImportCompletesInTheNewLanguageAndRefreshesTheRoster(t *testing.T
 			t.Fatalf("%v: %v", err, tester.Texts())
 		}
 	}
-	click(en.UI["scan_diagnostics_options"])
 	click(en.UI["scan_duration"])
-	click("45 s")
+	click("180 s")
+	click(en.UI["scan_diagnostics_options"])
 	click(en.UI["scan_retain_capture"])
 	click(en.UI["scan_start"])
 	select {
-	case lang := <-started:
-		if lang != "en" {
-			t.Fatalf("scanner began in %q, want en", lang)
+	case scan := <-started:
+		if scan.language != "en" || scan.options != (scannerlauncher.Options{Seconds: 180, RetainCapture: true}) {
+			t.Fatalf("scanner started with unexpected language or options: %+v", scan)
 		}
 	case <-time.After(4 * time.Second):
 		t.Fatal("scanner did not start")
@@ -202,8 +206,11 @@ func TestNativeImportCompletesInTheNewLanguageAndRefreshesTheRoster(t *testing.T
 	if !tester.HasExactText(fr.UI["scan_running"]) || !tester.HasExactText(fr.UI["scan_waiting"]) {
 		t.Fatalf("active import was lost on language change: %v", tester.Texts())
 	}
-	if retain, ok := tester.AccessByRole(ui.RoleCheckBox, fr.UI["scan_retain_capture"]); !ok || !retain.Checked || !retain.Disabled || !tester.HasExactText("45 s") {
+	if retain, ok := tester.AccessByRole(ui.RoleCheckBox, fr.UI["scan_retain_capture"]); !ok || !retain.Checked || !retain.Disabled {
 		t.Fatalf("changing language lost the selected diagnostic options: %v", tester.Texts())
+	}
+	if duration, ok := tester.AccessByRole(ui.RolePopUpButton, fr.UI["scan_duration"]); !ok || !duration.Disabled || !tester.HasExactText("180 s") {
+		t.Fatalf("changing language lost the scan duration: %+v", duration)
 	}
 	waitFor := func(label string) {
 		t.Helper()
@@ -227,7 +234,6 @@ func TestNativeImportCompletesInTheNewLanguageAndRefreshesTheRoster(t *testing.T
 	if _, ok := tester.AccessByRole(ui.RoleCheckBox, fr.UI["scan_retain_capture"]); ok {
 		t.Fatalf("returning to Import did not restore its default options: %v", tester.Texts())
 	}
-	click(fr.UI["scan_diagnostics_options"])
 	if !tester.HasExactText(defaultScanDuration) {
 		t.Fatalf("returning to Import did not reset the scan duration: %v", tester.Texts())
 	}

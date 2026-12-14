@@ -44,8 +44,8 @@ To open a separate workspace, pass its root on the command line:
 
 1. Start NTE and stop on the login screen.
 2. In NTE Optimizer, open **Import**.
-3. Leave the default 35-second scan duration selected. Longer options are
-   available for slower machines or connections.
+3. Use the default 35-second capture window or choose a longer **Maximum
+   duration** next to **Start guided scan**. The longest option is 180 seconds.
 4. Select **Start guided scan**.
 5. Approve the Windows elevation prompt for `nte-scan.exe`.
 6. Wait until the scanner console asks you to log in.
@@ -172,8 +172,12 @@ ready.
 
 ### The capture is incomplete
 
-Retry with 45 or 60 seconds and wait for the account screen to finish loading.
-The last successful import remains untouched.
+If the game reaches the login screen slowly, wait for that screen before
+starting the scan. If account loading after login takes longer than the
+selected capture window, try 90, 120, or 180 seconds. Wait for the scanner to
+indicate it is ready before logging in, and let the account screen finish
+loading. Longer windows take more time to capture and process. The last
+successful import remains available.
 
 ### The scanner helper is missing
 

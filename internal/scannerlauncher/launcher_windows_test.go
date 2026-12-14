@@ -16,7 +16,7 @@ func TestRunElevatedBuildsNativeProcessRequest(t *testing.T) {
 	const workingDirectory = `C:\NTE's`
 	const profile = `C:\Users\Test User\AppData\Local\NTE Optimizer`
 	var gotHelper, gotWorkingDirectory, arguments string
-	err := runElevatedWithRunner(helper, workingDirectory, profile+`\workspace\scan-output`, profile+`\cancel`, 35, func(gotFile, gotDirectory, gotArguments string) ([]byte, error) {
+	err := runElevatedWithRunner(helper, workingDirectory, profile+`\workspace\scan-output`, profile+`\cancel`, 180, func(gotFile, gotDirectory, gotArguments string) ([]byte, error) {
 		gotHelper, gotWorkingDirectory, arguments = gotFile, gotDirectory, gotArguments
 		return nil, nil
 	})
@@ -28,7 +28,7 @@ func TestRunElevatedBuildsNativeProcessRequest(t *testing.T) {
 	}
 	for _, want := range []string{
 		"-login-capture",
-		"-login-seconds 35",
+		"-login-seconds 180",
 		`-capture-root "` + profile + `"`,
 		`-output-dir "` + profile + `\workspace\scan-output"`,
 		`-cancel-file "` + profile + `\cancel"`,

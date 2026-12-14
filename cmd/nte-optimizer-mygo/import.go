@@ -227,6 +227,11 @@ func importView(model *importModel, t map[string]string, lang string) {
 							}
 						})
 						ui.Row().Style(s.Gap(10), s.Align(s.End), s.Wrap(true)).Children(func() {
+							ui.Column().Style(s.Gap(4)).Children(func() {
+								ui.Text(t["scan_duration"]).Style(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
+								ui.Select(duration, []string{"30 s", defaultScanDuration, "45 s", "60 s", "90 s", "120 s", "180 s"}).
+									Label(t["scan_duration"]).Style(s.Width(152)).Disabled(model.busy)
+							})
 							ui.PrimaryButton(func() string {
 								if model.busy.Get() {
 									return t["scan_running"]
@@ -238,8 +243,6 @@ func importView(model *importModel, t map[string]string, lang string) {
 						options := sectionDisclosure(diagnostics, t["scan_diagnostics_options"], nil)
 						options.Panel(func(panel ui.Element) {
 							panel.Style(s.Padding(8, 12), s.Gap(5)).Children(func() {
-								ui.Text(t["scan_duration"]).Style(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
-								ui.Select(duration, []string{"30 s", "35 s", "45 s", "60 s"}).Label(t["scan_duration"]).Style(s.Width(152)).Disabled(model.busy)
 								ui.Checkbox(retain, t["scan_retain_capture"]).Disabled(model.busy)
 								ui.Text(strings.ReplaceAll(t["scan_retain_capture_description_native"], "{directory}", model.captureDirectory)).Style(s.TextColor(s.Palette.TextMuted))
 							})
