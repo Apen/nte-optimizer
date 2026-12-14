@@ -32,6 +32,18 @@ func TestAccountBuffsShowsOnlyObservedAndActiveBonuses(t *testing.T) {
 	}
 	tester := ui.NewTester(func() { accountBuffsView(&page, catalog, "en") }, 1000, 700)
 	defer tester.Close()
+	checkSections := func(wide bool) {
+		t.Helper()
+		furniture, a := tester.AccessByRole(ui.RoleHeading, catalog.UI["account_furniture"])
+		puka, b := tester.AccessByRole(ui.RoleHeading, catalog.UI["account_puka_training"])
+		if !a || !b || wide && (furniture.Bounds.Y != puka.Bounds.Y || furniture.Bounds.X >= puka.Bounds.X) ||
+			!wide && (furniture.Bounds.Y >= puka.Bounds.Y || furniture.Bounds.X != puka.Bounds.X) {
+			t.Fatalf("unexpected section layout: furniture %v, Puka %v", furniture.Bounds, puka.Bounds)
+		}
+	}
+	checkSections(false)
+	tester.Resize(1440, 900)
+	checkSections(true)
 	for _, label := range []string{"Active bond", "Rank 0", "+1.2 %", "+87"} {
 		if !tester.HasExactText(label) {
 			t.Fatalf("missing %q: %v", label, tester.Texts())

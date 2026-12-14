@@ -2,18 +2,75 @@ package main
 
 import (
 	"errors"
+	"image/color"
 	"path/filepath"
 	"reflect"
 	"strconv"
-	"strings"
 	"testing"
-	"time"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
 	"nte-optimizer/internal/app"
 	"nte-optimizer/internal/locale"
 )
+
+func TestRosterActionsKeepTheirAccentAndSizeWhenWindowLosesFocus(t *testing.T) {
+	catalog, err := locale.LoadPresentation(filepath.Join("..", "..", "data"), "fr")
+	if err != nil {
+		t.Fatal(err)
+	}
+	labels := catalog.UI
+	tester := ui.NewTester(func() {
+		ui.Current().SetTheme(applicationTheme())
+		items := ui.NewSignalFunc([]app.WorkspaceCharacter{
+			{CharacterID: 1, Name: "Alpha", Priority: 1},
+			{CharacterID: 2, Name: "Bravo", Priority: 2, Build: &app.BuildSummary{}},
+		}, nil)
+		charactersPage(catalog, items, ui.NewSignal(0), characterPageActions{
+			save: func([]int) error { return nil }, state: func(int) {}, build: func(int) {},
+		})
+	}, 900, 600)
+	defer tester.Close()
+
+	bounds := func(label, name string) ui.Rect {
+		t.Helper()
+		item, ok := tester.AccessByRole(ui.RoleButton, label+" · "+name)
+		if !ok || item.Offscreen {
+			t.Fatalf("missing visible action %q", label)
+		}
+		return item.Bounds
+	}
+	checkAccent := func(rect ui.Rect) {
+		t.Helper()
+		pixel := tester.Image().RGBAAt(int(rect.X+8), int(rect.Center().Y))
+		want := style.Hex("#db2777")
+		if pixel != (color.RGBA{R: want.R, G: want.G, B: want.B, A: 255}) {
+			t.Fatalf("primary action lost its accent: %v", pixel)
+		}
+	}
+	for _, width := range []float32{900, 1180} {
+		tester.Resize(width, 600)
+		tester.MoveTo(ui.Point{X: 2, Y: 2})
+		active := bounds(labels["create_build"], "Alpha")
+		view := bounds(labels["view_build"], "Bravo")
+		state := bounds(labels["game_state"], "Alpha")
+		if active.W != view.W || active.W != state.W || active.H != view.H || active.H != state.H || active.X != view.X {
+			t.Fatalf("row actions did not align: create %v, view %v, state %v", active, view, state)
+		}
+		checkAccent(active)
+		if pixel := tester.Image().RGBAAt(int(view.X+8), int(view.Center().Y)); pixel == tester.Image().RGBAAt(int(active.X+8), int(active.Center().Y)) {
+			t.Fatal("the unselected row used the primary accent")
+		}
+		tester.SetWindowActive(false)
+		if inactive := bounds(labels["create_build"], "Alpha"); inactive != active {
+			t.Fatalf("window focus changed the action bounds: %v -> %v", active, inactive)
+		}
+		checkAccent(active)
+		tester.SetWindowActive(true)
+		checkAccent(active)
+	}
+}
 
 func TestCharacterPriorityDragSearchAndActions(t *testing.T) {
 	catalog, err := locale.LoadPresentation(filepath.Join("..", "..", "data"), "en")
@@ -46,15 +103,11 @@ func TestCharacterPriorityDragSearchAndActions(t *testing.T) {
 	}, 1050, 720)
 	defer tester.Close()
 
-	awakening := labels["awakening_short"] + "1, " + labels["awakening_short"] + "3"
-	detail, ok := tester.Find("· " + awakening)
-	if !ok {
-		t.Fatal("missing recorded awakenings")
+	if _, ok := tester.AccessByRole(ui.RoleButton, labels["move_up"]+" · Alpha"); ok {
+		t.Fatal("reorder buttons should be hidden initially")
 	}
-	tester.MoveTo(detail.Center())
-	tester.Advance(time.Second)
-	if tip := strings.ReplaceAll(labels["recorded_awakening_levels"], "{levels}", awakening); !tester.HasExactText(tip) {
-		t.Fatalf("missing recorded awakenings tooltip %q: %v", tip, tester.Texts())
+	if err := tester.Click(labels["reorder_characters"]); err != nil {
+		t.Fatal(err)
 	}
 	from, ok := tester.Find("Alpha")
 	if !ok {

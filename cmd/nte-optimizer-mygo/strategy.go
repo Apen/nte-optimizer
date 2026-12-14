@@ -317,31 +317,27 @@ func strategyEditor(d *strategyDraft, catalog locale.PresentationCatalog, busy, 
 				changed()
 			})
 		})
-		disclosure := ui.CollapsibleBase(advanced)
-		disclosure.Trigger.Label(t["advanced_constraints"]).Style(s.Width(s.Fill), s.Gap(8), s.Padding(10), s.Align(s.Center), s.Wrap(true), s.Radius(8), s.Background(s.Palette.Surface), s.BorderStyle(s.Solid), s.BorderWidth(1), s.BorderColor(s.Palette.Border)).Children(func() {
-			ui.Text(t["advanced_constraints"]).Style(s.Grow(1), s.FontWeight(s.Bold))
-			ui.Text(func() string {
-				revision.Get()
-				count := 0
-				if exclude.Get() {
+		disclosure := subsectionDisclosure(advanced, t["advanced_constraints"], func() string {
+			revision.Get()
+			count := 0
+			if exclude.Get() {
+				count++
+			}
+			for _, goal := range d.settings.Goals {
+				if goal.Disabled {
+					continue
+				}
+				if goal.StrictMinimum {
 					count++
 				}
-				for _, goal := range d.settings.Goals {
-					if goal.Disabled {
-						continue
-					}
-					if goal.StrictMinimum {
-						count++
-					}
-					if goal.Maximum > 0 {
-						count++
-					}
+				if goal.Maximum > 0 {
+					count++
 				}
-				if count == 0 {
-					return t["strict_limits_description"]
-				}
-				return strings.ReplaceAll(t["active_constraints_count"], "{count}", strconv.Itoa(count))
-			}).Style(s.TextColor(s.Palette.TextMuted))
+			}
+			if count == 0 {
+				return t["strict_limits_description"]
+			}
+			return strings.ReplaceAll(t["active_constraints_count"], "{count}", strconv.Itoa(count))
 		})
 		disclosure.Panel(func(panel ui.Element) {
 			panel.Style(s.Gap(8)).Children(func() {
@@ -476,7 +472,7 @@ func strategyNumberInput(value *ui.Signal[float64], field numericField, catalog 
 }
 
 func optionSelect(parts *ui.SelectParts[string], options func() []selectOption, label string, caption func() string, chosen func(string) bool) ui.Element {
-	trigger := parts.Trigger.Label(label).Style(s.Width(s.Fill), s.Padding(7, 9), s.Gap(8), s.Align(s.Center), s.Radius(6), s.BorderStyle(s.Solid), s.BorderWidth(1), s.BorderColor(s.Palette.Border), s.Background(s.Hex("#171b24"))).Children(func() {
+	trigger := parts.Trigger.Label(label).Tooltip(caption).Style(s.Width(s.Fill), s.Padding(7, 9), s.Gap(8), s.Align(s.Center), s.Radius(6), s.BorderStyle(s.Solid), s.BorderWidth(1), s.BorderColor(s.Palette.Border), s.Background(s.Hex("#171b24"))).Children(func() {
 		ui.Text(caption).Style(s.Grow(1), s.MinWidth(0), s.SingleLine(true))
 		ui.Text("▾").Style(s.TextColor(s.Palette.TextMuted))
 	})

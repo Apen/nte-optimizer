@@ -15,18 +15,20 @@ import (
 
 func applicationTheme() *ui.Theme {
 	theme := ui.DarkTheme()
-	theme.Background = s.Hex("#171b24")
-	theme.Surface = s.Hex("#252d3a")
+	theme.Background = s.Hex("#151b27")
+	theme.Surface = s.Hex("#273244")
 	theme.SurfaceHover = s.Hex("#2e3848")
 	theme.SurfacePressed = s.Hex("#354052")
 	theme.Border = s.Hex("#354052")
 	theme.BorderStrong = s.Hex("#465166")
 	theme.Text = s.Hex("#f1f4f8")
-	theme.TextMuted = s.Hex("#aab5c5")
+	theme.TextMuted = s.Hex("#b7c3d6")
 	theme.Accent = s.Hex("#db2777")
 	theme.AccentHover = s.Hex("#cc246f")
 	theme.AccentPressed = s.Hex("#b81d61")
 	theme.AccentText = s.Hex("#ffffff")
+	// MyGo uses a different button style and padding when the accent fades.
+	theme.InactiveAccent = s.Color{}
 	theme.Focus = s.Hex("#ef9abd")
 	theme.FontSize = 14
 	theme.Radius = 7
@@ -82,21 +84,22 @@ func (p prototype) navigation(page *ui.Signal[string], characters *ui.Signal[[]a
 		}
 		return t["nav_no_import"]
 	}})
-	navButton := func(item navigationItem) {
+	navButton := func(item navigationItem, closeMenu func()) {
 		isCurrent := func() bool {
 			id := page.Get()
 			return id == item.page || (id == "character-state" && item.page == "characters")
 		}
-		padding := s.Padding(12, 10)
-		if compact {
-			padding = s.Padding(8, 10)
-		}
-		button := ui.Button("").Label(item.title).Style(s.Width(s.Fill), padding, s.BorderStyle(s.Solid), s.BorderWidth(1), s.Radius(8), s.Dynamic(func() s.Attr {
+		button := ui.Button("").Label(item.title).Style(s.Width(s.Fill), s.MinHeight(38), s.Padding(7, 9), s.BorderStyle(s.Solid), s.BorderWidth(1), s.Radius(7), s.Dynamic(func() s.Attr {
 			if isCurrent() {
-				return s.Of(s.Background(s.Hex("#293243")), s.BorderColor(s.Palette.Border))
+				return s.Of(s.Background(s.Hex("#3b273a")), s.BorderColor(s.Hex("#69435d")))
 			}
 			return s.Of(s.Background(s.Hex("#12161e")), s.BorderColor(s.Hex("#12161e")), s.Hover(s.Background(s.Hex("#202632"))))
-		})).OnClick(func() { page.Set(item.page) })
+		})).OnClick(func() {
+			page.Set(item.page)
+			if closeMenu != nil {
+				closeMenu()
+			}
+		})
 		ui.Watch(isCurrent, func(current, _ bool) {
 			if current {
 				button.Current(ui.CurrentPage)
@@ -118,7 +121,7 @@ func (p prototype) navigation(page *ui.Signal[string], characters *ui.Signal[[]a
 				} else if compact {
 					ui.Icon(icon).Style(s.Width(16), s.Height(16), s.TextColor(s.Palette.TextMuted))
 				} else {
-					ui.Box().Style(s.Width(38), s.Height(38), s.Align(s.Center), s.Justify(s.Center), s.Radius(8), s.Dynamic(func() s.Attr {
+					ui.Box().Style(s.Width(30), s.Height(30), s.Align(s.Center), s.Justify(s.Center), s.Radius(7), s.Dynamic(func() s.Attr {
 						if isCurrent() {
 							return s.Background(s.Palette.BorderStrong)
 						}
@@ -129,10 +132,14 @@ func (p prototype) navigation(page *ui.Signal[string], characters *ui.Signal[[]a
 				}
 				ui.Column().Style(s.Align(s.Start), s.Grow(1), s.Gap(3)).Children(func() {
 					ui.Text(item.title).Style(s.FontWeight(s.Bold))
-					if !compact {
+					if !compact && item.page == "import" {
 						ui.Text(item.detail).Style(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
 					}
 				})
+				if !compact && item.page != "import" && item.page != "account-buffs" {
+					ui.Text(func() string { return strings.Fields(item.detail())[0] }).Tooltip(item.detail).
+						Style(s.FontSize(11), s.TextColor(s.Palette.TextMuted), s.Background(s.Palette.Surface), s.Radius(5), s.Padding(2, 5))
+				}
 			})
 		})
 	}
@@ -145,25 +152,44 @@ func (p prototype) navigation(page *ui.Signal[string], characters *ui.Signal[[]a
 		}, func(id string) bool { return choice.Get() == id })
 		watchStrategyInput(choice, setLanguage)
 	}
+	inventory, account := items[3:7], []navigationItem{items[2], items[7]}
+	groupContents := func(group []navigationItem, closeMenu func(), extra func()) {
+		ui.Column().Style(s.Width(s.Fill), s.Gap(4)).Children(func() {
+			for _, item := range group {
+				navButton(item, closeMenu)
+			}
+			if extra != nil {
+				extra()
+			}
+		})
+	}
 	if compact {
-		columns := 3
-		if narrow {
-			columns = 2
-		}
-		ui.Row().Style(s.Width(s.Fill), s.Padding(10, 18), s.Gap(12), s.Align(s.End), s.Background(s.Hex("#12161e"))).Children(func() {
-			ui.Column().Role(ui.RoleNavigation).Label(t["build_planner"]).Style(s.Grow(1), s.Gap(4)).Children(func() {
-				for row := range slices.Chunk(items, columns) {
-					ui.Row().Style(s.Width(s.Fill), s.Gap(7)).Children(func() {
-						for _, item := range row {
-							ui.Column().Style(s.Grow(1), s.Width(0)).Children(func() { navButton(item) })
-						}
-						for range columns - len(row) {
-							ui.Box().Style(s.Grow(1), s.Width(0))
-						}
+		ui.Row().Role(ui.RoleNavigation).Label(t["build_planner"]).Style(s.Width(s.Fill), s.Padding(8, 14), s.Gap(6), s.Wrap(narrow), s.Background(s.Hex("#12161e"))).Children(func() {
+			for _, item := range items[:2] {
+				ui.Column().Style(s.Grow(1), s.Width(0), s.MinWidth(130)).Children(func() { navButton(item, nil) })
+			}
+			menu := func(label string, group []navigationItem, extra func()) {
+				open := ui.NewSignal(false)
+				trigger := ui.Button("").Label(label).Expanded(open).Style(s.Grow(1), s.MinWidth(116), s.Height(38), s.Padding(5, 9), s.Dynamic(func() s.Attr {
+					if slices.ContainsFunc(group, func(item navigationItem) bool { return item.page == page.Get() }) {
+						return s.Of(s.Background(s.Palette.SurfacePressed), s.BorderColor(s.Palette.Accent))
+					}
+					return s.Of()
+				})).
+					OnClick(func() { open.Set(!open.Peek()) }).Children(func() {
+					ui.Row().Style(s.Width(s.Fill), s.Gap(6), s.Align(s.Center)).Children(func() {
+						ui.Text(label).Style(s.Grow(1), s.MinWidth(0), s.FontWeight(s.Bold))
+						disclosureMark(open)
 					})
-				}
-			})
-			ui.Column().Style(s.Width(144), s.NoShrink(true), s.Gap(5)).Children(language)
+				})
+				ui.Popover(trigger, open, func(panel ui.Element) {
+					panel.Label(label).Style(s.Width(218), s.Padding(7)).Children(func() {
+						groupContents(group, func() { open.Set(false) }, extra)
+					})
+				})
+			}
+			menu(t["nav_inventory"], inventory, nil)
+			menu(t["nav_account"], account, language)
 		})
 		return
 	}
@@ -172,16 +198,20 @@ func (p prototype) navigation(page *ui.Signal[string], characters *ui.Signal[[]a
 		ui.Text(t["build_planner"]).Style(s.MaxWidth(172), s.FontSize(18), s.FontWeight(s.Bold))
 		ui.ScrollView().Style(s.Width(s.Fill), s.Grow(1), s.MinHeight(0)).Children(func() {
 			ui.Column().Role(ui.RoleNavigation).Label(t["build_planner"]).Style(s.Width(s.Fill), s.Gap(7)).Children(func() {
-				for _, item := range items {
-					if item.page == "import" {
-						ui.Box().Style(s.Width(s.Fill), s.Height(1), s.Background(s.Palette.Border))
-					}
-					navButton(item)
+				for _, item := range items[:2] {
+					navButton(item, nil)
 				}
+				group := func(label string, routes []navigationItem, extra func()) {
+					disclosure := sectionDisclosure(ui.NewSignal(true), label, nil, s.Background(s.Transparent),
+						s.BorderWidth(1, 0, 0, 0), s.BorderColor(s.Palette.Border), s.MinHeight(35), s.Padding(5, 9))
+					disclosure.Panel(func(panel ui.Element) {
+						panel.Style(s.Width(s.Fill)).Children(func() { groupContents(routes, nil, extra) })
+					})
+				}
+				group(t["nav_inventory"], inventory, nil)
+				group(t["nav_account"], account, language)
 			})
 		})
-		ui.Box().Style(s.Width(s.Fill), s.Height(1), s.Background(s.Palette.Border))
-		language()
 	})
 }
 

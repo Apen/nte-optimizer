@@ -104,10 +104,11 @@ func TestNativeOptimizationJourney(t *testing.T) {
 	calculate := func(expectedConstraints string) {
 		t.Helper()
 		top()
-		if !native.HasExactText(labels["find_best_build"]) {
-			click(labels["configuration"])
+		label := labels["find_best_build"]
+		if native.HasExactText(labels["rerun_optimization"]) {
+			label = labels["rerun_optimization"]
 		}
-		click(labels["find_best_build"])
+		click(label)
 		deadline := time.Now().Add(10 * time.Second)
 		for time.Now().Before(deadline) {
 			native.Frame()
@@ -144,13 +145,14 @@ func TestNativeOptimizationJourney(t *testing.T) {
 	moduleLabel := strings.ReplaceAll(labels["module_label"], "{number}", "1")
 	click(labels["nav_builds"])
 	calculate("locked_modules=0 excluded=0")
+	click(labels["nav_inventory"])
 	click(labels["nav_modules"])
 	click(labels["nav_builds"])
 	if !native.HasExactText(labels["tab_equipment"]) || !native.HasExactText(labels["calculation_log"]) {
 		t.Fatalf("navigation lost an unsaved calculation or its report: %v", native.Texts())
 	}
-	if !native.HasExactText(labels["ranking"]) {
-		t.Fatal("missing ranking")
+	if !native.HasExactText(labels["objective_score"]) {
+		t.Fatal("missing objective score")
 	}
 	snapshotLayout(t, native, "build-results-compact.png")
 	scrollTo(labels["tab_equipment"])
@@ -221,6 +223,7 @@ func TestNativeOptimizationJourney(t *testing.T) {
 	calculate("method=beta")
 
 	top()
+	click(labels["nav_account"])
 	click(labels["language"])
 	click(labels["language_en"])
 	english, err := locale.LoadPresentation(data, "en")
@@ -388,6 +391,9 @@ func TestNativeNavigationKeepsSearchAndLanguageDiscardsObsoleteResult(t *testing
 		t.Fatalf("the obsolete calculation replaced the active search: %v", tester.Texts())
 	}
 	click(labels["nav_modules"])
+	if _, ok := tester.AccessByRole(ui.RoleProgress, labels["search_best_build"]); ok {
+		t.Fatal("the search progress bar remained accessible outside Builds")
+	}
 	releaseSecond()
 	workersDone := make(chan struct{})
 	go func() {
@@ -396,6 +402,9 @@ func TestNativeNavigationKeepsSearchAndLanguageDiscardsObsoleteResult(t *testing
 	}()
 	wait(workersDone, "replacement calculation to finish in the background")
 	tester.Frame()
+	if len(tester.Announcements()) != 0 {
+		t.Fatalf("the background search announced progress in the inventory: %v", tester.Announcements())
+	}
 	if !tester.HasExactText(labels["count_modules"]) || tester.HasExactText(labels["tab_equipment"]) {
 		t.Fatalf("background completion replaced the inventory: %v", tester.Texts())
 	}

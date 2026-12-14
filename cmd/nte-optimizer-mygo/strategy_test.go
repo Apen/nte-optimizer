@@ -221,7 +221,10 @@ func TestNativeProfileSwitchFlushesEditsAndResetStaysCleared(t *testing.T) {
 	}
 	click(labels["search_method"])
 	click(labels["search_beta"])
+	click(labels["build_simulations"])
 	click(labels["simulate_module_stats"])
+	click(labels["build_simulations"])
+	click(labels["build_stat_preferences"])
 	click(labels["advanced_constraints"])
 	click(labels["exclude_equipped"])
 	click(labels["advanced_constraints"])
@@ -230,12 +233,15 @@ func TestNativeProfileSwitchFlushesEditsAndResetStaysCleared(t *testing.T) {
 		if !tester.HasExactText(labels["search_beta"]) {
 			t.Fatal("experimental search selection was reset")
 		}
+		click(labels["build_simulations"])
+		if item, ok := tester.AccessByRole(ui.RoleCheckBox, labels["simulate_module_stats"]); !ok || !item.Checked {
+			t.Fatal("module simulation was reset")
+		}
+		click(labels["build_simulations"])
+		click(labels["build_stat_preferences"])
 		click(labels["advanced_constraints"])
-		for _, key := range []string{"simulate_module_stats", "exclude_equipped"} {
-			item, ok := tester.AccessByRole(ui.RoleCheckBox, labels[key])
-			if !ok || !item.Checked {
-				t.Fatalf("search option %q was reset", key)
-			}
+		if item, ok := tester.AccessByRole(ui.RoleCheckBox, labels["exclude_equipped"]); !ok || !item.Checked {
+			t.Fatal("exclude equipped was reset")
 		}
 		click(labels["advanced_constraints"])
 	}
@@ -254,6 +260,7 @@ func TestNativeProfileSwitchFlushesEditsAndResetStaysCleared(t *testing.T) {
 	if got := load().Profiles[choices[1].ID].Goals["CritBase"].Target; got != .72 {
 		t.Fatalf("second profile target = %v, want 0.72", got)
 	}
+	click(labels["build_stat_preferences"])
 	edit("65")
 	click(labels["reset"])
 	assertSearchOptions()
@@ -336,6 +343,7 @@ func TestNativeBuildRequiresAtLeastOneCartridgeMainStat(t *testing.T) {
 			t.Fatalf("%v: %v", err, tester.Texts())
 		}
 	}
+	click(labels["build_stat_preferences"])
 	prefix := labels["remove_filter"] + " · "
 	var current []string
 	for _, element := range tester.AccessAll() {

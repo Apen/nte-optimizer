@@ -149,6 +149,33 @@ func importView(model *importModel, t map[string]string, lang string) {
 		ui.OnCleanup(func() { cancel() })
 	}
 	duration, retain, diagnostics := model.duration, model.retain, model.diagnostics
+	journalOpen := ui.NewSignal(model.failure.Peek() != "")
+	watchStrategyInput(model.failure, func(failure string) {
+		if failure != "" {
+			journalOpen.Set(true)
+		}
+	})
+	watchStrategyInput(model.status, func(status string) {
+		if status == "scan_finished" {
+			journalOpen.Set(false)
+		}
+	})
+	scanStep := ui.NewMemo(func() int {
+		if !model.busy.Get() {
+			return -1
+		}
+		events := model.events.Get()
+		for i := len(events) - 1; i >= 0; i-- {
+			event := events[i]
+			if event.Stage == "capture" && event.Status == "ready" {
+				return 2
+			}
+			if event.Stage == "capture" && event.Status == "window_complete" {
+				return 3
+			}
+		}
+		return 1
+	})
 	start := func(recover bool) {
 		seconds, _ := strconv.Atoi(strings.TrimSuffix(duration.Peek(), " s"))
 		model.start(scannerlauncher.Options{Seconds: seconds, RetainCapture: retain.Peek(), StopPktmonFirst: recover})
@@ -188,31 +215,31 @@ func importView(model *importModel, t map[string]string, lang string) {
 						})
 						ui.Column().Style(s.Width(s.Fill), s.Padding(14), s.Gap(8), s.Radius(8), s.Background(s.Hex("#171b24")), s.BorderStyle(s.Solid), s.BorderWidth(1), s.BorderColor(s.Palette.Border)).Children(func() {
 							for i, key := range []string{"scan_step_ready", "scan_step_admin", "scan_step_login", "scan_step_import"} {
-								ui.Row().Style(s.Width(s.Fill), s.Align(s.Start), s.Gap(7)).Children(func() {
+								ui.Row().Style(s.Width(s.Fill), s.Align(s.Start), s.Gap(7), s.Padding(4, 6), s.Radius(5), s.Dynamic(func() s.Attr {
+									if scanStep.Get() == i {
+										return s.Background(s.Hex("#48253d"))
+									}
+									return s.Background(s.Transparent)
+								})).Children(func() {
 									ui.Text(strconv.Itoa(i+1)+".").Style(s.FontWeight(s.Bold), s.TextColor(s.Hex("#f9a8d4")))
 									ui.Text(t[key]).Style(s.Grow(1), s.MinWidth(0))
 								})
 							}
 						})
 						ui.Row().Style(s.Gap(10), s.Align(s.End), s.Wrap(true)).Children(func() {
-							ui.Column().Style(s.Gap(4)).Children(func() {
-								ui.Text(t["scan_duration"]).Style(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
-								ui.Select(duration, []string{"30 s", "35 s", "45 s", "60 s"}).Label(t["scan_duration"]).Style(s.Width(190))
-							})
 							ui.PrimaryButton(func() string {
 								if model.busy.Get() {
 									return t["scan_running"]
 								}
 								return t["scan_start"]
-							}).Style(s.Padding(10, 16)).Disabled(model.busy).OnClick(func() { start(false) })
+							}).Style(s.Width(228), s.Height(40)).Disabled(model.busy).OnClick(func() { start(false) })
 						})
 						ui.Text(t["scan_privacy"]).Style(s.TextColor(s.Palette.TextMuted))
-						options := ui.CollapsibleBase(diagnostics)
-						options.Trigger.Label(t["scan_diagnostics_options"]).Style(s.Width(s.Fill), s.Padding(9), s.Radius(7), s.BorderStyle(s.Solid), s.BorderWidth(1), s.BorderColor(s.Palette.Border)).Children(func() {
-							ui.Text(t["scan_diagnostics_options"]).Style(s.FontWeight(s.Bold))
-						})
+						options := sectionDisclosure(diagnostics, t["scan_diagnostics_options"], nil)
 						options.Panel(func(panel ui.Element) {
 							panel.Style(s.Padding(8, 12), s.Gap(5)).Children(func() {
+								ui.Text(t["scan_duration"]).Style(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
+								ui.Select(duration, []string{"30 s", "35 s", "45 s", "60 s"}).Label(t["scan_duration"]).Style(s.Width(152)).Disabled(model.busy)
 								ui.Checkbox(retain, t["scan_retain_capture"]).Disabled(model.busy)
 								ui.Text(strings.ReplaceAll(t["scan_retain_capture_description_native"], "{directory}", model.captureDirectory)).Style(s.TextColor(s.Palette.TextMuted))
 							})
@@ -224,6 +251,14 @@ func importView(model *importModel, t map[string]string, lang string) {
 					ui.Show(func() bool { return model.status.Get() != "" }, func() {
 						ui.Text(func() string {
 							key := model.status.Get()
+							if key == "scan_waiting" {
+								switch scanStep.Get() {
+								case 2:
+									return t["scan_login_now"]
+								case 3:
+									return t["scan_processing"]
+								}
+							}
 							if key != "scan_finished" {
 								return t[key]
 							}
@@ -249,29 +284,31 @@ func importView(model *importModel, t map[string]string, lang string) {
 					})
 					ui.Show(func() bool { return len(model.events.Get()) > 0 }, func() {
 						ui.Column().Style(card).Children(func() {
-							ui.Row().Style(s.Gap(10), s.Align(s.Center), s.Justify(s.SpaceBetween)).Children(func() {
-								ui.Text(t["scan_log_title"]).Style(s.FontSize(18), s.FontWeight(s.Bold))
-								ui.Button(t["copy"]).OnClick(func() {
-									lines := make([]string, 0, len(model.events.Peek()))
-									for _, event := range model.events.Peek() {
-										lines = append(lines, scanLogLine(t, event, true, lang))
-									}
-									window.Clipboard().SetText(strings.Join(lines, "\n"))
-								})
-							})
-							ui.Text(t["scan_log_privacy"]).Style(s.TextColor(s.Palette.TextMuted))
-							ui.ScrollView().Style(s.MaxHeight(475)).Children(func() {
-								ui.Column().Style(s.Width(s.Fill)).Children(func() {
-									ui.Dynamic(func() {
-										for _, event := range model.events.Get() {
-											line := ui.Text(scanLogLine(t, event, false, lang)).Style(s.Width(s.Fill), s.Padding(9, 0), s.BorderStyle(s.Solid), s.BorderWidth(1, 0, 0, 0), s.BorderColor(s.Palette.Border))
-											switch event.Status {
-											case "partial":
-												line.Style(s.TextColor(s.Hex("#fcd34d")))
-											case "failed", "incomplete", "already_running":
-												line.Style(s.TextColor(s.Hex("#fca5a5")))
-											}
+							journal := sectionDisclosure(journalOpen, t["scan_log_title"], nil)
+							journal.Panel(func(panel ui.Element) {
+								panel.Style(s.Width(s.Fill), s.Gap(8)).Children(func() {
+									ui.Button(t["copy"]).OnClick(func() {
+										lines := make([]string, 0, len(model.events.Peek()))
+										for _, event := range model.events.Peek() {
+											lines = append(lines, scanLogLine(t, event, true, lang))
 										}
+										window.Clipboard().SetText(strings.Join(lines, "\n"))
+									})
+									ui.Text(t["scan_log_privacy"]).Style(s.TextColor(s.Palette.TextMuted))
+									ui.ScrollView().Style(s.MaxHeight(475)).Children(func() {
+										ui.Column().Style(s.Width(s.Fill)).Children(func() {
+											ui.Dynamic(func() {
+												for _, event := range model.events.Get() {
+													line := ui.Text(scanLogLine(t, event, false, lang)).Style(s.Width(s.Fill), s.Padding(9, 0), s.BorderStyle(s.Solid), s.BorderWidth(1, 0, 0, 0), s.BorderColor(s.Palette.Border))
+													switch event.Status {
+													case "partial":
+														line.Style(s.TextColor(s.Hex("#fcd34d")))
+													case "failed", "incomplete", "already_running":
+														line.Style(s.TextColor(s.Hex("#fca5a5")))
+													}
+												}
+											})
+										})
 									})
 								})
 							})

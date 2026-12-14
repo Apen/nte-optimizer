@@ -73,9 +73,9 @@ func TestImportNativeOptionsRecoveryAndClipboard(t *testing.T) {
 			t.Fatalf("clipboard missing %q in %q", text, copied)
 		}
 	}
+	click(labels["scan_diagnostics_options"])
 	click(labels["scan_duration"])
 	click("45 s")
-	click(labels["scan_diagnostics_options"])
 	click(labels["scan_retain_capture"])
 	tester.Advance(time.Second)
 	if !strings.Contains(strings.Join(tester.Texts(), " "), filepath.Join("custom", "workspace", "diagnostic-captures")) {
@@ -184,9 +184,9 @@ func TestNativeImportCompletesInTheNewLanguageAndRefreshesTheRoster(t *testing.T
 			t.Fatalf("%v: %v", err, tester.Texts())
 		}
 	}
+	click(en.UI["scan_diagnostics_options"])
 	click(en.UI["scan_duration"])
 	click("45 s")
-	click(en.UI["scan_diagnostics_options"])
 	click(en.UI["scan_retain_capture"])
 	click(en.UI["scan_start"])
 	select {
@@ -224,8 +224,12 @@ func TestNativeImportCompletesInTheNewLanguageAndRefreshesTheRoster(t *testing.T
 	click(fr.UI["nav_import"])
 	finished := strings.NewReplacer("{characters}", "2", "{pieces}", "0", "{arcs}", "0").Replace(fr.UI["scan_finished"])
 	waitFor(finished)
-	if _, ok := tester.AccessByRole(ui.RoleCheckBox, fr.UI["scan_retain_capture"]); ok || !tester.HasExactText(defaultScanDuration) {
+	if _, ok := tester.AccessByRole(ui.RoleCheckBox, fr.UI["scan_retain_capture"]); ok {
 		t.Fatalf("returning to Import did not restore its default options: %v", tester.Texts())
+	}
+	click(fr.UI["scan_diagnostics_options"])
+	if !tester.HasExactText(defaultScanDuration) {
+		t.Fatalf("returning to Import did not reset the scan duration: %v", tester.Texts())
 	}
 	summary, err := app.LoadAccountImportSummary(workspace)
 	if err != nil || summary.Characters != 2 || !summary.SourceGeneratedAt.Equal(time.Date(2026, 9, 14, 1, 2, 3, 0, time.UTC)) {

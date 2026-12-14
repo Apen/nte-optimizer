@@ -404,25 +404,3 @@ func displayPercent(id string) bool {
 	}
 	return false
 }
-
-func compactSkillLevels(skills []decoded.CharacterSkill) string {
-	levels := make([]string, 0, 4)
-	for _, kind := range []string{"Ability.Melee", "Ability.Skill", "Ability.UltraSkill", "Ability.QTE"} {
-		index := slices.IndexFunc(skills, func(skill decoded.CharacterSkill) bool {
-			return skill.Category == kind || strings.HasPrefix(skill.Category, kind+".")
-		})
-		if index < 0 {
-			break
-		}
-		levels = append(levels, strconv.Itoa(skills[index].Level))
-	}
-	if len(levels) == 4 {
-		return strings.Join(levels, "/")
-	}
-	if len(skills) == 4 && !slices.ContainsFunc(skills, func(skill decoded.CharacterSkill) bool {
-		return skill.Category != "#0" || skill.Level != skills[0].Level
-	}) {
-		return strings.Repeat(strconv.Itoa(skills[0].Level)+"/", 3) + strconv.Itoa(skills[0].Level)
-	}
-	return ""
-}

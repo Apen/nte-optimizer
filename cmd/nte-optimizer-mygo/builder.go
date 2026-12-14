@@ -145,6 +145,7 @@ func (p prototype) optimizerView(characterID int, onSaved func()) {
 	}
 	ui.ScrollView().Style(s.Width(s.Fill), s.Height(s.Fill)).Children(func() {
 		ui.Column().Style(s.Width(s.Fill), s.Padding(20, 36), s.Gap(14)).Children(func() {
+			ui.Text(t["nav_builds"]).Role(ui.RoleHeading).Level(1).Style(s.FontSize(34), s.FontWeight(s.Bold))
 			ui.Dynamic(func() {
 				id := selected.Get()
 				i := slices.IndexFunc(profiles, func(profile app.ProfileSummary) bool { return profile.ID == id })
@@ -261,9 +262,11 @@ func (p prototype) profileBuilder(profile app.ProfileSummary, gear app.Equipment
 		}
 		mode := ui.NewSignal(defaultMode)
 		var pending func()
+		settingsRevision := ui.NewSignal(0)
 		dirty := false
 		disposed := false
 		var characterProgression, arcProgression *app.Progression
+		characterSimulated, arcSimulated := ui.NewSignal(false), ui.NewSignal(false)
 		characterProgressionValid, arcProgressionValid := ui.NewSignal(true), ui.NewSignal(true)
 		confirmed := map[app.ArcConditionKey]int{}
 		teamPreview := ui.NewSignal[*app.TeamPreview](nil)
@@ -275,6 +278,7 @@ func (p prototype) profileBuilder(profile app.ProfileSummary, gear app.Equipment
 			previewFailed.Set(false)
 			clear(confirmed)
 			arcProgression = nil
+			arcSimulated.Set(false)
 			arcProgressionValid.Set(true)
 			if teamPreview.Peek() != nil {
 				teamPreview.Set(nil)
@@ -335,6 +339,7 @@ func (p prototype) profileBuilder(profile app.ProfileSummary, gear app.Equipment
 		}
 		changed := func() {
 			mainStatsReady.Set(len(draft.settings.MainStats) > 0)
+			settingsRevision.Update(func(i int) int { return i + 1 })
 			result.Set(nil)
 			dirty = true
 			if pending != nil {
@@ -492,88 +497,124 @@ func (p prototype) profileBuilder(profile app.ProfileSummary, gear app.Equipment
 			}()
 		}
 		ui.Column().Style(s.Width(s.Fill), s.Background(s.Hex("#202632")), s.BorderStyle(s.Solid), s.BorderWidth(1), s.BorderColor(s.Palette.Border), s.Radius(10)).Children(func() {
-			disclosure := ui.CollapsibleBase(settingsOpen)
-			contextName := t["nav_characters"]
-			if i := slices.IndexFunc(characters, func(item app.WorkspaceCharacter) bool { return item.CharacterID == profile.CharacterID }); i >= 0 {
-				contextName = characters[i].Name
-			}
-			disclosure.Trigger.Label(t["configuration"]).Style(s.Width(s.Fill), s.Padding(10, 12), s.Gap(8), s.Align(s.Center), s.Justify(s.SpaceBetween)).Children(func() {
-				ui.Column().Style(s.Grow(1), s.MinWidth(0), s.Gap(3)).Children(func() {
-					ui.Text(t["configuration"]).Style(s.FontWeight(s.Bold))
-					ui.Text(func() string { return contextName + " · " + profile.Name + " · " + mode.Get() }).Style(s.SingleLine(true), s.FontSize(12), s.TextColor(s.Palette.TextMuted))
-				})
-				ui.Text(func() string {
-					if settingsOpen.Get() {
-						return t["collapse_settings"] + "  ⌃"
-					}
-					return t["edit_settings"] + "  ⌄"
-				}).Style(s.Padding(6), s.Radius(6), s.Background(s.Palette.Surface))
-			})
-			disclosure.Panel(func(panel ui.Element) {
-				panel.Style(s.Width(s.Fill), s.Padding(12), s.Gap(9), s.BorderStyle(s.Solid), s.BorderWidth(1, 0, 0, 0), s.BorderColor(s.Palette.Border)).Children(func() {
-					ui.Row().Style(s.Width(s.Fill), s.Gap(12), s.Wrap(true), s.Align(s.End)).Children(func() {
-						p.gameImage(assetFile("characters", strconv.Itoa(profile.CharacterID)), profile.Name, 52, 52, false)
-						ui.Column().Style(s.Width(0), s.Grow(1), s.MinWidth(180), s.Gap(4)).Children(func() { ui.Text(t["profile"]).Style(s.FontSize(12)); profileSelect() })
-						ui.Column().Style(s.Width(0), s.Grow(1), s.MinWidth(180), s.Gap(4)).Children(func() {
-							ui.Text(t["arc"]).Style(s.FontSize(12))
-							optionSelect(ui.SelectBase(arcChoiceSignal), arcOptions.Peek, t["arc"], func() string {
-								selected := arcChoiceSignal.Get()
-								for _, option := range arcOptions.Get() {
-									if option.id == selected {
-										return option.label
-									}
+			ui.Column().Style(s.Width(s.Fill), s.Padding(12), s.Gap(9)).Children(func() {
+				ui.Row().Style(s.Width(s.Fill), s.Gap(12), s.Wrap(true), s.Align(s.End)).Children(func() {
+					p.gameImage(assetFile("characters", strconv.Itoa(profile.CharacterID)), profile.Name, 52, 52, false)
+					ui.Column().Style(s.Width(0), s.Grow(1), s.MinWidth(180), s.Gap(4)).Children(func() { ui.Text(t["profile"]).Style(s.FontSize(12)); profileSelect() })
+					ui.Column().Style(s.Width(0), s.Grow(1), s.MinWidth(180), s.Gap(4)).Children(func() {
+						ui.Text(t["arc"]).Style(s.FontSize(12))
+						optionSelect(ui.SelectBase(arcChoiceSignal), arcOptions.Peek, t["arc"], func() string {
+							selected := arcChoiceSignal.Get()
+							for _, option := range arcOptions.Get() {
+								if option.id == selected {
+									return option.label
 								}
-								return t["select_arc"]
-							}, func(id string) bool { return arcChoiceSignal.Get() == id }).Disabled(running)
-						})
-						ui.Column().Style(s.Width(0), s.Grow(0.8), s.MinWidth(140), s.Gap(4)).Children(func() {
-							ui.Text(t["search_method"]).Style(s.FontSize(12))
-							ui.Select(mode, []string{t["search_fast"], t["search_beta"]}).Label(t["search_method"]).Disabled(running).Style(s.Width(s.Fill))
-						})
-						ui.PrimaryButton(t["find_best_build"]).Style(s.Padding(10, 16)).Disabled(func() bool {
-							return running.Get() || !mainStatsReady.Get() || arcChoiceSignal.Get() == "" || !characterProgressionValid.Get() || !arcProgressionValid.Get()
-						}).OnClick(start)
+							}
+							return t["select_arc"]
+						}, func(id string) bool { return arcChoiceSignal.Get() == id }).Disabled(running)
 					})
-					ui.Row().Style(s.Width(s.Fill), s.Gap(12), s.Wrap(true), s.Align(s.Start)).Children(func() {
-						if active := slices.IndexFunc(characters, func(item app.WorkspaceCharacter) bool { return item.CharacterID == profile.CharacterID }); active >= 0 {
-							character := characters[active]
-							ui.Column().Style(s.Width(0), s.Grow(1), s.MinWidth(215)).Children(func() {
-								progressionInputs(t["character_progression"], app.Progression{Level: character.Level, Breakthrough: character.BreakthroughLevel}, characterProgression, t, running, func(value *app.Progression, valid bool) {
-									characterProgression = value
-									characterProgressionValid.Set(valid)
-									result.Set(nil)
-								})
-							})
+					ui.Column().Style(s.Width(0), s.Grow(0.8), s.MinWidth(140), s.Gap(4)).Children(func() {
+						ui.Text(t["search_method"]).Style(s.FontSize(12))
+						ui.Select(mode, []string{t["search_fast"], t["search_beta"]}).Label(t["search_method"]).Disabled(running).Style(s.Width(s.Fill))
+					})
+					ui.Button(func() string {
+						if result.Get() != nil {
+							return t["rerun_optimization"]
 						}
-						ui.Dynamic(func() {
-							if info := teamPreview.Get(); info != nil && info.ActiveArcProgression != nil {
-								ui.Column().Style(s.Width(0), s.Grow(1), s.MinWidth(215)).Children(func() {
-									progressionInputs(t["arc_progression"], *info.ActiveArcProgression, arcProgression, t, running, func(value *app.Progression, valid bool) {
-										arcProgression = value
-										arcProgressionValid.Set(valid)
-										result.Set(nil)
+						return t["find_best_build"]
+					}).Style(s.Width(164), s.Height(40), s.Dynamic(func() s.Attr {
+						if result.Get() == nil {
+							return s.Of(s.Background(s.Palette.Accent), s.TextColor(s.Palette.AccentText), s.BorderColor(s.Palette.Accent),
+								s.Hover(s.Background(s.Palette.AccentHover)), s.Pressed(s.Background(s.Palette.AccentPressed)))
+						}
+						return s.Of()
+					})).Disabled(func() bool {
+						return running.Get() || !mainStatsReady.Get() || arcChoiceSignal.Get() == "" || !characterProgressionValid.Get() || !arcProgressionValid.Get()
+					}).OnClick(start)
+				})
+				disclosure := sectionDisclosure(settingsOpen, t["configuration"], func() string {
+					if settingsOpen.Get() {
+						return ""
+					}
+					settingsRevision.Get()
+					count := 0
+					for _, goal := range draft.settings.Goals {
+						if !goal.Disabled {
+							count++
+						}
+					}
+					return strings.NewReplacer("{allies}", strconv.Itoa(len(draft.settings.TeamAllies)), "{goals}", strconv.Itoa(count)).Replace(t["build_settings_summary"])
+				})
+				disclosure.Panel(func(panel ui.Element) {
+					panel.Style(s.Width(s.Fill), s.Gap(7), s.Padding(0, 0, 0, 16)).Children(func() {
+						simulations := subsectionDisclosure(ui.NewSignal(false), t["build_simulations"], func() string {
+							var labels []string
+							if characterSimulated.Get() {
+								labels = append(labels, t["character_progression"])
+							}
+							if arcSimulated.Get() {
+								labels = append(labels, t["arc_progression"])
+							}
+							if options.simulate.Get() {
+								labels = append(labels, t["nav_modules"])
+							}
+							return strings.Join(labels, " · ")
+						})
+						simulations.Panel(func(panel ui.Element) {
+							panel.Style(s.Width(s.Fill), s.Gap(9)).Children(func() {
+								ui.Row().Style(s.Width(s.Fill), s.Gap(12), s.Wrap(true), s.Align(s.Start)).Children(func() {
+									if active := slices.IndexFunc(characters, func(item app.WorkspaceCharacter) bool { return item.CharacterID == profile.CharacterID }); active >= 0 {
+										character := characters[active]
+										ui.Column().Style(s.Width(0), s.Grow(1), s.MinWidth(215)).Children(func() {
+											progressionInputs(t["character_progression"], app.Progression{Level: character.Level, Breakthrough: character.BreakthroughLevel}, characterProgression, t, running, func(value *app.Progression, valid bool) {
+												characterProgression = value
+												characterSimulated.Set(value != nil)
+												characterProgressionValid.Set(valid)
+												result.Set(nil)
+											})
+										})
+									}
+									ui.Dynamic(func() {
+										if info := teamPreview.Get(); info != nil && info.ActiveArcProgression != nil {
+											ui.Column().Style(s.Width(0), s.Grow(1), s.MinWidth(215)).Children(func() {
+												progressionInputs(t["arc_progression"], *info.ActiveArcProgression, arcProgression, t, running, func(value *app.Progression, valid bool) {
+													arcProgression = value
+													arcSimulated.Set(value != nil)
+													arcProgressionValid.Set(valid)
+													result.Set(nil)
+												})
+											})
+										}
 									})
 								})
-							}
+								ui.Checkbox(options.simulate, t["simulate_module_stats"]).Disabled(running)
+							})
+						})
+						p.teamSetup(profile.CharacterID, characters, gear.Arcs, draft.settings.TeamAllies, running, func(allies []app.TeamAlly) {
+							draft.settings.TeamAllies = slices.Clone(allies)
+							updateArcOptions()
+							refreshPreview()
+							changed()
+						}, func() {
+							ui.Dynamic(func() {
+								if previewFailed.Get() {
+									ui.Text(t["team_preview_failed"]).Role(ui.RoleStatus).Style(s.TextColor(s.Palette.TextMuted))
+								}
+								if info := teamPreview.Get(); info != nil {
+									arcConditionInputs(info.ArcConditions, characters, confirmed, t, running, func(key app.ArcConditionKey, stacks int) { confirmed[key] = stacks; result.Set(nil) })
+								}
+							})
+						})
+						preferences := subsectionDisclosure(ui.NewSignal(false), t["build_stat_preferences"], func() string {
+							settingsRevision.Get()
+							return strings.ReplaceAll(t["build_main_stats_summary"], "{count}", strconv.Itoa(len(draft.settings.MainStats)))
+						})
+						preferences.Panel(func(panel ui.Element) {
+							panel.Style(s.Width(s.Fill)).Children(func() {
+								strategyEditor(&draft, p.catalog, running, options.excludeEquipped, changed, reset)
+							})
 						})
 					})
-					ui.Checkbox(options.simulate, t["simulate_module_stats"]).Disabled(running)
-					p.teamSetup(profile.CharacterID, characters, gear.Arcs, draft.settings.TeamAllies, running, func(allies []app.TeamAlly) {
-						draft.settings.TeamAllies = slices.Clone(allies)
-						updateArcOptions()
-						refreshPreview()
-						changed()
-					}, func() {
-						ui.Dynamic(func() {
-							if previewFailed.Get() {
-								ui.Text(t["team_preview_failed"]).Role(ui.RoleStatus).Style(s.TextColor(s.Palette.TextMuted))
-							}
-							if info := teamPreview.Get(); info != nil {
-								arcConditionInputs(info.ArcConditions, characters, confirmed, t, running, func(key app.ArcConditionKey, stacks int) { confirmed[key] = stacks; result.Set(nil) })
-							}
-						})
-					})
-					strategyEditor(&draft, p.catalog, running, options.excludeEquipped, changed, reset)
 				})
 			})
 		})

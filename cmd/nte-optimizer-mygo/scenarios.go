@@ -20,16 +20,8 @@ func (p prototype) teamSetup(activeID int, characters []app.WorkspaceCharacter, 
 	allies := ui.NewSignalFunc(slices.Clone(initial), slices.Equal[[]app.TeamAlly])
 	open := ui.NewSignal(false)
 	picking := ui.NewSignal(-1)
-	disclosure := ui.CollapsibleBase(open)
-	disclosure.Trigger.Label(t["team_setup"]).Style(s.Width(s.Fill), s.Align(s.Center), s.Gap(8), s.Padding(8), s.Radius(6), s.Background(s.Palette.Surface)).Children(func() {
-		ui.Text(func() string {
-			if open.Get() {
-				return "⌄"
-			}
-			return "›"
-		})
-		ui.Text(t["team_setup"]).Style(s.FontWeight(s.Bold))
-		ui.Text(func() string { return strconv.Itoa(len(allies.Get())) + "/3" }).Style(s.TextColor(s.Palette.TextMuted))
+	disclosure := subsectionDisclosure(open, t["team_setup"], func() string {
+		return strconv.Itoa(len(allies.Get())) + "/3"
 	})
 	disclosure.Panel(func(panel ui.Element) {
 		panel.Style(s.Padding(5, 0), s.Width(s.Fill))

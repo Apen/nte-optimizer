@@ -45,8 +45,8 @@ func (p prototype) resultEquipment(result app.OptimizationResult, actions buildR
 	t := p.catalog.UI
 	reserved := savedGearReservations(actions.characters)
 	viewport := ui.Current().Size()
-	wide := ui.NewMemo(func() bool { return viewport.Get().Width >= 1280 })
-	ui.Column().Style(s.Width(s.Fill), s.Padding(15), s.Gap(16), s.Radius(9), s.BorderStyle(s.Solid), s.BorderWidth(1), s.BorderColor(s.Palette.Border), s.Background(s.Hex("#202632"))).Children(func() {
+	wide := ui.NewMemo(func() bool { return viewport.Get().Width >= 1060 })
+	ui.Column().Style(s.Width(s.Fill), s.Gap(16)).Children(func() {
 		ui.Box().Style(s.Width(s.Fill), s.Gap(16), s.Align(s.Start), s.Dynamic(func() s.Attr {
 			if wide.Get() {
 				return s.Direction(s.Horizontal)
@@ -61,19 +61,19 @@ func (p prototype) resultEquipment(result app.OptimizationResult, actions buildR
 					return s.Width(s.Fill)
 				})).Children(content)
 			}
-			if result.Character != nil {
-				slot(func() { p.resultAccountGear(result, actions.characters, printer) })
-			}
 			slot(func() {
 				ui.Text(t["console_grid"]).Style(s.FontSize(16), s.FontWeight(s.Bold))
 				p.console(result.Grid, result.Solution, result.Modules, reserved.modules, printer)
 			})
-			if cartridge := result.Cartridge; cartridge != nil {
-				slot(func() {
+			slot(func() {
+				if result.Character != nil || result.Weapon != nil {
+					p.resultArc(result, actions.characters, printer)
+				}
+				if cartridge := result.Cartridge; cartridge != nil {
 					ui.Text(t["selected_cartridge"]).Style(s.FontSize(16), s.FontWeight(s.Bold))
 					p.resultCartridge(result, cartridge, actions.characters, reserved.cartridges[cartridge.LocalID], printer)
-				})
-			}
+				}
+			})
 		})
 		ui.Box().Style(s.Width(s.Fill), s.Height(1), s.Background(s.Palette.Border))
 		ui.Column().Style(s.Gap(4)).Children(func() {
@@ -122,35 +122,31 @@ func (p prototype) reservationLabel(owner string) {
 	ui.Text(strings.ReplaceAll(p.catalog.UI["reserved_by_character"], "{name}", owner)).Style(s.FontSize(11), s.TextColor(s.Hex("#fde68a")))
 }
 
-func (p prototype) resultAccountGear(result app.OptimizationResult, characters []app.WorkspaceCharacter, printer *message.Printer) {
+func characterBuildProgression(result app.OptimizationResult, t map[string]string) string {
 	if result.Character == nil {
-		return
+		return ""
 	}
-	t := p.catalog.UI
 	char := result.Character
-	label := func(key string, simulate bool) string {
-		if simulate {
-			return strings.ReplaceAll(t["simulated_progression_label"], "{label}", t[key])
-		}
-		return t[key]
+	label := t["level"] + " " + strconv.Itoa(char.Level) + " · " + buildAscensionLabel(t, char.BreakthroughLevel) + " · " + t["awakening_short"] + strconv.Itoa(char.AwakenLevel)
+	if result.Progression != nil && result.Progression.Character != nil {
+		return strings.ReplaceAll(t["simulated_progression_label"], "{label}", label)
 	}
-	ascension := func(level int) string {
-		if level >= 6 {
-			return t["ascension_max"]
-		}
-		return strings.ReplaceAll(t["ascension"], "{level}", strconv.Itoa(level))
+	return label
+}
+
+func buildAscensionLabel(t map[string]string, level int) string {
+	if level >= 6 {
+		return t["ascension_max"]
 	}
-	resultGearCard(func() {
-		ui.Row().Style(s.Gap(8), s.Align(s.Center)).Children(func() {
-			p.gameImage(assetFile("characters", strconv.Itoa(char.CharacterID)), char.Name, 58, 58, true)
-			ui.Column().Style(s.Gap(4), s.Grow(1), s.MinWidth(0)).Children(func() {
-				ui.Text(label("account_build", result.Progression != nil && result.Progression.Character != nil)).Style(s.TextColor(s.Palette.TextMuted))
-				ui.Text(char.Name).Style(s.FontWeight(s.Bold))
-				ui.Text(t["level"] + " " + strconv.Itoa(char.Level) + " · " + ascension(char.BreakthroughLevel) + " · " + t["awakening_short"] + strconv.Itoa(char.AwakenLevel)).Style(s.TextColor(s.Palette.TextMuted))
-			})
-		})
-	})
-	arcLabel := label("arc_counted", result.Progression != nil && result.Progression.Arc != nil)
+	return strings.ReplaceAll(t["ascension"], "{level}", strconv.Itoa(level))
+}
+
+func (p prototype) resultArc(result app.OptimizationResult, characters []app.WorkspaceCharacter, printer *message.Printer) {
+	t := p.catalog.UI
+	arcLabel := t["arc_counted"]
+	if result.Progression != nil && result.Progression.Arc != nil {
+		arcLabel = strings.ReplaceAll(t["simulated_progression_label"], "{label}", arcLabel)
+	}
 	weapon := result.Weapon
 	if weapon == nil {
 		resultGearCard(func() {
@@ -166,7 +162,7 @@ func (p prototype) resultAccountGear(result app.OptimizationResult, characters [
 			ui.Column().Style(s.Gap(4), s.Grow(1), s.MinWidth(0)).Children(func() {
 				ui.Text(arcLabel).Style(s.TextColor(s.Palette.TextMuted))
 				ui.Text(name).Style(s.FontSize(15), s.FontWeight(s.Bold))
-				ui.Text(t["level"] + " " + strconv.Itoa(weapon.Level) + " · " + ascension(weapon.Breakthrough) + " · " + t["upgrade"] + " " + strconv.Itoa(weapon.Star)).Style(s.TextColor(s.Palette.TextMuted))
+				ui.Text(t["level"] + " " + strconv.Itoa(weapon.Level) + " · " + buildAscensionLabel(t, weapon.Breakthrough) + " · " + t["upgrade"] + " " + strconv.Itoa(weapon.Star)).Style(s.TextColor(s.Palette.TextMuted))
 				if weapon.EquippedCharacterID != 0 {
 					p.gearOwner(characters, weapon.EquippedCharacterID, "", "")
 				}
@@ -249,12 +245,18 @@ func (p prototype) moduleHeader(item nte.Module, label string, enlarge bool) {
 }
 func (p prototype) resultModule(result app.OptimizationResult, entry app.OptimizationModule, index int, actions buildResultActions, reserved string, printer *message.Printer) {
 	t := p.catalog.UI
-	number := strings.ReplaceAll(t["module_label"], "{number}", strconv.Itoa(index+1))
 	item := entry.Module
+	for placementIndex, placement := range result.Solution.Placements {
+		if placement.ModuleID == item.LocalID {
+			index = placementIndex
+			break
+		}
+	}
+	number := strings.ReplaceAll(t["module_label"], "{number}", strconv.Itoa(index+1))
 	equipmentCard(number, func() {
 		equipmentCardHeader("modules", func() {
-			ui.Box().Style(s.Width(28), s.Height(28), s.NoShrink(true), s.Align(s.Center), s.Justify(s.Center), s.Radius(14), s.Background(s.Hex("#ae430a"))).Children(func() {
-				ui.Text(strconv.Itoa(index + 1)).Style(s.FontWeight(s.Bold))
+			ui.Box().Style(s.Width(28), s.Height(28), s.NoShrink(true), s.Align(s.Center), s.Justify(s.Center), s.Radius(8), s.Background(s.Hex(consolePieceColor(index+1)))).Children(func() {
+				ui.Text(strconv.Itoa(index+1)).Style(s.TextColor(s.Hex("#ffffff")), s.FontWeight(s.Bold))
 			})
 			p.gameImage(assetFile("equipment/module", item.GameItemID), number, 42, 42, true)
 			ui.Column().Style(s.Width(0), s.Grow(1), s.Gap(4)).Children(func() {

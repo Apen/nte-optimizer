@@ -25,6 +25,9 @@ import (
 
 type inventoryCard struct {
 	ownerID                                                        int
+	level                                                          int
+	locked                                                         bool
+	reservedBy                                                     string
 	groupID                                                        string
 	subInactive                                                    bool
 	key, title, group, search, asset, description, owner, quantity string
@@ -119,7 +122,7 @@ func makeInventoryPage(kind string, equipment app.EquipmentCatalog, characters [
 			if item.SimulatedMainStatLevel > 0 {
 				meta = append(meta, moduleUpgradeLabel(t, item))
 			}
-			view.cards = append(view.cards, inventoryCard{key: item.LocalID, title: title, owner: owner(item.EquippedCharacterID, reserved.modules[item.LocalID]), ownerID: item.EquippedCharacterID, group: shape, groupID: item.Geometry, search: item.Geometry + " " + item.SetName, asset: assetFile("equipment/module", item.GameItemID), subInactive: item.Level == 0 && item.SimulatedMainStatLevel == 0, meta: reserve(meta, reserved.modules[item.LocalID]), main: item.MainStats, sub: item.SubStats})
+			view.cards = append(view.cards, inventoryCard{key: item.LocalID, title: title, owner: owner(item.EquippedCharacterID, reserved.modules[item.LocalID]), ownerID: item.EquippedCharacterID, level: item.Level, locked: item.Locked, reservedBy: reserved.modules[item.LocalID], group: shape, groupID: item.Geometry, search: item.Geometry + " " + item.SetName, asset: assetFile("equipment/module", item.GameItemID), subInactive: item.Level == 0 && item.SimulatedMainStatLevel == 0, meta: reserve(meta, reserved.modules[item.LocalID]), main: item.MainStats, sub: item.SubStats})
 		}
 	case "cartridges":
 		view.groupLabel = t["set"]
@@ -233,6 +236,8 @@ func inventoryView(page inventoryPage, catalog locale.PresentationCatalog, root,
 	t := catalog.UI
 	printer := message.NewPrinter(language.Make(lang))
 	query := ui.NewSignal("")
+	compact := ui.NewSignal(page.kind == "modules" && page.insideDesktop)
+	resourceSort := ui.NewSignal(t["inventory_sort_quantity"])
 	group := ui.NewSignal("")
 	main := ui.NewSignalFunc([]string(nil), slices.Equal[[]string])
 	sub := ui.NewSignalFunc([]string(nil), slices.Equal[[]string])
@@ -285,6 +290,10 @@ func inventoryView(page inventoryPage, catalog locale.PresentationCatalog, root,
 				found = append(found, item)
 			}
 		}
+		if page.kind == "resources" && resourceSort.Get() == t["inventory_sort_name"] {
+			order := collate.New(language.Make(lang))
+			slices.SortStableFunc(found, func(a, b inventoryCard) int { return order.CompareString(a.title, b.title) })
+		}
 		return found
 	}, func(a, b []inventoryCard) bool {
 		return slices.EqualFunc(a, b, func(a, b inventoryCard) bool { return a.key == b.key })
@@ -323,12 +332,14 @@ func inventoryView(page inventoryPage, catalog locale.PresentationCatalog, root,
 			}
 		})
 	}
-	renderImage := func(item inventoryCard) {
+	renderImage := func(item inventoryCard, small bool) {
 		if picture := imageFor(item.asset); picture != nil {
 			ui.Button("").Label(t["enlarge_image"]+" · "+item.title).Style(s.Padding(3), s.Background(s.Hex("#171b24")), s.BorderColor(s.Hex("#171b24"))).OnClick(func() { zoom.Set(&item) }).Children(func() {
 				size := float32(48)
-				if page.kind == "resources" {
-					size = 76
+				if small {
+					size = 30
+				} else if page.kind == "resources" {
+					size = 52
 				}
 				ui.Image(picture).Style(s.Width(size), s.Height(size))
 			})
@@ -347,23 +358,41 @@ func inventoryView(page inventoryPage, catalog locale.PresentationCatalog, root,
 			ui.Text(statLabel(stat) + " · " + value)
 		}
 	}
-	countLabel := func(n int) string {
-		key := "imported_many"
-		if n == 1 {
-			key = "imported_one"
-		}
-		return strings.ReplaceAll(t[key], "{count}", printer.Sprintf("%d", n))
+	countLabel := func() string {
+		return strings.NewReplacer("{shown}", printer.Sprintf("%d", len(visible.Get())), "{total}", printer.Sprintf("%d", len(page.cards))).Replace(t["inventory_visible_count"])
+	}
+	openItem := func(item inventoryCard, style s.Attr) {
+		ui.Button("").Label(item.title).Style(s.Padding(1), s.Background(s.Transparent), s.BorderColor(s.Transparent), s.Hover(s.Background(s.Palette.SurfaceHover)), style).
+			OnClick(func() { selected.Set(&item) }).Children(func() {
+			ui.Text(item.title).Style(s.Width(s.Fill), s.FontWeight(s.Bold))
+		})
 	}
 
 	ui.Column().Style(s.Width(s.Fill), s.Height(s.Fill), s.Padding(20, 36), s.Gap(16)).Children(func() {
 		search := strings.ReplaceAll(t["search_collection"], "{title}", strings.ToLower(page.title))
 		ui.Row().Style(s.Width(s.Fill), s.Gap(12), s.Align(s.End), s.Wrap(true)).Children(func() {
 			ui.Column().Style(s.Grow(1), s.Gap(4), s.MinWidth(210)).Children(func() {
-				ui.Text(strings.ToUpper(t["account_inventory"])).Style(s.FontSize(11), s.FontWeight(s.Bold), s.TextColor(s.Palette.TextMuted))
-				ui.Text(page.title).Style(s.FontSize(42), s.FontWeight(s.Bold))
-				ui.Text(countLabel(len(page.cards))).Style(s.TextColor(s.Palette.TextMuted))
+				ui.Text(page.title).Style(s.FontSize(36), s.FontWeight(s.Bold))
+				ui.Text(countLabel).Style(s.TextColor(s.Palette.TextMuted))
 			})
 			ui.TextInput(query).Placeholder(search).Label(search).Style(s.Width(218))
+			if page.kind == "resources" {
+				ui.Select(resourceSort, []string{t["inventory_sort_quantity"], t["inventory_sort_name"]}).Label(t["inventory_sort"]).Style(s.Width(130))
+			}
+			ui.Row().Style(s.Gap(4)).Children(func() {
+				for _, item := range []struct {
+					key     string
+					compact bool
+				}{{"inventory_view_cards", false}, {"inventory_view_list", true}} {
+					active := func() bool { return compact.Get() == item.compact }
+					ui.Button(t[item.key]).Checked(active).Style(s.Height(34), s.Dynamic(func() s.Attr {
+						if active() {
+							return s.Of(s.Background(s.Palette.SurfacePressed), s.BorderColor(s.Palette.BorderStrong), s.FontWeight(s.Bold))
+						}
+						return s.Background(s.Transparent)
+					})).OnClick(func() { compact.Set(item.compact) })
+				}
+			})
 		})
 		ui.Box().Style(s.Width(s.Fill), s.Height(1), s.Background(s.Palette.Border))
 		if page.groupLabel != "" {
@@ -396,14 +425,6 @@ func inventoryView(page inventoryPage, catalog locale.PresentationCatalog, root,
 					filter(t["secondary_attributes"], func() {
 						picker(sub, subOptions, t["secondary_attributes"])
 					})
-					ui.Text(func() string {
-						n := len(visible.Get())
-						key := "many_" + page.kind
-						if n == 1 {
-							key = "one_" + strings.TrimSuffix(page.kind, "s")
-						}
-						return printer.Sprintf("%d", n) + " " + t[key]
-					}).Style(s.Padding(5, 9), s.Radius(9), s.Background(s.Palette.SurfacePressed), s.FontSize(11))
 				})
 				activeFilters := func(selected *ui.Signal[[]string], options []selectOption, label string) {
 					ui.Show(func() bool { return len(selected.Get()) > 0 }, func() {
@@ -431,15 +452,20 @@ func inventoryView(page inventoryPage, catalog locale.PresentationCatalog, root,
 		})
 		renderCard := func(item inventoryCard) {
 			equipmentCard(item.title, func() {
-				equipmentCardHeader(page.kind, func() {
-					renderImage(item)
-					ui.Column().Style(s.Grow(1), s.MinWidth(0), s.Gap(4)).Children(func() {
-						ui.Button("").Label(item.title).Style(s.Padding(0), s.Background(s.Transparent), s.BorderColor(s.Transparent), s.Hover(s.Background(s.Palette.SurfaceHover))).OnClick(func() { selected.Set(&item) }).Children(func() {
-							ui.Text(item.title).Style(s.Width(s.Fill), s.FontSize(15), s.FontWeight(s.Bold))
+				if page.kind == "resources" {
+					ui.Row().Style(s.Width(s.Fill), s.MinHeight(88), s.Padding(9, 12), s.Gap(11), s.Align(s.Center)).Children(func() {
+						renderImage(item, false)
+						ui.Column().Style(s.Grow(1), s.MinWidth(0), s.Gap(4)).Children(func() {
+							openItem(item, s.Width(s.Fill))
+							ui.Text(item.quantity).Style(s.FontSize(20), s.FontWeight(s.Bold))
 						})
-						if item.quantity != "" {
-							ui.Text(item.quantity).Style(s.FontSize(22), s.FontWeight(s.Bold))
-						}
+					})
+					return
+				}
+				equipmentCardHeader(page.kind, func() {
+					renderImage(item, false)
+					ui.Column().Style(s.Grow(1), s.MinWidth(0), s.Gap(4)).Children(func() {
+						openItem(item, s.Width(s.Fill))
 						if len(item.meta) != 0 {
 							meta := strings.Join(item.meta, " · ")
 							if page.kind == "arcs" && len(item.meta) > 1 {
@@ -447,40 +473,135 @@ func inventoryView(page inventoryPage, catalog locale.PresentationCatalog, root,
 							}
 							ui.Text(meta).Style(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
 						}
-						renderOwner(item)
+						ui.Row().Style(s.MinHeight(22), s.Align(s.Center)).Children(func() { renderOwner(item) })
+						if page.kind == "cartridges" && item.description != "" {
+							ui.Button(t["inventory_set_effects"]).Style(s.AlignSelf(s.Start), s.Padding(4, 8)).
+								OnClick(func() { selected.Set(&item) })
+						}
 					})
 				})
 				if page.kind == "arcs" {
 					if item.description != "" {
 						arcCardEffect(t["arc_effect"], func() {
-							ui.Text(item.description).Style(s.FontSize(12))
+							line, _, _ := strings.Cut(item.description, "\n")
+							ui.Text(strings.TrimSpace(line)).Style(s.FontSize(12), s.SingleLine(true))
+							ui.Button(t["inventory_arc_full_effect"]).Label(t["inventory_arc_full_effect"]+" · "+item.title).
+								Style(s.AlignSelf(s.Start), s.Padding(4, 8)).OnClick(func() { selected.Set(&item) })
 						})
 					}
 					return
 				}
 				ui.Column().Style(s.Width(s.Fill), s.Padding(12), s.Gap(8)).Children(func() {
-					mainLabel := t["main_attributes"]
 					if page.kind == "cartridges" {
-						mainLabel = t["main_attribute"]
+						for _, stat := range item.main {
+							ui.Row().Style(s.Width(s.Fill), s.Gap(8), s.Align(s.Center), s.Justify(s.SpaceBetween)).Children(func() {
+								ui.Text(statLabel(stat)).Style(s.TextColor(s.Palette.TextMuted))
+								ui.Text(statDisplay(printer, stat)).Style(s.FontSize(18), s.FontWeight(s.Bold))
+							})
+						}
+					} else {
+						equipmentStatGroup(catalog, printer, item.main, t["main_attributes"], false)
 					}
-					equipmentStatGroup(catalog, printer, item.main, mainLabel, false)
 					secondary := t["secondary_attributes"]
 					if item.subInactive {
 						secondary = t["secondary_attributes_inactive"]
 					}
 					equipmentStatGroup(catalog, printer, item.sub, secondary, item.subInactive)
-					if page.kind == "cartridges" && item.description != "" {
-						ui.Text(item.description).Style(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
-					}
 				})
 			})
 		}
-		{
+		ui.Dynamic(func() {
+			if compact.Get() {
+				if page.kind == "modules" {
+					moduleList := func(cells ...func()) {
+						for index, grow := range []float32{1.25, .48, .85, 1, 1.45} {
+							ui.Column().Style(s.Width(0), s.Grow(grow), s.MinWidth(0), s.Gap(3)).Children(cells[index])
+						}
+					}
+					ui.Row().Style(s.Width(s.Fill), s.Padding(7, 9), s.Gap(10), s.BorderStyle(s.Solid), s.BorderWidth(0, 0, 1, 0), s.BorderColor(s.Palette.Border)).Children(func() {
+						header := func(key string) func() {
+							return func() { ui.Text(t[key]).Style(s.FontSize(12), s.FontWeight(s.Bold), s.TextColor(s.Palette.TextMuted)) }
+						}
+						moduleList(header("shape"), header("level"), header("inventory_owner"), header("main_attributes"), header("secondary_attributes"))
+					})
+					ui.List(visible, func(item inventoryCard) string { return item.key }, func(item inventoryCard, _ ui.ListRow) {
+						stats := func(values []nte.Stat, muted bool) {
+							for _, stat := range values {
+								label := statLabel(stat)
+								value := statDisplay(printer, nte.Stat{Value: stat.Value, Percent: stat.Percent || displayPercent(stat.PropertyID)})
+								ui.Row().Style(s.Width(s.Fill), s.Gap(4), s.Align(s.Center)).Children(func() {
+									ui.Text(label).Tooltip(label).Style(s.Width(0), s.Grow(1), s.SingleLine(true), s.FontSize(12), s.TextColor(s.Palette.TextMuted))
+									color := s.Palette.Text
+									if muted {
+										color = s.Palette.TextMuted
+									}
+									ui.Text(value).Style(s.NoShrink(true), s.FontSize(12), s.FontWeight(s.Bold), s.TextColor(color))
+								})
+							}
+						}
+						ui.Row().Style(s.Width(s.Fill), s.Gap(10), s.Padding(8, 9), s.Align(s.Center), s.Background(s.Hex("#1e2735")),
+							s.BorderStyle(s.Solid), s.BorderWidth(0, 0, 1, 0), s.BorderColor(s.Palette.Border)).Children(func() {
+							moduleList(func() {
+								ui.Row().Style(s.Width(s.Fill), s.Gap(4), s.Align(s.Center)).Children(func() {
+									renderImage(item, true)
+									ui.Column().Style(s.Width(0), s.Grow(1), s.MinWidth(0)).Children(func() { openItem(item, s.Width(s.Fill)) })
+								})
+							}, func() {
+								ui.Text(printer.Sprintf("%d", item.level)).Tooltip(strings.Join(item.meta, " · ")).Style(s.FontWeight(s.Bold))
+								if item.locked {
+									ui.Text(t["locked"]).Style(s.FontSize(11), s.TextColor(s.Palette.TextMuted))
+								}
+							}, func() {
+								renderOwner(item)
+								if item.reservedBy != "" {
+									ui.Text(strings.ReplaceAll(t["reserved_by_character"], "{name}", item.reservedBy)).Style(s.FontSize(11), s.TextColor(s.Palette.TextMuted))
+								}
+							}, func() { stats(item.main, false) }, func() {
+								if item.subInactive && len(item.sub) > 0 {
+									ui.Text(t["inventory_inactive"]).Tooltip(t["secondary_attributes_inactive"]).Style(s.FontSize(11), s.TextColor(s.Palette.TextMuted))
+								}
+								stats(item.sub, item.subInactive)
+							})
+						})
+					}).EstimatedRowHeight(100).Style(s.Width(s.Fill), s.Grow(1), s.MinHeight(0))
+					return
+				}
+				ui.List(visible, func(item inventoryCard) string { return item.key }, func(item inventoryCard, _ ui.ListRow) {
+					ui.Row().Style(s.Width(s.Fill), s.Gap(9), s.Padding(7, 9), s.Wrap(true), s.Align(s.Center), s.Background(s.Palette.Surface),
+						s.BorderStyle(s.Solid), s.BorderWidth(0, 0, 1, 0), s.BorderColor(s.Palette.Border)).Children(func() {
+						renderImage(item, true)
+						ui.Column().Style(s.Width(0), s.Grow(1), s.MinWidth(160), s.Gap(3)).Children(func() {
+							openItem(item, s.AlignSelf(s.Start))
+							if len(item.meta) != 0 {
+								ui.Text(strings.Join(item.meta, " · ")).Style(s.FontSize(11), s.TextColor(s.Palette.TextMuted))
+							}
+							renderOwner(item)
+						})
+						if item.quantity != "" {
+							ui.Text(item.quantity).Style(s.FontSize(17), s.FontWeight(s.Bold))
+						}
+						if len(item.main) > 0 || len(item.sub) > 0 {
+							ui.Column().Style(s.Width(0), s.Grow(2), s.MinWidth(240), s.Gap(4)).Children(func() {
+								equipmentStatGroup(catalog, printer, item.main, "", false)
+								label := ""
+								if item.subInactive {
+									label = t["secondary_attributes_inactive"]
+								}
+								equipmentStatGroup(catalog, printer, item.sub, label, item.subInactive)
+							})
+						}
+					})
+				}).EstimatedRowHeight(82).Style(s.Width(s.Fill), s.Grow(1), s.MinHeight(0))
+				return
+			}
 			viewport := ui.Current().Size()
 			columns := ui.NewMemo(func() int {
 				width := viewport.Get().Width - 72
 				if page.insideDesktop && viewport.Get().Width >= 1024 {
 					width -= 240
+				}
+				if page.kind == "resources" {
+					return max(1, min(5, int((width+14)/270)))
 				}
 				return max(1, min(3, int((width+14)/354)))
 			})
@@ -495,12 +616,12 @@ func inventoryView(page inventoryPage, catalog locale.PresentationCatalog, root,
 			}, nil)
 			estimatedHeight := float32(315)
 			if page.kind == "resources" {
-				estimatedHeight = 120
+				estimatedHeight = 102
 			}
 			ui.List(rows, func(row []inventoryCard) string { return row[0].key }, func(row []inventoryCard, _ ui.ListRow) {
 				cardGridRow(columns.Peek(), len(row), func(i int) { renderCard(row[i]) }, s.Padding(0, 0, 14))
 			}).EstimatedRowHeight(estimatedHeight).Style(s.Width(s.Fill), s.Grow(1), s.MinHeight(0))
-		}
+		})
 		ui.DialogFor(zoom, func(item *inventoryCard, panel ui.Element) {
 			if picture := imageFor(item.asset); picture != nil {
 				panel.Label(item.title).Style(s.Width(430), s.Padding(12), s.Gap(7), s.Align(s.Center)).Children(func() {
@@ -532,7 +653,7 @@ func inventoryView(page inventoryPage, catalog locale.PresentationCatalog, root,
 							secondary = t["secondary_attributes_inactive"]
 						}
 						statsView(item.sub, secondary)
-						if page.kind == "cartridges" && item.description != "" {
+						if item.description != "" {
 							ui.Text(item.description).Style(s.MaxWidth(400))
 						}
 					})

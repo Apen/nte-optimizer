@@ -167,6 +167,7 @@ func (p prototype) desktopLanguage(page *ui.Signal[string], selected *ui.Signal[
 func charactersPage(catalog locale.PresentationCatalog, characters *ui.Signal[[]app.WorkspaceCharacter], selected *ui.Signal[int], actions characterPageActions) {
 	t := catalog.UI
 	query := ui.NewSignal("")
+	reordering := ui.NewSignal(false)
 	saveError := ui.NewSignal(false)
 	move := func(source, target int) {
 		ordered := reorderCharacters(characters.Peek(), source, target)
@@ -194,9 +195,14 @@ func charactersPage(catalog locale.PresentationCatalog, characters *ui.Signal[[]
 				ui.Row().Style(s.Width(s.Fill), s.Gap(12), s.Align(s.Center), s.Wrap(true)).Children(func() {
 					ui.Column().Style(s.Grow(1), s.MinWidth(240), s.Gap(3)).Children(func() {
 						ui.Text(t["character_order_title"]).Style(s.FontSize(18), s.FontWeight(s.Bold))
-						ui.Text(t["character_order_description"]).Style(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
 					})
 					ui.TextInput(query).Placeholder(t["search_character_placeholder"]).Label(t["search_character_placeholder"]).Style(s.Width(240))
+					ui.Button(func() string {
+						if reordering.Get() {
+							return t["finish_reordering"]
+						}
+						return t["reorder_characters"]
+					}).Style(s.Width(224), s.Height(34)).Checked(reordering).OnClick(func() { reordering.Set(!reordering.Peek()) })
 				})
 				ui.Show(saveError, func() { ui.Text(t["character_order_save_failed"]).Role(ui.RoleAlert) })
 				ui.Column().Style(s.Width(s.Fill)).Children(func() {
@@ -214,7 +220,7 @@ func charactersPage(catalog locale.PresentationCatalog, characters *ui.Signal[[]
 						return matches
 					}, nil)
 					ui.For(visible.Get, func(character app.WorkspaceCharacter) int { return character.CharacterID }, func(character app.WorkspaceCharacter) {
-						characterRow(catalog, character, characters, selected, actions, move)
+						characterRow(catalog, character, characters, selected, reordering, actions, move)
 					})
 					ui.Show(func() bool { return len(visible.Get()) == 0 }, func() {
 						ui.Text(func() string { return strings.ReplaceAll(t["no_character_match"], "{query}", query.Get()) }).Style(s.Padding(16), s.TextColor(s.Palette.TextMuted))
@@ -226,7 +232,7 @@ func charactersPage(catalog locale.PresentationCatalog, characters *ui.Signal[[]
 
 }
 
-func characterRow(catalog locale.PresentationCatalog, character app.WorkspaceCharacter, characters *ui.Signal[[]app.WorkspaceCharacter], selected *ui.Signal[int], actions characterPageActions, move func(int, int)) {
+func characterRow(catalog locale.PresentationCatalog, character app.WorkspaceCharacter, characters *ui.Signal[[]app.WorkspaceCharacter], selected *ui.Signal[int], reordering *ui.Signal[bool], actions characterPageActions, move func(int, int)) {
 	t := catalog.UI
 	id := character.CharacterID
 	position := ui.NewMemo(func() int {
@@ -293,8 +299,10 @@ func characterRow(catalog locale.PresentationCatalog, character app.WorkspaceCha
 				})
 			}
 		})
-		ui.Button("↑").Label(t["move_up"] + " · " + character.Name).Disabled(func() bool { return position.Get() <= 0 }).OnClick(func() { moveBy(-1) })
-		ui.Button("↓").Label(t["move_down"] + " · " + character.Name).Disabled(func() bool { return position.Get() >= len(characters.Get())-1 }).OnClick(func() { moveBy(1) })
+		ui.Show(reordering, func() {
+			ui.Button("↑").Label(t["move_up"] + " · " + character.Name).Disabled(func() bool { return position.Get() <= 0 }).OnClick(func() { moveBy(-1) })
+			ui.Button("↓").Label(t["move_down"] + " · " + character.Name).Disabled(func() bool { return position.Get() >= len(characters.Get())-1 }).OnClick(func() { moveBy(1) })
+		})
 		if actions.portrait != nil {
 			ui.Box().Drag(id).OnDragging(dragging.Set).Style(dragCursor).Children(func() { actions.portrait(character) })
 		}
@@ -311,32 +319,24 @@ func characterRow(catalog locale.PresentationCatalog, character app.WorkspaceCha
 				appendDetail := func(value string) ui.Element {
 					return ui.Text("· " + value).Style(style)
 				}
-				if len(character.RecordedAwakeningLevels) > 0 {
-					levels := make([]string, len(character.RecordedAwakeningLevels))
-					for i, level := range character.RecordedAwakeningLevels {
-						levels[i] = t["awakening_short"] + strconv.Itoa(level)
-					}
-					text := strings.Join(levels, ", ")
-					appendDetail(text).Tooltip(strings.ReplaceAll(t["recorded_awakening_levels"], "{levels}", text))
-				}
 				if arc := character.EquippedArc; arc != nil {
 					appendDetail(arc.Name + " " + strings.ReplaceAll(t["skill_level"], "{level}", strconv.Itoa(arc.Level)))
 				}
-				if levels := compactSkillLevels(character.Skills); levels != "" {
-					labels := []string{t["skill_basic_attack"], t["skill_ability"], t["skill_ultimate"], t["skill_qte"]}
-					appendDetail(levels).Tooltip(strings.Join(labels, " / "))
-				}
-				if passives := passiveLabels(catalog, character.PassiveReferences); len(passives) > 0 {
-					appendDetail("✓ " + strings.Join(passives, ", ")).Tooltip(t["active_passives"])
-				}
 			})
 		})
-		ui.Button(t["game_state"]).Label(t["game_state"] + " · " + character.Name).OnClick(func() { actions.state(id) })
+		actionSize := s.Of(s.Width(140), s.Height(36))
+		ui.Button(t["game_state"]).Label(t["game_state"] + " · " + character.Name).Style(actionSize).OnClick(func() { actions.state(id) })
 		buildLabel := t["create_build"]
 		if character.Build != nil {
 			buildLabel = t["view_build"]
 		}
-		ui.Button(buildLabel).Label(buildLabel + " · " + character.Name).OnClick(func() { actions.build(id) })
+		ui.Button(buildLabel).Label(buildLabel+" · "+character.Name).Style(actionSize, s.Dynamic(func() s.Attr {
+			if active() {
+				return s.Of(s.Background(s.Palette.Accent), s.TextColor(s.Palette.AccentText), s.BorderColor(s.Palette.Accent),
+					s.Hover(s.Background(s.Palette.AccentHover)), s.Pressed(s.Background(s.Palette.AccentPressed)))
+			}
+			return s.Of()
+		})).OnClick(func() { actions.build(id) })
 	})
 }
 

@@ -48,7 +48,7 @@ func buildProgress(progress *ui.Signal[optimizer.SearchProgress], text map[strin
 				label += " · " + strings.ReplaceAll(text["no_cuts_eta"], "{eta}", eta)
 			}
 			return label
-		}).Role(ui.RoleStatus)
+		})
 		ui.ProgressBar(func() float64 {
 			update := progress.Get()
 			if update.Finished {

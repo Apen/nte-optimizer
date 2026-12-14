@@ -61,6 +61,7 @@ func TestNativeWorkspaceScreenshots(t *testing.T) {
 		click(local.UI["nav_"+page])
 		if page == "builds" {
 			click(local.UI["configuration"])
+			click(local.UI["build_simulations"])
 			deadline := time.Now().Add(4 * time.Second)
 			for !tester.HasExactText(local.UI["arc_progression"]) && time.Now().Before(deadline) {
 				tester.Frame()

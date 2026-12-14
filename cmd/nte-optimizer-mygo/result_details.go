@@ -57,13 +57,39 @@ func (p prototype) resultStats(result app.OptimizationResult, printer *message.P
 		return
 	}
 	cols := []ui.TableColumn{
-		{Title: strings.ToUpper(t["statistic"]), MinWidth: 150},
-		{Title: strings.ToUpper(t["in_game"]), MinWidth: 130, Align: s.End},
-		{Title: strings.ToUpper(t["with_build"]), MinWidth: 130, Align: s.End},
-		{Title: strings.ToUpper(t["objective_label"]), MinWidth: 105, Align: s.End},
-		{Title: strings.ToUpper(t["result"]), MinWidth: 170, Align: s.End},
+		{Title: t["statistic"], MinWidth: 110, Frozen: true, RowHeader: true},
+		{Title: t["in_game"], MinWidth: 126, Align: s.End},
+		{Title: t["build"], MinWidth: 126, Align: s.End},
+		{Title: t["stat_delta_game"], MinWidth: 68, Align: s.End},
+		{Title: t["objective_label"], MinWidth: 82, Align: s.End},
+		{Title: t["stat_delta_goal"], MinWidth: 104, Align: s.End},
 	}
-	buildTable(result.Goals, func(row target.GoalProgress) string { return row.PropertyID }, cols, float32(min(len(result.Goals), 8)*56+36), func(goal target.GoalProgress, col int) {
+	showDelta := func(delta float64, percent bool, accessibilityKey string, reached bool) {
+		zero := statDisplay(printer, nte.Stat{Percent: percent})
+		equal := statDisplay(printer, nte.Stat{Value: math.Abs(delta), Percent: percent}) == zero
+		full := signedResultStat(printer, delta, percent)
+		shown := full
+		if equal {
+			shown = zero
+		}
+		if percent {
+			shown = strings.TrimSuffix(shown, " %") + " " + t["points_short"]
+		}
+		color := s.Palette.TextMuted
+		if accessibilityKey == "maximum_result" || delta < 0 && !equal {
+			color = s.Hex("#fca5a5")
+		} else if delta > 0 && !equal || reached {
+			color = s.Hex("#6ee7b7")
+		}
+		if reached {
+			shown += " ✓"
+			full += " ✓"
+		}
+		label := strings.ReplaceAll(t[accessibilityKey], "{value}", full)
+		ui.Text(shown).Label(label).Tooltip(label).Style(s.TextColor(color), s.FontWeight(s.Bold))
+	}
+	const rowHeight = 43
+	buildTable(result.Goals, func(row target.GoalProgress) string { return row.PropertyID }, cols, float32(min(len(result.Goals), 8)*rowHeight+36), func(goal target.GoalProgress, col int) {
 		current, hasCurrent := baseline[goal.PropertyID]
 		switch col {
 		case 0:
@@ -77,29 +103,27 @@ func (p prototype) resultStats(result app.OptimizationResult, printer *message.P
 		case 2:
 			withBuffs(goal, &result.Stats, buffed, true)
 		case 3:
-			ui.Text(statDisplay(printer, nte.Stat{Value: goal.Minimum, Percent: goal.Percent}))
+			if hasCurrent {
+				showDelta(goal.Current-current.Current, goal.Percent, "in_game_result", false)
+			} else {
+				ui.Text("—").Label(t["in_game_unavailable"]).Tooltip(t["in_game_unavailable"]).Style(s.TextColor(s.Palette.TextMuted))
+			}
 		case 4:
+			if goal.Maximum > 0 && goal.Current > goal.Maximum {
+				ui.Text(statDisplay(printer, nte.Stat{Value: goal.Maximum, Percent: goal.Percent})).Tooltip(t["max_strict"])
+				return
+			}
+			ui.Text(statDisplay(printer, nte.Stat{Value: goal.Minimum, Percent: goal.Percent}))
+		case 5:
 			delta, key := goal.Current-goal.Minimum, "objective_result"
 			reached := goal.Reached
 			if goal.Maximum > 0 && goal.Current > goal.Maximum {
 				reached = false
 				delta, key = goal.Current-goal.Maximum, "maximum_result"
 			}
-			value := signedResultStat(printer, delta, goal.Percent)
-			if reached {
-				value += " ✓"
-			}
-			ui.Column().Style(s.Gap(3), s.Align(s.End)).Children(func() {
-				if hasCurrent {
-					gameDelta := goal.Current - current.Current
-					comparisonBadge(strings.ReplaceAll(t["in_game_result"], "{value}", signedResultStat(printer, gameDelta, goal.Percent)), gameDelta >= 0)
-				} else {
-					ui.Text(t["in_game_unavailable"]).Style(s.Padding(2, 6), s.Radius(5), s.Background(s.Palette.SurfacePressed), s.TextColor(s.Palette.TextMuted))
-				}
-				comparisonBadge(strings.ReplaceAll(t[key], "{value}", value), reached)
-			})
+			showDelta(delta, goal.Percent, key, reached)
 		}
-	}, nil).RowHeight(56).Label(t["tab_stats"])
+	}, nil).RowHeight(rowHeight).Label(t["tab_stats"])
 }
 
 func comparisonBadge(label string, positive bool) {
@@ -138,7 +162,13 @@ func (p prototype) resultDamage(damage *app.DamageAnalysis, printer *message.Pri
 		ui.Text(strings.ReplaceAll(t["boss_badge"], "{level}", printer.Sprintf("%d", damage.Enemy.Level))).
 			Style(s.Padding(4, 9), s.Radius(12), s.Background(s.Hex("#3b2044")), s.TextColor(s.Hex("#f0abfc")), s.FontSize(11), s.FontWeight(s.Bold))
 	})
-	columns := []ui.TableColumn{{Title: t["action"], Width: 245, Frozen: true, RowHeader: true}, {Title: t["measure"], Width: 140}, {Title: t["current_average"], Width: 127, Align: s.End}, {Title: t["current_crit"], Width: 115, Align: s.End}, {Title: t["build_average"], Width: 127, Align: s.End}, {Title: t["build_crit"], Width: 115, Align: s.End}, {Title: t["average_gain"], Width: 116, Align: s.End}}
+	details := ui.NewSignal[*app.DamageGroup](nil)
+	columns := []ui.TableColumn{
+		{Title: t["action"], MinWidth: 140, Frozen: true, RowHeader: true},
+		{Title: t["current_average"], MinWidth: 112, Align: s.End},
+		{Title: t["build_average"], MinWidth: 112, Align: s.End},
+		{Title: t["average_gain"], MinWidth: 90, Align: s.End},
+	}
 	showDamage := func(value float64, boost *float64, required, critical bool) {
 		if !required && value == 0 {
 			ui.Text("—")
@@ -162,78 +192,109 @@ func (p prototype) resultDamage(damage *app.DamageAnalysis, printer *message.Pri
 			cell.Style(s.TextColor(s.Hex("#fde68a")), s.FontWeight(s.Bold))
 		}
 	}
-	buildTable(damage.Groups, func(group app.DamageGroup) string { return group.ID }, columns, float32(min(len(damage.Groups), 6)*68+36), func(group app.DamageGroup, col int) {
+	damageValues := func(group app.DamageGroup) (current, build, currentCritical, critical float64, buffed [4]*float64) {
 		periodic := group.Category == "dot" || group.Category == "reaction"
-		build, current, critical, currentCritical := group.BuildDamage, group.CurrentDamage, group.BuildCrit, group.CurrentCrit
+		build, current, critical, currentCritical = group.BuildDamage, group.CurrentDamage, group.BuildCrit, group.CurrentCrit
 		if periodic {
 			build, current, critical, currentCritical = group.BuildMaxTick, group.CurrentMaxTick, group.BuildMaxCritTick, group.CurrentMaxCritTick
 		}
-		var buffed [4]*float64
 		if value := group.Buffed; value != nil {
 			buffed = [4]*float64{&value.Current, &value.CurrentCrit, &value.Build, &value.BuildCrit}
 		}
+		return
+	}
+	buildTable(damage.Groups, func(group app.DamageGroup) string { return group.ID }, columns, float32(min(len(damage.Groups), 6)*62+36), func(group app.DamageGroup, col int) {
+		current, build, _, _, buffed := damageValues(group)
 		switch col {
 		case 0:
-			ui.Column().Style(s.Width(s.Fill), s.Gap(3)).Children(func() {
-				titleColor := s.Palette.Text
-				switch group.Category {
-				case "reaction":
-					titleColor = s.Hex("#fed7aa")
-				case "dot":
-					titleColor = s.Hex("#f0abfc")
-				}
-				ui.Text(group.Name).Tooltip(group.Description).Style(s.FontWeight(s.Bold), s.TextColor(titleColor))
-				category := firstLabel(group.ActionType, group.Category)
-				ui.Text(t[damageActionLabel(category)]).Style(s.FontSize(11), s.TextColor(s.Palette.TextMuted))
-				if group.Description != "" {
-					ui.Text(group.Description).Style(s.FontSize(11), s.TextColor(s.Palette.TextMuted))
-				}
+			label := strings.ReplaceAll(t["damage_action_details"], "{action}", group.Name)
+			ui.Button("").Label(label).Tooltip(label).Style(s.Width(s.Fill), s.Padding(4, 0), s.Background(s.Transparent), s.BorderColor(s.Transparent), s.Align(s.Start)).
+				OnClick(func() { details.Set(&group) }).Children(func() {
+				ui.Column().Style(s.Width(s.Fill), s.Gap(3)).Children(func() {
+					titleColor := s.Palette.Text
+					switch group.Category {
+					case "reaction":
+						titleColor = s.Hex("#fed7aa")
+					case "dot":
+						titleColor = s.Hex("#f0abfc")
+					}
+					ui.Row().Style(s.Width(s.Fill), s.Align(s.Center), s.Gap(5)).Children(func() {
+						ui.Text(group.Name).Style(s.Grow(1), s.MinWidth(0), s.FontWeight(s.Bold), s.TextColor(titleColor), s.SingleLine(true))
+						ui.Text("›").Style(s.TextColor(s.Palette.TextMuted))
+					})
+					category := firstLabel(group.ActionType, group.Category)
+					ui.Text(t[damageActionLabel(category)]).Style(s.FontSize(11), s.TextColor(s.Palette.TextMuted))
+				})
 			})
 		case 1:
-			ui.Column().Style(s.Gap(3)).Children(func() {
-				if periodic {
-					stacks := max(1, group.MaxStacks)
-					key := "stack_one"
-					if stacks > 1 {
-						key = "stack_many"
-					}
-					ui.Text(t["tick"] + " · " + printer.Sprintf("%d", stacks) + " " + t[key])
-					if group.ID == "scorch" {
-						ui.Text(t["crit_fixed"]+" · "+t["without_atk"]).Style(s.FontSize(11), s.TextColor(s.Palette.TextMuted))
-					}
-					return
-				}
-				ui.Text(t["full_action"])
-				key := "component_one"
-				if group.Instances > 1 {
-					key = "component_many"
-				}
-				ui.Text(printer.Sprintf("%d", group.Instances)+" "+t[key]).Style(s.FontSize(11), s.TextColor(s.Palette.TextMuted))
-			})
-		case 2:
 			showDamage(current, buffed[0], false, false)
-		case 3:
-			showDamage(currentCritical, buffed[1], false, true)
-		case 4:
+		case 2:
 			showDamage(build, buffed[2], true, false)
-		case 5:
-			showDamage(critical, buffed[3], true, true)
-		case 6:
+		case 3:
 			if current > 0 {
-				color := s.Hex("#6ee7b7")
-				if build < current {
+				gain := build/current - 1
+				color := s.Palette.TextMuted
+				if math.Round(gain*10000) < 0 {
 					color = s.Hex("#fca5a5")
+				} else if math.Round(gain*10000) > 0 {
+					color = s.Hex("#6ee7b7")
 				}
-				ui.Text(printer.Sprintf("%+.1f %%", 100*(build/current-1))).Style(s.TextColor(color), s.FontWeight(s.Bold))
+				ui.Text(rankingDamageGain(printer, gain)).Style(s.TextColor(color), s.FontWeight(s.Bold))
 			} else {
 				ui.Text("—")
 			}
 		}
-	}, nil).RowHeight(68).Label(t["tab_damage"])
-	if slices.ContainsFunc(damage.Groups, func(row app.DamageGroup) bool { return row.ID == "scorch" }) {
-		ui.Text(t["scorch_note"]).Style(s.TextColor(s.Palette.TextMuted))
-	}
-	ui.Text(t["enemy_note"]).Style(s.TextColor(s.Palette.TextMuted))
+	}, nil).RowHeight(62).Label(t["tab_damage"])
+	notes := sectionDisclosure(ui.NewSignal(false), t["damage_calculation_notes"], nil)
+	notes.Panel(func(panel ui.Element) {
+		panel.Style(s.Gap(6)).Children(func() {
+			ui.Text(t["damage_buffed_legend"])
+			if slices.ContainsFunc(damage.Groups, func(row app.DamageGroup) bool { return row.ID == "scorch" }) {
+				ui.Text(t["scorch_note"])
+			}
+			ui.Text(t["enemy_note"])
+		})
+	})
+	ui.DialogFor(details, func(group *app.DamageGroup, panel ui.Element) {
+		label := strings.ReplaceAll(t["damage_action_details"], "{action}", group.Name)
+		panel.Label(label).Style(s.Width(460), s.Padding(18), s.Gap(9)).Children(func() {
+			ui.Text(label).Style(s.FontSize(18), s.FontWeight(s.Bold))
+			if group.Description != "" {
+				ui.Text(group.Description)
+			}
+			if group.Category == "dot" || group.Category == "reaction" {
+				stacks := max(1, group.MaxStacks)
+				key := "stack_one"
+				if stacks > 1 {
+					key = "stack_many"
+				}
+				ui.Text(t["tick"] + " · " + printer.Sprintf("%d", stacks) + " " + t[key])
+				if group.ID == "scorch" {
+					ui.Text(t["crit_fixed"] + " · " + t["without_atk"])
+				}
+			} else {
+				key := "component_one"
+				if group.Instances > 1 {
+					key = "component_many"
+				}
+				ui.Text(t["full_action"] + " · " + printer.Sprintf("%d", group.Instances) + " " + t[key])
+			}
+			_, _, currentCritical, critical, buffed := damageValues(*group)
+			ui.Text(t["damage_critical_details"]).Style(s.FontWeight(s.Bold))
+			ui.Row().Style(s.Gap(22)).Children(func() {
+				ui.Column().Style(s.Gap(3)).Children(func() {
+					ui.Text(t["current_crit"])
+					showDamage(currentCritical, buffed[1], false, true)
+				})
+				ui.Column().Style(s.Gap(3)).Children(func() {
+					ui.Text(t["build_crit"])
+					showDamage(critical, buffed[3], true, true)
+				})
+			})
+			ui.Text(t["damage_buffed_legend"]).Style(s.TextColor(s.Palette.TextMuted))
+			ui.Button(t["mygo_close"]).OnClick(func() { details.Set(nil) })
+		})
+	})
 }
 
 func damageActionLabel(actionType string) string {

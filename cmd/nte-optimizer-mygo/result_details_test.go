@@ -176,7 +176,7 @@ func TestNativeDamageTableShowsFullActionsAndPeriodicTicks(t *testing.T) {
 		p.resultDamage(analysis, message.NewPrinter(language.English))
 	}, 1250, 620)
 	defer tester.Close()
-	for _, width := range []float32{1250, 1712} {
+	for _, width := range []float32{580, 900, 1180, 1712} {
 		tester.Resize(width, 620)
 		for range 3 {
 			tester.Frame()
@@ -185,9 +185,9 @@ func TestNativeDamageTableShowsFullActionsAndPeriodicTicks(t *testing.T) {
 		if !ok || gain.Offscreen || gain.Bounds.X+gain.Bounds.W < width-32 {
 			t.Fatalf("width %.0f: the gain column did not reach the right edge: %+v", width, gain)
 		}
-		build, ok := tester.AccessByRole(ui.RoleColumnHeader, catalog.UI["build_crit"])
+		build, ok := tester.AccessByRole(ui.RoleColumnHeader, catalog.UI["build_average"])
 		if !ok || build.Offscreen || build.Bounds.X >= gain.Bounds.X {
-			t.Fatalf("width %.0f: critical damage columns were clipped or out of order: %+v", width, build)
+			t.Fatalf("width %.0f: build damage column was clipped or out of order: %+v", width, build)
 		}
 	}
 	snapshotLayout(t, tester, "damage-table-wide.png")
@@ -196,42 +196,38 @@ func TestNativeDamageTableShowsFullActionsAndPeriodicTicks(t *testing.T) {
 		tester.Frame()
 	}
 	snapshotLayout(t, tester, "damage-table-compact.png")
-	before, ok := tester.AccessNamed("Burst action")
-	if !ok {
-		t.Fatal("missing action title at compact width")
-	}
-	tester.Scroll(ui.Point{X: 525, Y: 100}, 500, 0)
-	for range 12 {
-		tester.Frame()
-	}
-	gain, ok := tester.AccessNamed(catalog.UI["average_gain"])
-	if !ok || gain.Offscreen {
-		t.Fatalf("horizontal scrolling did not reach the gain column: %+v", gain)
-	}
-	after, ok := tester.AccessNamed("Burst action")
-	if !ok || after.Offscreen || before.Bounds.X != after.Bounds.X {
-		t.Fatalf("action title moved with the numeric columns: before %+v, after %+v", before, after)
-	}
-	snapshotLayout(t, tester, "damage-table-scrolled.png")
-	tester.Resize(1250, 620)
 	labels := catalog.UI
-	for _, label := range []string{
-		labels["skill_ultimate"], labels["damage_type_dot"], labels["full_action"], "3 " + labels["component_many"],
-		labels["tick"] + " · 3 " + labels["stack_many"], labels["crit_fixed"] + " · " + labels["without_atk"],
-		"60 (↑ 72)", "90 (↑ 108)", "180 (↓ 160)", "250,000 (↑ 999,999)", "+25.0 %", "+50.0 %", labels["scorch_note"], labels["enemy_note"],
-	} {
-		if !tester.HasExactText(label) {
-			t.Errorf("missing %q in %v", label, tester.Texts())
+	present := func(want ...string) {
+		t.Helper()
+		for _, label := range want {
+			if !tester.HasExactText(label) {
+				t.Errorf("missing %q in %v", label, tester.Texts())
+			}
 		}
 	}
+	click := func(label string) {
+		t.Helper()
+		if err := tester.Click(label); err != nil {
+			t.Fatal(err)
+		}
+	}
+	present(labels["skill_ultimate"], labels["damage_type_dot"], "60 (↑ 72)", "90 (↑ 108)", "+25%", "+50%")
+	burst := strings.ReplaceAll(labels["damage_action_details"], "{action}", "Burst action")
+	if err := tester.Focus(burst); err != nil {
+		t.Fatal(err)
+	}
+	tester.Key(0, ui.KeyEnter)
+	present(labels["full_action"]+" · 3 "+labels["component_many"], "250,000 (↑ 999,999)", "Complete burst description")
+	click(labels["mygo_close"])
+	click(strings.ReplaceAll(labels["damage_action_details"], "{action}", "Scorch ticks"))
+	present(labels["tick"]+" · 3 "+labels["stack_many"], labels["crit_fixed"]+" · "+labels["without_atk"], "180 (↓ 160)")
 	cell, ok := tester.AccessNamed("180 · " + labels["with_all_buffs"] + " 160")
 	if !ok || cell.Description != labels["with_all_buffs_help"] {
 		t.Fatalf("buffed critical hit lacked an accessible description: %+v", cell)
 	}
-	action, ok := tester.AccessNamed("Burst action")
-	if !ok || action.Description != "Complete burst description" {
-		t.Fatalf("action description was not available at the row title: %+v", action)
-	}
+	click(labels["mygo_close"])
+	click(labels["damage_calculation_notes"])
+	present(labels["scorch_note"], labels["enemy_note"])
 	for _, total := range []string{"900", "1,900"} {
 		if tester.HasExactText(total) {
 			t.Errorf("showed %q as the periodic tick", total)
@@ -267,6 +263,12 @@ func TestNativeStatsShowsSavedBuffValuesAndDistinguishesCaps(t *testing.T) {
 		p.resultStats(result, message.NewPrinter(language.English))
 	}, 900, 380)
 	defer tester.Close()
+	for _, key := range []string{"stat_delta_game", "stat_delta_goal"} {
+		column, ok := tester.AccessByRole(ui.RoleColumnHeader, catalog.UI[key])
+		if !ok || column.Offscreen || column.Bounds.X+column.Bounds.W > 900 {
+			t.Fatalf("comparison column %q was not visible: %+v", key, column)
+		}
+	}
 	for _, label := range []string{
 		"45.0 % (↑ 55.0 %)", "70.0 % (↑ 90.0 %)", "In game +25.0 %", "Maximum +10.0 %",
 		"130 (↑ 180)", "Objective +30 ✓", catalog.UI["in_game_unavailable"],
@@ -382,8 +384,8 @@ func TestNativeEquipmentLayoutAndCartridgeEffects(t *testing.T) {
 		t.Fatalf("the Arc effect was not below the header and inside its card: card=%v heading=%v label=%v effect=%v", arc.Bounds, heading, effectLabel, effect)
 	}
 	console, cartridge := get(labels["console_grid"]), get(labels["selected_cartridge"])
-	if console.X >= cartridge.X || console.Y != cartridge.Y {
-		t.Fatalf("wide equipment cards should be side by side: console %+v, cartridge %+v", console, cartridge)
+	if console.X >= arc.Bounds.X || console.Y >= cartridge.Y || cartridge.X < arc.Bounds.X {
+		t.Fatalf("wide equipment should keep the grid beside the Arc and cartridge: console %+v, Arc %+v, cartridge %+v", console, arc.Bounds, cartridge)
 	}
 	module := func(number string) ui.Rect {
 		name := strings.ReplaceAll(labels["module_label"], "{number}", number)

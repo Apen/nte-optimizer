@@ -69,6 +69,9 @@ func TestNativeLanguageKeepsCurrentPage(t *testing.T) {
 	}
 	tester.Resize(670, 650)
 	tester.Frame()
+	if err := tester.Click(en.UI["nav_account"]); err != nil {
+		t.Fatal(err)
+	}
 	selector, ok := tester.AccessByRole(ui.RolePopUpButton, en.UI["language"])
 	if !ok || selector.Offscreen {
 		t.Fatalf("the compact selector is unavailable: %+v", selector)

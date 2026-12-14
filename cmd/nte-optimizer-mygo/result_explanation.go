@@ -123,15 +123,16 @@ func objectiveFormula(entry optimizer.RankingContribution, printer *message.Prin
 	return printer.Sprintf("[1 + min(%.2f%%, 25%%) × 0.2] × %.2f × 10", (ratio-1)*100, entry.Importance)
 }
 
+func confirmedOptimal(result app.OptimizationResult) bool {
+	return result.Solution.Complete && (result.OptimizationMode == "exact-objective" || result.OptimizationMode == "exact-score")
+}
+
 func (p prototype) advancedDetails(result app.OptimizationResult, printer *message.Printer) {
 	t := p.catalog.UI
 	ui.Text(t["understand_result"]).Style(s.FontSize(20), s.FontWeight(s.Bold))
 	quality := "best_solution_found_detail"
-	if result.Solution.Complete {
-		switch result.OptimizationMode {
-		case "exact-objective", "exact-score":
-			quality = "best_solution_confirmed_detail"
-		}
+	if confirmedOptimal(result) {
+		quality = "best_solution_confirmed_detail"
 	}
 	protection := strconv.Itoa(result.ExcludedEquipped)
 	if result.IncludeEquipped {

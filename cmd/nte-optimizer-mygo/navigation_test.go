@@ -153,23 +153,23 @@ func TestDesktopNavigationAndConfigurationAtBothWidths(t *testing.T) {
 		}
 	}
 	present(labels["build_planner"])
-	present("3 available")
+	present("3")
 	present("Zankou")
 	snapshotLayout(t, tester, "characters-wide.png")
 	click(labels["nav_builds"])
 	present(labels["configuration"])
 	present("Lacrimosa — Diabolos")
 	click(labels["configuration"])
-	if _, ok := tester.Find(labels["search_method"]); ok {
-		t.Fatal("closed configuration still exposes the method selector")
+	if _, ok := tester.Find(labels["search_method"]); !ok {
+		t.Fatal("closing configuration hid the quick search controls")
 	}
 	click(labels["configuration"])
 	present(labels["find_best_build"])
 	snapshotLayout(t, tester, "configuration-wide.png")
 
 	tester.Resize(900, 600)
-	if tester.HasExactText("3 available") {
-		t.Fatal("sidebar did not switch to compact navigation")
+	if _, ok := tester.AccessByRole(ui.RoleButton, labels["nav_modules"]); ok {
+		t.Fatal("compact navigation exposed all inventory links")
 	}
 	present(labels["configuration"])
 	if _, ok := tester.AccessByRole(ui.RoleNavigation, labels["build_planner"]); !ok {
@@ -177,7 +177,7 @@ func TestDesktopNavigationAndConfigurationAtBothWidths(t *testing.T) {
 	}
 	assertCurrentPage := func(key string) {
 		t.Helper()
-		for _, route := range []string{"characters", "builds", "account_buffs", "cartridges", "modules", "arcs", "resources", "import"} {
+		for _, route := range []string{"characters", "builds"} {
 			item, ok := tester.AccessByRole(ui.RoleButton, labels["nav_"+route])
 			if !ok || (item.Current == ui.CurrentPage) != (route == key) || item.Offscreen {
 				t.Fatalf("incorrect navigation state for %s on %s: %+v", route, key, item)
@@ -186,10 +186,11 @@ func TestDesktopNavigationAndConfigurationAtBothWidths(t *testing.T) {
 	}
 	assertCurrentPage("builds")
 	snapshotLayout(t, tester, "configuration-compact.png")
+	click(labels["nav_inventory"])
 	click(labels["nav_modules"])
-	assertCurrentPage("modules")
 	present(labels["count_modules"])
 	snapshotLayout(t, tester, "modules-compact.png")
+	click(labels["nav_account"])
 	click(labels["nav_import"])
 	present(labels["scan_title"])
 	click(labels["nav_characters"])
@@ -347,7 +348,7 @@ func TestNativeNavigationIconsParse(t *testing.T) {
 	}
 }
 
-func TestNativeNarrowNavigationShowsEveryDestinationInTwoColumns(t *testing.T) {
+func TestNativeNarrowNavigationGroupsDestinations(t *testing.T) {
 	data := filepath.Join("..", "..", "data")
 	catalog, err := locale.LoadPresentation(data, "fr")
 	if err != nil {
@@ -369,14 +370,22 @@ func TestNativeNarrowNavigationShowsEveryDestinationInTwoColumns(t *testing.T) {
 		}
 		return item.Bounds
 	}
-	if a, b, c := navBounds("characters"), navBounds("builds"), navBounds("account_buffs"); a.Y != b.Y || c.Y <= b.Y {
-		t.Fatalf("expected two destinations in the first row: %v %v %v", a, b, c)
+	if a, b, c := navBounds("characters"), navBounds("builds"), navBounds("account"); a.Y != b.Y || c.Y >= b.Y+b.H {
+		t.Fatalf("expected the primary destinations and groups in one row: %v %v %v", a, b, c)
 	}
-	destinations := []struct{ key, route string }{
-		{"characters", "characters"}, {"builds", "builds"}, {"account_buffs", "account-buffs"}, {"cartridges", "cartridges"},
-		{"modules", "modules"}, {"arcs", "arcs"}, {"resources", "resources"}, {"import", "import"},
+	destinations := []struct{ key, route, group string }{
+		{"characters", "characters", ""}, {"builds", "builds", ""}, {"account_buffs", "account-buffs", "account"},
+		{"cartridges", "cartridges", "inventory"}, {"modules", "modules", "inventory"}, {"arcs", "arcs", "inventory"},
+		{"resources", "resources", "inventory"}, {"import", "import", "account"},
 	}
 	for _, destination := range destinations {
+		if destination.group != "" {
+			groupLabel := labels["nav_"+destination.group]
+			if err := tester.Focus(groupLabel); err != nil {
+				t.Fatal(err)
+			}
+			tester.Key(0, ui.KeyEnter)
+		}
 		navBounds(destination.key)
 		label := labels["nav_"+destination.key]
 		if err := tester.Focus(label); err != nil {
@@ -384,7 +393,7 @@ func TestNativeNarrowNavigationShowsEveryDestinationInTwoColumns(t *testing.T) {
 		}
 		tester.Key(0, ui.KeyEnter)
 		item, ok := tester.AccessByRole(ui.RoleButton, label)
-		if page.Peek() != destination.route || !ok || item.Current != ui.CurrentPage {
+		if page.Peek() != destination.route || destination.group == "" && (!ok || item.Current != ui.CurrentPage) || destination.group != "" && ok {
 			t.Fatalf("keyboard did not select %q: current %q, item %+v", destination.route, page.Peek(), item)
 		}
 	}

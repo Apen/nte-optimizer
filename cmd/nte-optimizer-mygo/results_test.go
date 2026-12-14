@@ -113,6 +113,7 @@ func TestNativeResultSelectsAndSavesTheDisplayedAlternative(t *testing.T) {
 	if !tester.HasExactText("First scanned owner") {
 		t.Fatal("missing primary cartridge owner")
 	}
+	click(labels["compare_builds"])
 	click("#02")
 	checkEquipmentCount("2")
 	if !tester.HasExactText("Second scanned owner") || tester.HasExactText("First scanned owner") {
@@ -377,6 +378,9 @@ func TestNativeResultRankingLimitsDisplayAndSelectsTheLastVisibleBuild(t *testin
 	}, 1100, 900)
 	defer tester.Close()
 	labels := catalog.UI
+	if err := tester.Click(labels["compare_builds"]); err != nil {
+		t.Fatal(err)
+	}
 	for range 4 {
 		tester.Scroll(ui.Point{X: 400, Y: 200}, 0, 4500)
 		for range 10 {

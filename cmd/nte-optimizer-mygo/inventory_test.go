@@ -62,6 +62,9 @@ func TestNativeModuleInventoryCombinesFiltersAndOpensDetails(t *testing.T) {
 	tester.Key(0, ui.KeyEscape)
 	assert("Critical Module", "Plain Module")
 	snapshotLayout(t, tester, "inventory-filters.png")
+	click(labels["inventory_view_list"])
+	assert("Critical Module", "Plain Module", "Other Module")
+	click(labels["inventory_view_cards"])
 	search := strings.ReplaceAll(labels["search_collection"], "{title}", strings.ToLower(page.title))
 	click(search)
 	tester.Type("PLAIN")
@@ -199,13 +202,15 @@ func TestNativeArcInventoryPrefersLocalizedUpgradeEffect(t *testing.T) {
 		t.Fatal(err)
 	}
 	tester.Type("compatible character")
-	if !tester.HasExactText(catalog.UI["arc_effect"]) || !tester.HasExactText(expected) {
+	preview, _, _ := strings.Cut(expected, "\n")
+	if !tester.HasExactText(catalog.UI["arc_effect"]) || !tester.HasExactText(preview) || tester.HasExactText(expected) {
 		t.Fatalf("Arc card did not display its effect: %v", tester.Texts())
 	}
 	snapshotLayout(t, tester, "arc-inventory-card.png")
-	if err := tester.Click("Test Arc"); err != nil {
+	if err := tester.Focus(catalog.UI["inventory_arc_full_effect"] + " · Test Arc"); err != nil {
 		t.Fatal(err)
 	}
+	tester.Key(0, ui.KeyEnter)
 	if !tester.HasExactText(expected) || !tester.HasExactText("Scanned owner") || tester.HasExactText("Raw scan text") {
 		t.Fatalf("Arc details omitted the localized effect or owner: %v", tester.Texts())
 	}
@@ -224,10 +229,10 @@ func TestNativeCartridgeInventoryShowsBothSetTiers(t *testing.T) {
 	tester := ui.NewTester(func() { inventoryView(page, catalog, "", "en") }, 900, 600)
 	defer tester.Close()
 	tiers := strings.Join([]string{"Two-piece effect.", "Four-piece effect."}, string(rune(10)))
-	if !tester.HasExactText(tiers) || !tester.HasExactText("Scanned owner") {
-		t.Fatalf("cartridge card omitted owner or set effects: %v", tester.Texts())
+	if tester.HasExactText(tiers) || !tester.HasExactText("Scanned owner") {
+		t.Fatalf("cartridge card did not keep effects behind its details: %v", tester.Texts())
 	}
-	if err := tester.Click("Test set"); err != nil {
+	if err := tester.Click(catalog.UI["inventory_set_effects"]); err != nil {
 		t.Fatal(err)
 	}
 	if _, ok := tester.AccessByRole(ui.RoleDialog, "Test set"); !ok || !tester.HasExactText(tiers) {
@@ -418,7 +423,7 @@ func TestNativeInventoryStatFiltersSupportMultipleRemovableValuesAtNarrowWidth(t
 	}
 }
 
-func TestNativeArcRowsExpandForWrappedEffects(t *testing.T) {
+func TestNativeArcRowsKeepLongEffectsInDetails(t *testing.T) {
 	catalog, err := locale.LoadPresentation(filepath.Join("..", "..", "data"), "en")
 	if err != nil {
 		t.Fatal(err)
@@ -437,12 +442,18 @@ func TestNativeArcRowsExpandForWrappedEffects(t *testing.T) {
 		tester.Frame()
 		effect, ok := tester.Find(description)
 		next, nextOK := tester.Find(following)
-		if !ok || !nextOK || effect.H < 100 || next.Y < effect.Y+effect.H {
+		if !ok || !nextOK || effect.H > 25 || next.Y < effect.Y+effect.H {
 			t.Fatalf("width %d: effect bounds %+v overlap next row %+v", width, effect, next)
 		}
 	}
 	assertRows(900, "Third Arc")
 	assertRows(570, "Second Arc")
+	if err := tester.Click("First Arc"); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := tester.AccessByRole(ui.RoleDialog, "First Arc"); !ok || !tester.HasExactText(description) {
+		t.Fatal("full Arc effect was not available in details")
+	}
 }
 
 func TestNativeWideModuleInventoryKeepsThreeColumns(t *testing.T) {
@@ -456,6 +467,12 @@ func TestNativeWideModuleInventoryKeepsThreeColumns(t *testing.T) {
 	}
 	tester := ui.NewTester(func() { inventoryView(page, catalog, "", "en") }, 1900, 900)
 	defer tester.Close()
+	if !tester.HasExactText(catalog.UI["inventory_owner"]) {
+		t.Fatal("the module inventory did not open with compact column headings")
+	}
+	if err := tester.Click(catalog.UI["inventory_view_cards"]); err != nil {
+		t.Fatal(err)
+	}
 	card := func(title string) ui.Rect {
 		t.Helper()
 		value, ok := tester.AccessByRole(ui.RoleGroup, title)

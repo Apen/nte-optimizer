@@ -163,13 +163,14 @@ func (p prototype) results(value outcome, printer *message.Printer, actions buil
 	tab := ui.NewSignal(0)
 	saveStatus := ui.NewSignal("")
 	detail := ui.NewSignal(0)
-	if value.elapsed > 0 {
-		ui.Text(strings.NewReplacer("{total}", printer.Sprintf("%.1f", float64(value.elapsed)/float64(time.Millisecond)), "{search}", printer.Sprintf("%d", value.result.PhaseMS["search"])).Replace(t["mygo_timing"]))
-	}
 	if len(builds) > 1 {
-		ui.Column().Style(s.Width(s.Fill), s.Padding(15), s.Gap(12), s.Radius(10), s.Background(s.Hex("#1e2430")), s.BorderStyle(s.Solid), s.BorderWidth(1), s.BorderColor(s.Palette.Border)).Children(func() {
-			ui.Text(strings.ToUpper(t["results_section"])).Style(s.FontSize(11), s.FontWeight(s.Bold), s.TextColor(s.Palette.TextMuted))
-			p.rankingTable(builds[:min(100, len(builds))], actions.rankingStats, selected, printer)
+		comparison := sectionDisclosure(ui.NewSignal(false), t["compare_builds"], func() string {
+			return printer.Sprintf("%d", min(100, len(builds)))
+		})
+		comparison.Panel(func(panel ui.Element) {
+			panel.Style(s.Width(s.Fill), s.Gap(7)).Children(func() {
+				p.rankingTable(builds[:min(100, len(builds))], actions.rankingStats, selected, printer)
+			})
 		})
 	}
 	ui.Dynamic(func() {
@@ -177,38 +178,81 @@ func (p prototype) results(value outcome, printer *message.Printer, actions buil
 		if index < 0 || index >= len(builds) {
 			return
 		}
-		result := builds[index].result
+		row := builds[index]
+		result := row.result
 		name := t["build"]
 		if result.Character != nil {
 			name = result.Character.Name
 		}
+		save := func() {
+			key := "save_local_build_success"
+			if err := actions.save(result); err != nil {
+				log.Print(err)
+				key = "save_local_build_error"
+			} else if actions.refreshCharacters != nil {
+				if updated, err := actions.refreshCharacters(); err == nil {
+					roster.Set(updated)
+				} else {
+					log.Print(err)
+				}
+			}
+			saveStatus.Set(strings.ReplaceAll(t[key], "{number}", strconv.Itoa(index+1)))
+		}
 		ui.Column().Style(s.Width(s.Fill), s.Gap(12)).Children(func() {
 			ui.Row().Style(s.Width(s.Fill), s.Gap(12), s.Align(s.Center), s.Wrap(true), s.Padding(14), s.Radius(10), s.Background(s.Hex("#202632")), s.BorderStyle(s.Solid), s.BorderWidth(1), s.BorderColor(s.Palette.Border)).Children(func() {
-				ui.Row().Style(s.Grow(1), s.MinWidth(210), s.Gap(10), s.Align(s.Center)).Children(func() {
+				ui.Row().Style(s.Width(0), s.Grow(1), s.MinWidth(225), s.Gap(10), s.Align(s.Center)).Children(func() {
 					if result.Character != nil {
 						p.gameImage(assetFile("characters", strconv.Itoa(result.Character.CharacterID)), name, 48, 48, false)
 					}
 					ui.Column().Style(s.Grow(1), s.MinWidth(0), s.Gap(3)).Children(func() {
 						ui.Text(strings.ReplaceAll(t["selected_build_rank"], "{number}", printer.Sprintf("%02d", index+1))).
-							Style(s.FontSize(11), s.TextColor(s.Palette.TextMuted))
-						ui.Text(name).Style(s.FontSize(16), s.FontWeight(s.Bold))
-						if actions.profileName != "" {
-							ui.Text(actions.profileName).Style(s.TextColor(s.Palette.TextMuted))
-						}
+							Role(ui.RoleHeading).Level(2).Style(s.FontSize(17), s.FontWeight(s.Bold))
+						profile := firstLabel(actions.profileName, name)
+						ui.Text(profile).Tooltip(profile).Style(s.SingleLine(true), s.TextColor(s.Palette.TextMuted))
+						ui.Text(characterBuildProgression(result, t)).Style(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
 					})
 				})
-				ui.Column().Style(s.Gap(2), s.NoShrink(true)).Children(func() {
-					ui.Text(t["ranking"]).Style(s.FontSize(11), s.TextAlign(s.End), s.TextColor(s.Palette.TextMuted))
-					ui.Text(printer.Sprintf("%.2f", buildScore(result))).Style(s.FontSize(19), s.TextAlign(s.End), s.FontWeight(s.Bold))
+				ui.Row().Style(s.Gap(15), s.Align(s.Center)).Children(func() {
+					scoreLabel := t["why_score"]
+					score := printer.Sprintf("%.2f", buildScore(result))
+					ui.Button("").Label(scoreLabel).Description(t["objective_score"]+" · "+score).Tooltip(scoreLabel).OnClick(func() { detail.Set(1) }).
+						Style(s.Padding(5, 8), s.Background(s.Transparent), s.BorderColor(s.Transparent)).Children(func() {
+						ui.Column().Style(s.Gap(2)).Children(func() {
+							ui.Row().Style(s.Gap(4)).Children(func() {
+								ui.Text(t["objective_score"]).Style(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
+								ui.Text("ⓘ").Style(s.FontSize(11), s.TextColor(s.Palette.TextMuted))
+							})
+							ui.Text(score).Style(s.FontSize(24), s.FontWeight(s.Bold))
+						})
+					})
+					ui.Column().Style(s.Gap(2)).Children(func() {
+						ui.Text(t["average_damage_gain"]).Tooltip(t["average_damage_gain_detail"]).Style(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
+						gain, color := "—", s.Palette.TextMuted
+						if row.hasGain {
+							gain = rankingDamageGain(printer, row.gain)
+							if math.Round(row.gain*10000) > 0 {
+								color = s.Hex("#6ee7b7")
+							} else if math.Round(row.gain*10000) < 0 {
+								color = s.Hex("#fca5a5")
+							}
+						}
+						ui.Text(gain).Style(s.FontSize(24), s.FontWeight(s.Bold), s.TextColor(color))
+					})
 				})
-				ui.Button(t["why_score"]).OnClick(func() { detail.Set(1) })
-				ui.Button(t["understand_result"]).OnClick(func() { detail.Set(2) })
-				if actions.report != nil && len(actions.report.Entries) > 0 {
-					optimizationLogButton(*actions.report, t, p.lang)
-				}
+				ui.Row().Style(s.Gap(12), s.Align(s.Center), s.NoShrink(true)).Children(func() {
+					if !confirmedOptimal(result) {
+						ui.Text(t["search_approximate_short"]).Tooltip(t["optimality_unconfirmed"]).
+							Style(s.FontSize(12), s.FontWeight(s.Bold), s.TextColor(s.Hex("#fde68a")))
+					}
+					label := strings.ReplaceAll(t["save_local_build"], "{number}", strconv.Itoa(index+1))
+					ui.PrimaryButton(label).Tooltip(t["save_local_build_description"]).Style(s.Width(200), s.Height(38)).
+						Disabled(result.Character == nil || actions.save == nil).OnClick(save)
+				})
 			})
-			ui.Column().Style(s.Width(s.Fill), s.Gap(12), s.Padding(15), s.Radius(10), s.Background(s.Hex("#1e2430")), s.BorderStyle(s.Solid), s.BorderWidth(1), s.BorderColor(s.Palette.Border)).Children(func() {
-				ui.Text(strings.ToUpper(t["build_section"])).Style(s.FontSize(11), s.FontWeight(s.Bold), s.TextColor(s.Palette.TextMuted))
+			ui.Show(func() bool { return saveStatus.Get() != "" }, func() {
+				ui.Text(saveStatus).Role(ui.RoleStatus)
+			})
+			ui.Column().Style(s.Width(s.Fill), s.Gap(12)).Children(func() {
 				tabs := ui.Tabs(tab, t["tab_stats"], t["tab_damage"], t["tab_buffs"], t["tab_rotation"], t["tab_equipment"])
 				tabs.Label(t["build_details"])
 				equipmentCount := len(result.Modules)
@@ -238,22 +282,16 @@ func (p prototype) results(value outcome, printer *message.Printer, actions buil
 						p.resultEquipment(result, current, printer)
 					}
 				})
-				ui.Text(t["save_local_build_description"]).Style(s.TextColor(s.Palette.TextMuted))
-				ui.Text(saveStatus).Role(ui.RoleStatus)
-				label := strings.ReplaceAll(t["save_local_build"], "{number}", strconv.Itoa(index+1))
-				ui.PrimaryButton(label).Style(s.AlignSelf(s.End), s.Padding(9, 15)).Disabled(result.Character == nil || actions.save == nil).OnClick(func() {
-					key := "save_local_build_success"
-					if err := actions.save(result); err != nil {
-						log.Print(err)
-						key = "save_local_build_error"
-					} else if actions.refreshCharacters != nil {
-						if updated, err := actions.refreshCharacters(); err == nil {
-							roster.Set(updated)
-						} else {
-							log.Print(err)
-						}
+				ui.Row().Style(s.Width(s.Fill), s.Gap(8), s.Align(s.Center), s.Wrap(true)).Children(func() {
+					ui.Button(t["understand_result"]).OnClick(func() { detail.Set(2) })
+					if actions.report != nil && len(actions.report.Entries) > 0 {
+						optimizationLogButton(*actions.report, t, p.lang)
 					}
-					saveStatus.Set(strings.ReplaceAll(t[key], "{number}", strconv.Itoa(index+1)))
+					if value.elapsed > 0 {
+						label := strings.NewReplacer("{total}", printer.Sprintf("%.1f", float64(value.elapsed)/float64(time.Millisecond)),
+							"{search}", printer.Sprintf("%d", value.result.PhaseMS["search"])).Replace(t["mygo_timing"])
+						ui.Text(label).Style(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
+					}
 				})
 			})
 			open := ui.NewSignal(false)

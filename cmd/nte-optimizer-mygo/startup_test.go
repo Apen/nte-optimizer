@@ -148,6 +148,9 @@ func checkCopiedWorkspace(t *testing.T, files map[string]string) {
 		p.desktopLanguage(ui.NewSignal("characters"), ui.NewSignal(0), ui.NewSignal(0), newImportModel(app.AccountImportSummary{}), func(string) {})
 	}, 1180, 1300)
 	defer tester.Close()
+	if err := tester.Click(catalog.UI["reorder_characters"]); err != nil {
+		t.Fatal(err)
+	}
 	if err := tester.Click(catalog.UI["move_up"] + " · Lacrimosa"); err != nil {
 		t.Fatalf("%v: %v", err, tester.Texts())
 	}
@@ -163,6 +166,7 @@ func checkCopiedWorkspace(t *testing.T, files map[string]string) {
 		t.Fatalf("the copied build did not reopen: %v", tester.Texts())
 	}
 	click(labels["configuration"])
+	click(labels["build_stat_preferences"])
 	targetLabel := labels["objective_label"] + " " + catalog.Stats["CritBase"]
 	field, ok := tester.AccessByRole(ui.RoleTextField, targetLabel)
 	targetValue, valueErr := strconv.ParseFloat(field.Value, 64)

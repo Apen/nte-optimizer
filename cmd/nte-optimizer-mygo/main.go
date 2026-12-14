@@ -138,6 +138,11 @@ func demoWorkspace(inventory string) (string, func(), error) {
 	return root, cleanup, nil
 }
 
+func consolePieceColor(number int) string {
+	colors := [...]string{"#be3247", "#087b94", "#097b5c", "#7450c4", "#9c5809", "#305fc2", "#a63ba2"}
+	return colors[(number-1)%len(colors)]
+}
+
 func (p prototype) console(grid optimizer.GridDefinition, solution optimizer.Solution, modules []app.OptimizationModule, reservations map[string]string, printer *message.Printer) {
 	cells := make(map[optimizer.Point]int, len(grid.Playable))
 	for _, point := range grid.Playable {
@@ -148,7 +153,6 @@ func (p prototype) console(grid optimizer.GridDefinition, solution optimizer.Sol
 			cells[point] = i + 1
 		}
 	}
-	colors := []string{"#fb2c36", "#00b8db", "#00bc7d", "#8e51ff", "#fe9a00", "#2b7fff", "#e12afb"}
 	pinned := ui.NewSignal(0)
 	hovered := ui.NewSignal(0)
 	focused := ui.NewSignal(0)
@@ -174,7 +178,7 @@ func (p prototype) console(grid optimizer.GridDefinition, solution optimizer.Sol
 					ui.Box().Style(size, s.Background(s.Palette.Border))
 					continue
 				}
-				color := s.Hex(colors[(number-1)%len(colors)])
+				color := s.Hex(consolePieceColor(number))
 				label := strings.ReplaceAll(p.catalog.UI["module_label"], "{number}", strconv.Itoa(number))
 				ui.Button(strconv.Itoa(number)).Label(label).Style(size, s.TextColor(s.Hex("#ffffff")), s.FontWeight(s.Bold), s.Background(color), s.Dynamic(func() s.Attr {
 					if active.Get() == number {

@@ -76,8 +76,8 @@ func accountBuffSections(page app.AccountBuffPage, catalog locale.PresentationCa
 		bonds = append(bonds, bonusCard{name: character.Name, source: source, stats: character.BondStats})
 	}
 	printer := message.NewPrinter(language.Make(lang))
-	section := func(title, empty string, cards []bonusCard) {
-		ui.Column().Role(ui.RoleRegion).Label(title).Style(s.Gap(8)).Children(func() {
+	section := func(title, empty string, cards []bonusCard, cardWidth float32) {
+		ui.Column().Role(ui.RoleRegion).Label(title).Style(s.Width(s.Fill), s.Gap(8)).Children(func() {
 			ui.Text(title).Role(ui.RoleHeading).Level(2).Style(s.FontSize(18), s.FontWeight(s.Bold))
 			if len(cards) == 0 {
 				ui.Text(empty).Style(s.TextColor(s.Palette.TextMuted))
@@ -85,7 +85,7 @@ func accountBuffSections(page app.AccountBuffPage, catalog locale.PresentationCa
 			}
 			ui.Row().Style(s.Width(s.Fill), s.MaxWidth(1040), s.Gap(10), s.Wrap(true)).Children(func() {
 				for _, card := range cards {
-					ui.Column().Style(s.Width(285), s.NoShrink(true), s.Padding(14), s.Gap(7), s.Radius(8), s.Background(s.Hex("#202632")), s.BorderStyle(s.Solid), s.BorderWidth(1), s.BorderColor(s.Palette.Border)).Children(func() {
+					ui.Column().Style(s.Width(cardWidth), s.NoShrink(true), s.Padding(14), s.Gap(7), s.Radius(8), s.Background(s.Hex("#202632")), s.BorderStyle(s.Solid), s.BorderWidth(1), s.BorderColor(s.Palette.Border)).Children(func() {
 						if card.name != "" {
 							ui.Text(card.name).Role(ui.RoleHeading).Level(3).Style(s.FontWeight(s.Bold))
 						}
@@ -103,9 +103,28 @@ func accountBuffSections(page app.AccountBuffPage, catalog locale.PresentationCa
 			})
 		})
 	}
-	section(t["account_furniture"], t["buff_no_furniture"], furniture)
-	section(t["account_puka_training"], t["buff_puka_rank_missing"], training)
-	section(t["account_bond"], t["buff_no_bond"], bonds)
+	viewport := ui.Current().Size()
+	wide := ui.NewMemo(func() bool { return viewport.Get().Width >= 1180 })
+	ui.Box().Style(s.Width(s.Fill), s.Gap(16), s.Align(s.Start), s.Dynamic(func() s.Attr {
+		if wide.Get() {
+			return s.Direction(s.Horizontal)
+		}
+		return s.Direction(s.Vertical)
+	})).Children(func() {
+		ui.Column().Style(s.Dynamic(func() s.Attr {
+			if wide.Get() {
+				return s.Of(s.Width(0), s.Grow(1))
+			}
+			return s.Width(s.Fill)
+		})).Children(func() { section(t["account_furniture"], t["buff_no_furniture"], furniture, 240) })
+		ui.Column().Style(s.Dynamic(func() s.Attr {
+			if wide.Get() {
+				return s.Of(s.Width(285), s.NoShrink(true))
+			}
+			return s.Width(s.Fill)
+		})).Children(func() { section(t["account_puka_training"], t["buff_puka_rank_missing"], training, 285) })
+	})
+	section(t["account_bond"], t["buff_no_bond"], bonds, 285)
 }
 
 func statDisplay(printer *message.Printer, stat nte.Stat) string {

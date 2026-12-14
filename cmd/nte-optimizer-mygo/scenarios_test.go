@@ -251,6 +251,7 @@ func TestNativeArcPreviewUsesTheCopyAvailableAtCharacterPriority(t *testing.T) {
 	}
 	options := buildArcOptions(1036, nil, equipment.Arcs, nil, p.catalog)
 	click(options[0].label)
+	click(labels["build_simulations"])
 	waitFor := labels["arc_progression"] + " · " + labels["simulate_progression"]
 	deadline := time.Now().Add(3 * time.Second)
 	for time.Now().Before(deadline) {
