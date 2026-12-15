@@ -28,17 +28,28 @@ func TestAccountBuffsShowsOnlyObservedAndActiveBonuses(t *testing.T) {
 			{Name: "Active bond", BondBonusActive: true, BondLevel: &level, BondStats: stats},
 			{Name: "Inactive bond", BondLevel: &level, BondStats: stats},
 		},
-		PukaTraining: &app.PukaTrainingBuff{Rank: 0, Stats: []nte.Stat{{PropertyID: "AtkAdd", Value: 87}}},
+		PukaTraining: &app.PukaTrainingBuff{Rank: 0, Stats: []nte.Stat{
+			{PropertyID: "AtkAdd", Value: 87},
+			{PropertyID: "DefAdd", Value: 8},
+			{PropertyID: "HpAdd", Value: 20},
+			{PropertyID: "CritBase", Value: .012, Percent: true},
+		}},
 	}
-	tester := ui.NewTester(func() { accountBuffsView(&page, catalog, "en") }, 1000, 700)
+	tester := ui.NewTester(func() {
+		ui.Current().SetTheme(applicationTheme())
+		accountBuffsView(&page, catalog, "en")
+	}, 1000, 700)
 	defer tester.Close()
 	checkSections := func(wide bool) {
 		t.Helper()
 		furniture, a := tester.AccessByRole(ui.RoleHeading, catalog.UI["account_furniture"])
 		puka, b := tester.AccessByRole(ui.RoleHeading, catalog.UI["account_puka_training"])
-		if !a || !b || wide && (furniture.Bounds.Y != puka.Bounds.Y || furniture.Bounds.X >= puka.Bounds.X) ||
-			!wide && (furniture.Bounds.Y >= puka.Bounds.Y || furniture.Bounds.X != puka.Bounds.X) {
-			t.Fatalf("unexpected section layout: furniture %v, Puka %v", furniture.Bounds, puka.Bounds)
+		trainingRegion, c := tester.AccessByRole(ui.RoleRegion, catalog.UI["account_puka_training"])
+		bond, d := tester.AccessByRole(ui.RoleHeading, catalog.UI["account_bond"])
+		if !a || !b || !c || !d || furniture.Bounds.X != bond.Bounds.X ||
+			wide && (furniture.Bounds.Y != puka.Bounds.Y || furniture.Bounds.X >= puka.Bounds.X || bond.Bounds.Y >= trainingRegion.Bounds.Y+trainingRegion.Bounds.H) ||
+			!wide && (furniture.Bounds.Y >= puka.Bounds.Y || furniture.Bounds.X != puka.Bounds.X || bond.Bounds.Y < trainingRegion.Bounds.Y+trainingRegion.Bounds.H) {
+			t.Fatalf("unexpected section layout: furniture %v, Puka %v, bonds %v", furniture.Bounds, trainingRegion.Bounds, bond.Bounds)
 		}
 	}
 	checkSections(false)

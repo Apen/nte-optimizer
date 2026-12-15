@@ -105,26 +105,26 @@ func accountBuffSections(page app.AccountBuffPage, catalog locale.PresentationCa
 	}
 	viewport := ui.Current().Size()
 	wide := ui.NewMemo(func() bool { return viewport.Get().Width >= 1180 })
-	ui.Box().Style(s.Width(s.Fill), s.Gap(16), s.Align(s.Start), s.Dynamic(func() s.Attr {
+	showFurniture := func() { section(t["account_furniture"], t["buff_no_furniture"], furniture, 240) }
+	showTraining := func() { section(t["account_puka_training"], t["buff_puka_rank_missing"], training, 285) }
+	showBonds := func() { section(t["account_bond"], t["buff_no_bond"], bonds, 240) }
+	ui.Dynamic(func() {
 		if wide.Get() {
-			return s.Direction(s.Horizontal)
+			ui.Row().Style(s.Width(s.Fill), s.MaxWidth(1060), s.Gap(16), s.Align(s.Start)).Children(func() {
+				ui.Column().Style(s.Width(0), s.Grow(1), s.Gap(20)).Children(func() {
+					showFurniture()
+					showBonds()
+				})
+				ui.Column().Style(s.Width(285), s.NoShrink(true)).Children(showTraining)
+			})
+			return
 		}
-		return s.Direction(s.Vertical)
-	})).Children(func() {
-		ui.Column().Style(s.Dynamic(func() s.Attr {
-			if wide.Get() {
-				return s.Of(s.Width(0), s.Grow(1))
-			}
-			return s.Width(s.Fill)
-		})).Children(func() { section(t["account_furniture"], t["buff_no_furniture"], furniture, 240) })
-		ui.Column().Style(s.Dynamic(func() s.Attr {
-			if wide.Get() {
-				return s.Of(s.Width(285), s.NoShrink(true))
-			}
-			return s.Width(s.Fill)
-		})).Children(func() { section(t["account_puka_training"], t["buff_puka_rank_missing"], training, 285) })
+		ui.Column().Style(s.Width(s.Fill), s.Gap(18)).Children(func() {
+			showFurniture()
+			showTraining()
+			showBonds()
+		})
 	})
-	section(t["account_bond"], t["buff_no_bond"], bonds, 285)
 }
 
 func statDisplay(printer *message.Printer, stat nte.Stat) string {
