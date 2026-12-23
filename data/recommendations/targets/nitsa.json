@@ -1,0 +1,172 @@
+{
+  "schema_version": 2,
+  "id": "nitsa",
+  "name": "Nitsa",
+  "main_stats": [
+    "CritBase",
+    "CritDamageBase",
+    "AtkUp"
+  ],
+  "stats": [
+    "CritDamageBase",
+    "DamageUpGeneralBase",
+    "AtkUp",
+    "AtkAdd",
+    "CritBase",
+    "MagBase"
+  ],
+  "goals": [
+    {
+      "property_id": "HPFinal",
+      "label": "HP",
+      "minimum": 20000,
+      "percent": false
+    },
+    {
+      "property_id": "AtkFinal",
+      "label": "ATK",
+      "minimum": 2200,
+      "percent": false
+    },
+    {
+      "property_id": "CritBase",
+      "label": "Crit Rate",
+      "minimum": 0.99,
+      "percent": true
+    },
+    {
+      "property_id": "CritDamageBase",
+      "label": "Crit DMG",
+      "minimum": 1.58,
+      "percent": true
+    },
+    {
+      "property_id": "DamageUpGeneralBase",
+      "label": "Universal DMG",
+      "minimum": 0.3,
+      "percent": true
+    },
+    {
+      "property_id": "DamageUpPsycheBase",
+      "label": "Psyche DMG",
+      "minimum": 0.26,
+      "percent": true
+    },
+    {
+      "property_id": "DamageUpPsychicallyBase",
+      "label": "Mental DMG",
+      "minimum": 0.16,
+      "percent": true
+    }
+  ],
+  "arcs": [
+    {
+      "rank": 1,
+      "name": "e8=Q#",
+      "refinement": "M1",
+      "base_atk": 570,
+      "stats": {
+        "CritBase": 0.24
+      }
+    },
+    {
+      "rank": 2,
+      "name": "Marching Beyond Time",
+      "refinement": "M1",
+      "base_atk": 570,
+      "stats": {
+        "CritBase": 0.24
+      }
+    },
+    {
+      "rank": 3,
+      "name": "Echoes On Hold",
+      "refinement": "M1",
+      "base_atk": 570,
+      "stats": {
+        "CritBase": 0.24
+      }
+    },
+    {
+      "rank": 4,
+      "name": "Hethereau's Keeper",
+      "refinement": "M1",
+      "base_atk": 512,
+      "stats": {
+        "AtkUp": 0.275
+      }
+    },
+    {
+      "rank": 5,
+      "name": "The Forgotten",
+      "refinement": "M5",
+      "base_atk": 475
+    },
+    {
+      "rank": 6,
+      "name": "Blow up the Crowd",
+      "refinement": "M1",
+      "base_atk": 512,
+      "stats": {
+        "AtkUp": 0.275
+      }
+    }
+  ],
+  "sets": [
+    "Devil's Blood: Curse",
+    "Quiet Manor"
+  ],
+  "character": {
+    "character_id": 1078,
+    "grid_id": "character_1078"
+  },
+  "builds": [
+    {
+      "id": "nitsa",
+      "name": "DPS",
+      "main_stats": [
+        "CritBase",
+        "CritDamageBase",
+        "AtkUp"
+      ],
+      "stats": [
+        "CritDamageBase",
+        "DamageUpGeneralBase",
+        "AtkUp",
+        "AtkAdd",
+        "CritBase",
+        "MagBase"
+      ],
+      "weights": {
+        "AtkAdd": 0.55,
+        "AtkUp": 0.7,
+        "CritBase": 0.4,
+        "CritDamageBase": 1,
+        "DamageUpGeneralBase": 0.85,
+        "MagBase": 0.25
+      },
+      "variants": [
+        {
+          "id": "nitsa",
+          "name": "Nitsa — Devil's Blood: Curse",
+          "preferred_sets": [
+            {
+              "set_id": "Suit3",
+              "priority": 1
+            }
+          ]
+        },
+        {
+          "id": "nitsa_quiet_manor",
+          "name": "Nitsa — Quiet Manor",
+          "preferred_sets": [
+            {
+              "set_id": "Suit12",
+              "priority": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
