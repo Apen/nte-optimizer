@@ -221,6 +221,15 @@ single user confirmation. `selected_stack_count` uses the active stack count
 selected by the user, within the catalog's stack limit. The builder does not
 infer stacks from a combat rotation.
 
+For `healed_target`, the confirmation refers to the current build's character
+having received healing from the selected Arc wearer. The same confirmation
+and selected stack count apply to all modifiers with that wearer, Arc and
+trigger. `duration_seconds` represents a verified fixed duration and is
+mutually exclusive with `duration_parameter`, which resolves from the Arc rank.
+Moonlight Variations uses a shared manual stack count for the healed target's
+damage bonus and Cycle Intensity. Its automatic Max HP conversion and
+mixed-source precedence remain unmodeled.
+
 The catalog in `equipment/arcs.json` keeps the source attribute in
 `target.property_id` and can supply `target.projection_property_id` for the
 equivalent optimizer attribute. `confirms_trigger` records an implication

@@ -224,6 +224,8 @@
     "team_trigger_redirect_skill_or_ultimate": "After the wearer uses their Redirect Skill or Ultimate",
     "team_trigger_redirect_skill_or_enter_combat": "After the wearer uses their Redirect Skill or enters combat",
     "team_trigger_wearer_deals_chaos_damage": "After the wearer deals Chaos DMG",
+    "team_trigger_wearer_deals_mental_damage": "After the wearer deals Mental DMG",
+    "team_trigger_wearer_heals_target": "The wearer healed this character",
     "team_trigger_wearer_deals_incantation_damage": "After the wearer deals Incantation DMG",
     "team_trigger_wearer_deals_damage_over_time": "After the wearer deals damage over time",
     "arc_conditions_title": "Arc conditions",

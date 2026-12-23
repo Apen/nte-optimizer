@@ -2,6 +2,8 @@ package unreal
 
 type Bunch struct {
 	Channel  uint32
+	Reliable bool
+	Sequence uint16
 	Partial  bool
 	Initial  bool
 	Final    bool
@@ -90,39 +92,87 @@ func TerminatedBits(data []byte) int {
 	return index*8 + high + 1
 }
 
-func ParsePacket(data []byte) ([]Bunch, bool) {
+func packetBunchReader(data []byte) (bitReader, bool, bool) {
 	end := TerminatedBits(data) - 1
 	if end < 80 {
-		return nil, false
+		return bitReader{}, false, false
 	}
 	reader := bitReader{data: data, end: end}
 	if _, ok := reader.bits(5); !ok {
-		return nil, false
+		return bitReader{}, false, false
 	}
 	handshake, ok := reader.bit()
 	if !ok || handshake != 0 {
-		return nil, false
+		return bitReader{}, false, false
 	}
 	packetHeader, ok := reader.bits(32)
 	if !ok {
-		return nil, false
+		return bitReader{}, false, false
 	}
 	headerWords := int(packetHeader&15) + 1
 	if _, ok = reader.bits(headerWords * 32); !ok {
-		return nil, false
+		return bitReader{}, false, false
 	}
 	info, ok := reader.bit()
 	if !ok {
-		return nil, false
+		return bitReader{}, false, false
 	}
+	var extendedFlag uint64
 	if info != 0 {
 		if _, ok = reader.bits(10); !ok {
-			return nil, false
+			return bitReader{}, false, false
 		}
-		if _, ok = reader.bit(); !ok {
-			return nil, false
+		if extendedFlag, ok = reader.bit(); !ok {
+			return bitReader{}, false, false
 		}
 	}
+	return reader, extendedFlag != 0, true
+}
+
+func ParsePacket(data []byte) ([]Bunch, bool) {
+	return ParsePacketWithInfoLayout(data, false)
+}
+
+// PacketInfoEvidence identifies layouts with a complete bunch sequence.
+// A direction of a game connection uses a consistent packet-info layout, so
+// callers can use evidence across that flow to resolve ambiguous packets.
+func PacketInfoEvidence(data []byte) (legacy, extended bool) {
+	reader, canExtend, ok := packetBunchReader(data)
+	if !ok || !canExtend {
+		return false, false
+	}
+	old := reader
+	_, oldOK := parseBunches(&old)
+	if _, fits := reader.bits(8); fits {
+		_, newOK := parseBunches(&reader)
+		extended = newOK && reader.end-reader.pos <= 1
+	}
+	return oldOK && old.end-old.pos <= 1, extended
+}
+
+func ParsePacketWithInfoLayout(data []byte, preferExtended bool) ([]Bunch, bool) {
+	reader, canExtend, ok := packetBunchReader(data)
+	if !ok {
+		return nil, false
+	}
+	// Older packets and client packets can end their packet-info field here.
+	// Some server packets carry another eight bits before the first bunch.
+	// Prefer the existing layout when it reaches the packet boundary, and only
+	// accept the extended layout when its bunches reach that boundary too.
+	legacy := reader
+	bunches, ok := parseBunches(&legacy)
+	if !canExtend || (!preferExtended && ok && legacy.end-legacy.pos <= 1) {
+		return bunches, ok
+	}
+	if _, fits := reader.bits(8); fits {
+		if extended, valid := parseBunches(&reader); valid && reader.end-reader.pos <= 1 {
+			return extended, true
+		}
+	}
+	return bunches, ok
+}
+
+func parseBunches(reader *bitReader) ([]Bunch, bool) {
 	var result []Bunch
 	for reader.pos+20 <= reader.end {
 		control, ok := reader.bit()
@@ -161,8 +211,9 @@ func ParsePacket(data []byte) ([]Bunch, bool) {
 		if !ok {
 			return nil, false
 		}
+		var sequence uint64
 		if reliable != 0 {
-			if _, ok = reader.bits(10); !ok {
+			if sequence, ok = reader.bits(10); !ok {
 				return nil, false
 			}
 		}
@@ -209,7 +260,7 @@ func ParsePacket(data []byte) ([]Bunch, bool) {
 		if !ok {
 			return nil, false
 		}
-		result = append(result, Bunch{Channel: channel, Partial: partial != 0, Initial: initial, Final: final, Data: payload, DataBits: int(payloadBits), Exports: exports != 0})
+		result = append(result, Bunch{Channel: channel, Reliable: reliable != 0, Sequence: uint16(sequence), Partial: partial != 0, Initial: initial, Final: final, Data: payload, DataBits: int(payloadBits), Exports: exports != 0})
 	}
 	return result, len(result) > 0
 }

@@ -65,6 +65,11 @@
       "character_group_type": "CHARACTER_GROUP_TYPE_FOUR",
       "esper_type": "CHARACTER_ELEMENT_TYPE_PSYCHE"
     },
+    "1044": {
+      "codename": "Eri",
+      "character_group_type": "CHARACTER_GROUP_TYPE_FIVE",
+      "esper_type": "CHARACTER_ELEMENT_TYPE_INCANTATION"
+    },
     "1046": {
       "codename": "Male",
       "character_group_type": "CHARACTER_GROUP_TYPE_ONE",
@@ -134,6 +139,11 @@
       "codename": "shinku",
       "character_group_type": "CHARACTER_GROUP_TYPE_FIVE",
       "esper_type": "CHARACTER_ELEMENT_TYPE_COSMOS"
+    },
+    "1078": {
+      "codename": "Nitsa",
+      "character_group_type": "CHARACTER_GROUP_TYPE_ONE",
+      "esper_type": "CHARACTER_ELEMENT_TYPE_PSYCHE"
     },
     "1090": {
       "codename": "Elyms",

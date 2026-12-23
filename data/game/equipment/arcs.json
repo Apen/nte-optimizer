@@ -8019,17 +8019,17 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_DemonBlade_CritDamageUp",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/CritDamageBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_DemonBlade_CD",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             }
           ]
         }
@@ -8040,33 +8040,33 @@
         "item": {
           "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkItemData.json",
           "pointer": "/Rows/fork_DemonBlade/ElementData",
-          "sha256": "ab8d44713d9f6b3d8934c4de81407d1a5814ad37b420ad1215201fe3b85aeaa3"
+          "sha256": "41ecf5843de22c6aa3f964edbcf91df7e0f7ee8f7177599940358509aaceb8ff"
         },
         "equipped_rank_sources": [
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_DemonBlade_1/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_DemonBlade_2/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_DemonBlade_3/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_DemonBlade_4/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_DemonBlade_5/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           }
         ],
         "behavior_sources": [
@@ -8108,12 +8108,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_DemonBlade_effect",
-            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
+            "sha256": "81c28531a55af771f761bb968e0801eb6b7235f03cd78b902cf681ac0fdb7c26"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_DemonBlade_effect",
-            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
+            "sha256": "77c0922458efa15a5c8f783e60b26d763b319dd413a53a3a9079691583e69713"
           }
         ],
         "permanent_sources": []
@@ -8991,17 +8991,17 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Door_OtherUp",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/DamageUpGeneralBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Door_CD",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             }
           ]
         },
@@ -9043,17 +9043,17 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Door_Up",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/DamageUpNatureBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Door_CD",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             }
           ]
         }
@@ -9064,33 +9064,33 @@
         "item": {
           "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkItemData.json",
           "pointer": "/Rows/fork_Door/ElementData",
-          "sha256": "ab8d44713d9f6b3d8934c4de81407d1a5814ad37b420ad1215201fe3b85aeaa3"
+          "sha256": "41ecf5843de22c6aa3f964edbcf91df7e0f7ee8f7177599940358509aaceb8ff"
         },
         "equipped_rank_sources": [
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_Door_1/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_Door_2/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_Door_3/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_Door_4/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_Door_5/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           }
         ],
         "behavior_sources": [
@@ -9137,12 +9137,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_Door_effect",
-            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
+            "sha256": "81c28531a55af771f761bb968e0801eb6b7235f03cd78b902cf681ac0fdb7c26"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_Door_effect",
-            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
+            "sha256": "77c0922458efa15a5c8f783e60b26d763b319dd413a53a3a9079691583e69713"
           }
         ],
         "permanent_sources": [
@@ -9200,12 +9200,12 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Door_Atk",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/AtkUp/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             }
           ]
         ]
@@ -10194,12 +10194,12 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_GoldRecord_QteCritDmaUp",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/CritDamageBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             }
           ]
         },
@@ -10353,12 +10353,12 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_GoldRecord_QteCritDmaUp",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/CritDamageBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             }
           ]
         }
@@ -10369,33 +10369,33 @@
         "item": {
           "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkItemData.json",
           "pointer": "/Rows/fork_GoldRecord/ElementData",
-          "sha256": "ab8d44713d9f6b3d8934c4de81407d1a5814ad37b420ad1215201fe3b85aeaa3"
+          "sha256": "41ecf5843de22c6aa3f964edbcf91df7e0f7ee8f7177599940358509aaceb8ff"
         },
         "equipped_rank_sources": [
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_GoldRecord_1/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_GoldRecord_2/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_GoldRecord_3/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_GoldRecord_4/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_GoldRecord_5/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           }
         ],
         "behavior_sources": [
@@ -10432,12 +10432,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_GoldRecord_effect",
-            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
+            "sha256": "81c28531a55af771f761bb968e0801eb6b7235f03cd78b902cf681ac0fdb7c26"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_GoldRecord_effect",
-            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
+            "sha256": "77c0922458efa15a5c8f783e60b26d763b319dd413a53a3a9079691583e69713"
           }
         ],
         "permanent_sources": []
@@ -11289,17 +11289,17 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_GoldWool_CritDamageUp",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/CritDamageBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_GoldWool_CD",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             }
           ]
         }
@@ -11310,33 +11310,33 @@
         "item": {
           "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkItemData.json",
           "pointer": "/Rows/fork_GoldWool/ElementData",
-          "sha256": "ab8d44713d9f6b3d8934c4de81407d1a5814ad37b420ad1215201fe3b85aeaa3"
+          "sha256": "41ecf5843de22c6aa3f964edbcf91df7e0f7ee8f7177599940358509aaceb8ff"
         },
         "equipped_rank_sources": [
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_GoldWool_1/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_GoldWool_2/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_GoldWool_3/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_GoldWool_4/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_GoldWool_5/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           }
         ],
         "behavior_sources": [
@@ -11373,12 +11373,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_GoldWool_effect",
-            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
+            "sha256": "81c28531a55af771f761bb968e0801eb6b7235f03cd78b902cf681ac0fdb7c26"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_GoldWool_effect",
-            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
+            "sha256": "77c0922458efa15a5c8f783e60b26d763b319dd413a53a3a9079691583e69713"
           }
         ],
         "permanent_sources": [
@@ -11436,12 +11436,12 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_GoldWool_Up",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/DamageUpLakshanaBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             }
           ]
         ]
@@ -13825,17 +13825,17 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_LunarPhase_Up",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/DamageUpCosmosBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_LunarPhase_CD",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             }
           ]
         },
@@ -13878,17 +13878,17 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_LunarPhase_DefIgnore",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/DefIgnore/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_LunarPhase_CD",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             }
           ]
         }
@@ -13899,33 +13899,33 @@
         "item": {
           "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkItemData.json",
           "pointer": "/Rows/fork_LunarPhase/ElementData",
-          "sha256": "ab8d44713d9f6b3d8934c4de81407d1a5814ad37b420ad1215201fe3b85aeaa3"
+          "sha256": "41ecf5843de22c6aa3f964edbcf91df7e0f7ee8f7177599940358509aaceb8ff"
         },
         "equipped_rank_sources": [
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_LunarPhase_1/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_LunarPhase_2/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_LunarPhase_3/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_LunarPhase_4/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_LunarPhase_5/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           }
         ],
         "behavior_sources": [
@@ -13962,12 +13962,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_LunarPhase_effect",
-            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
+            "sha256": "81c28531a55af771f761bb968e0801eb6b7235f03cd78b902cf681ac0fdb7c26"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_LunarPhase_effect",
-            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
+            "sha256": "77c0922458efa15a5c8f783e60b26d763b319dd413a53a3a9079691583e69713"
           }
         ],
         "permanent_sources": [
@@ -14025,12 +14025,12 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_LunarPhase_Atk",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/AtkUp/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             }
           ]
         ]
@@ -19507,17 +19507,17 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Rose_CritDamageUp",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/CritDamageBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Rose_CD",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             }
           ]
         },
@@ -19567,17 +19567,17 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Rose_CritDamageUp",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/CritDamageBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Rose_CD",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             }
           ]
         }
@@ -19588,33 +19588,33 @@
         "item": {
           "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkItemData.json",
           "pointer": "/Rows/fork_Rose/ElementData",
-          "sha256": "ab8d44713d9f6b3d8934c4de81407d1a5814ad37b420ad1215201fe3b85aeaa3"
+          "sha256": "41ecf5843de22c6aa3f964edbcf91df7e0f7ee8f7177599940358509aaceb8ff"
         },
         "equipped_rank_sources": [
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_Rose_1/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_Rose_2/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_Rose_3/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_Rose_4/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_Rose_5/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           }
         ],
         "behavior_sources": [
@@ -19656,12 +19656,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_Rose_effect",
-            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
+            "sha256": "81c28531a55af771f761bb968e0801eb6b7235f03cd78b902cf681ac0fdb7c26"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_Rose_effect",
-            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
+            "sha256": "77c0922458efa15a5c8f783e60b26d763b319dd413a53a3a9079691583e69713"
           }
         ],
         "permanent_sources": []
@@ -21344,17 +21344,17 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_TigerTally_NormalUp",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/DamageUpGeneralBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_TigerTally_CD",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             }
           ]
         },
@@ -21411,17 +21411,17 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_TigerTally_NormalUp",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/DamageUpGeneralBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_TigerTally_CD",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             }
           ]
         }
@@ -21432,33 +21432,33 @@
         "item": {
           "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkItemData.json",
           "pointer": "/Rows/fork_TigerTally/ElementData",
-          "sha256": "ab8d44713d9f6b3d8934c4de81407d1a5814ad37b420ad1215201fe3b85aeaa3"
+          "sha256": "41ecf5843de22c6aa3f964edbcf91df7e0f7ee8f7177599940358509aaceb8ff"
         },
         "equipped_rank_sources": [
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_TigerTally_1/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_TigerTally_2/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_TigerTally_3/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_TigerTally_4/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_TigerTally_5/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           }
         ],
         "behavior_sources": [
@@ -21510,12 +21510,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_TigerTally_effect",
-            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
+            "sha256": "81c28531a55af771f761bb968e0801eb6b7235f03cd78b902cf681ac0fdb7c26"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_TigerTally_effect",
-            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
+            "sha256": "77c0922458efa15a5c8f783e60b26d763b319dd413a53a3a9079691583e69713"
           }
         ],
         "permanent_sources": []
@@ -25449,6 +25449,1073 @@
       },
       "team_effects": []
     },
+    "fork_ellie": {
+      "panel_by_level_stage": {
+        "80:6": [
+          {
+            "property_id": "AtkBase",
+            "value": 570,
+            "percent": false
+          },
+          {
+            "property_id": "HPMaxUp",
+            "value": 0.3,
+            "percent": true
+          }
+        ]
+      },
+      "level_stats": {
+        "1": [
+          {
+            "property_id": "AtkBase",
+            "value": 37,
+            "percent": false
+          }
+        ],
+        "2": [
+          {
+            "property_id": "AtkBase",
+            "value": 42,
+            "percent": false
+          }
+        ],
+        "3": [
+          {
+            "property_id": "AtkBase",
+            "value": 46,
+            "percent": false
+          }
+        ],
+        "4": [
+          {
+            "property_id": "AtkBase",
+            "value": 51,
+            "percent": false
+          }
+        ],
+        "5": [
+          {
+            "property_id": "AtkBase",
+            "value": 56,
+            "percent": false
+          }
+        ],
+        "6": [
+          {
+            "property_id": "AtkBase",
+            "value": 61,
+            "percent": false
+          }
+        ],
+        "7": [
+          {
+            "property_id": "AtkBase",
+            "value": 66,
+            "percent": false
+          }
+        ],
+        "8": [
+          {
+            "property_id": "AtkBase",
+            "value": 70,
+            "percent": false
+          }
+        ],
+        "9": [
+          {
+            "property_id": "AtkBase",
+            "value": 75,
+            "percent": false
+          }
+        ],
+        "10": [
+          {
+            "property_id": "AtkBase",
+            "value": 80,
+            "percent": false
+          }
+        ],
+        "11": [
+          {
+            "property_id": "AtkBase",
+            "value": 85,
+            "percent": false
+          }
+        ],
+        "12": [
+          {
+            "property_id": "AtkBase",
+            "value": 90,
+            "percent": false
+          }
+        ],
+        "13": [
+          {
+            "property_id": "AtkBase",
+            "value": 94,
+            "percent": false
+          }
+        ],
+        "14": [
+          {
+            "property_id": "AtkBase",
+            "value": 99,
+            "percent": false
+          }
+        ],
+        "15": [
+          {
+            "property_id": "AtkBase",
+            "value": 104,
+            "percent": false
+          }
+        ],
+        "16": [
+          {
+            "property_id": "AtkBase",
+            "value": 109,
+            "percent": false
+          }
+        ],
+        "17": [
+          {
+            "property_id": "AtkBase",
+            "value": 114,
+            "percent": false
+          }
+        ],
+        "18": [
+          {
+            "property_id": "AtkBase",
+            "value": 118,
+            "percent": false
+          }
+        ],
+        "19": [
+          {
+            "property_id": "AtkBase",
+            "value": 123,
+            "percent": false
+          }
+        ],
+        "20": [
+          {
+            "property_id": "AtkBase",
+            "value": 128,
+            "percent": false
+          }
+        ],
+        "21": [
+          {
+            "property_id": "AtkBase",
+            "value": 133,
+            "percent": false
+          }
+        ],
+        "22": [
+          {
+            "property_id": "AtkBase",
+            "value": 138,
+            "percent": false
+          }
+        ],
+        "23": [
+          {
+            "property_id": "AtkBase",
+            "value": 142,
+            "percent": false
+          }
+        ],
+        "24": [
+          {
+            "property_id": "AtkBase",
+            "value": 147,
+            "percent": false
+          }
+        ],
+        "25": [
+          {
+            "property_id": "AtkBase",
+            "value": 152,
+            "percent": false
+          }
+        ],
+        "26": [
+          {
+            "property_id": "AtkBase",
+            "value": 157,
+            "percent": false
+          }
+        ],
+        "27": [
+          {
+            "property_id": "AtkBase",
+            "value": 162,
+            "percent": false
+          }
+        ],
+        "28": [
+          {
+            "property_id": "AtkBase",
+            "value": 166,
+            "percent": false
+          }
+        ],
+        "29": [
+          {
+            "property_id": "AtkBase",
+            "value": 171,
+            "percent": false
+          }
+        ],
+        "30": [
+          {
+            "property_id": "AtkBase",
+            "value": 176,
+            "percent": false
+          }
+        ],
+        "31": [
+          {
+            "property_id": "AtkBase",
+            "value": 181,
+            "percent": false
+          }
+        ],
+        "32": [
+          {
+            "property_id": "AtkBase",
+            "value": 186,
+            "percent": false
+          }
+        ],
+        "33": [
+          {
+            "property_id": "AtkBase",
+            "value": 190,
+            "percent": false
+          }
+        ],
+        "34": [
+          {
+            "property_id": "AtkBase",
+            "value": 195,
+            "percent": false
+          }
+        ],
+        "35": [
+          {
+            "property_id": "AtkBase",
+            "value": 200,
+            "percent": false
+          }
+        ],
+        "36": [
+          {
+            "property_id": "AtkBase",
+            "value": 205,
+            "percent": false
+          }
+        ],
+        "37": [
+          {
+            "property_id": "AtkBase",
+            "value": 210,
+            "percent": false
+          }
+        ],
+        "38": [
+          {
+            "property_id": "AtkBase",
+            "value": 214,
+            "percent": false
+          }
+        ],
+        "39": [
+          {
+            "property_id": "AtkBase",
+            "value": 219,
+            "percent": false
+          }
+        ],
+        "40": [
+          {
+            "property_id": "AtkBase",
+            "value": 224,
+            "percent": false
+          }
+        ],
+        "41": [
+          {
+            "property_id": "AtkBase",
+            "value": 229,
+            "percent": false
+          }
+        ],
+        "42": [
+          {
+            "property_id": "AtkBase",
+            "value": 234,
+            "percent": false
+          }
+        ],
+        "43": [
+          {
+            "property_id": "AtkBase",
+            "value": 238,
+            "percent": false
+          }
+        ],
+        "44": [
+          {
+            "property_id": "AtkBase",
+            "value": 243,
+            "percent": false
+          }
+        ],
+        "45": [
+          {
+            "property_id": "AtkBase",
+            "value": 248,
+            "percent": false
+          }
+        ],
+        "46": [
+          {
+            "property_id": "AtkBase",
+            "value": 253,
+            "percent": false
+          }
+        ],
+        "47": [
+          {
+            "property_id": "AtkBase",
+            "value": 258,
+            "percent": false
+          }
+        ],
+        "48": [
+          {
+            "property_id": "AtkBase",
+            "value": 262,
+            "percent": false
+          }
+        ],
+        "49": [
+          {
+            "property_id": "AtkBase",
+            "value": 267,
+            "percent": false
+          }
+        ],
+        "50": [
+          {
+            "property_id": "AtkBase",
+            "value": 272,
+            "percent": false
+          }
+        ],
+        "51": [
+          {
+            "property_id": "AtkBase",
+            "value": 277,
+            "percent": false
+          }
+        ],
+        "52": [
+          {
+            "property_id": "AtkBase",
+            "value": 282,
+            "percent": false
+          }
+        ],
+        "53": [
+          {
+            "property_id": "AtkBase",
+            "value": 286,
+            "percent": false
+          }
+        ],
+        "54": [
+          {
+            "property_id": "AtkBase",
+            "value": 291,
+            "percent": false
+          }
+        ],
+        "55": [
+          {
+            "property_id": "AtkBase",
+            "value": 296,
+            "percent": false
+          }
+        ],
+        "56": [
+          {
+            "property_id": "AtkBase",
+            "value": 301,
+            "percent": false
+          }
+        ],
+        "57": [
+          {
+            "property_id": "AtkBase",
+            "value": 306,
+            "percent": false
+          }
+        ],
+        "58": [
+          {
+            "property_id": "AtkBase",
+            "value": 310,
+            "percent": false
+          }
+        ],
+        "59": [
+          {
+            "property_id": "AtkBase",
+            "value": 315,
+            "percent": false
+          }
+        ],
+        "60": [
+          {
+            "property_id": "AtkBase",
+            "value": 320,
+            "percent": false
+          }
+        ],
+        "61": [
+          {
+            "property_id": "AtkBase",
+            "value": 325,
+            "percent": false
+          }
+        ],
+        "62": [
+          {
+            "property_id": "AtkBase",
+            "value": 330,
+            "percent": false
+          }
+        ],
+        "63": [
+          {
+            "property_id": "AtkBase",
+            "value": 334,
+            "percent": false
+          }
+        ],
+        "64": [
+          {
+            "property_id": "AtkBase",
+            "value": 339,
+            "percent": false
+          }
+        ],
+        "65": [
+          {
+            "property_id": "AtkBase",
+            "value": 344,
+            "percent": false
+          }
+        ],
+        "66": [
+          {
+            "property_id": "AtkBase",
+            "value": 349,
+            "percent": false
+          }
+        ],
+        "67": [
+          {
+            "property_id": "AtkBase",
+            "value": 354,
+            "percent": false
+          }
+        ],
+        "68": [
+          {
+            "property_id": "AtkBase",
+            "value": 358,
+            "percent": false
+          }
+        ],
+        "69": [
+          {
+            "property_id": "AtkBase",
+            "value": 363,
+            "percent": false
+          }
+        ],
+        "70": [
+          {
+            "property_id": "AtkBase",
+            "value": 368,
+            "percent": false
+          }
+        ],
+        "71": [
+          {
+            "property_id": "AtkBase",
+            "value": 373,
+            "percent": false
+          }
+        ],
+        "72": [
+          {
+            "property_id": "AtkBase",
+            "value": 378,
+            "percent": false
+          }
+        ],
+        "73": [
+          {
+            "property_id": "AtkBase",
+            "value": 382,
+            "percent": false
+          }
+        ],
+        "74": [
+          {
+            "property_id": "AtkBase",
+            "value": 387,
+            "percent": false
+          }
+        ],
+        "75": [
+          {
+            "property_id": "AtkBase",
+            "value": 392,
+            "percent": false
+          }
+        ],
+        "76": [
+          {
+            "property_id": "AtkBase",
+            "value": 397,
+            "percent": false
+          }
+        ],
+        "77": [
+          {
+            "property_id": "AtkBase",
+            "value": 402,
+            "percent": false
+          }
+        ],
+        "78": [
+          {
+            "property_id": "AtkBase",
+            "value": 406,
+            "percent": false
+          }
+        ],
+        "79": [
+          {
+            "property_id": "AtkBase",
+            "value": 411,
+            "percent": false
+          }
+        ],
+        "80": [
+          {
+            "property_id": "AtkBase",
+            "value": 416,
+            "percent": false
+          }
+        ]
+      },
+      "breakthrough_stats": {
+        "0": [
+          {
+            "property_id": "AtkBase",
+            "value": 0,
+            "percent": false
+          },
+          {
+            "property_id": "HPMaxUp",
+            "value": 0.12,
+            "percent": true
+          }
+        ],
+        "1": [
+          {
+            "property_id": "AtkBase",
+            "value": 26,
+            "percent": false
+          },
+          {
+            "property_id": "HPMaxUp",
+            "value": 0.15,
+            "percent": true
+          }
+        ],
+        "2": [
+          {
+            "property_id": "AtkBase",
+            "value": 51,
+            "percent": false
+          },
+          {
+            "property_id": "HPMaxUp",
+            "value": 0.18,
+            "percent": true
+          }
+        ],
+        "3": [
+          {
+            "property_id": "AtkBase",
+            "value": 77,
+            "percent": false
+          },
+          {
+            "property_id": "HPMaxUp",
+            "value": 0.21,
+            "percent": true
+          }
+        ],
+        "4": [
+          {
+            "property_id": "AtkBase",
+            "value": 102,
+            "percent": false
+          },
+          {
+            "property_id": "HPMaxUp",
+            "value": 0.24,
+            "percent": true
+          }
+        ],
+        "5": [
+          {
+            "property_id": "AtkBase",
+            "value": 128,
+            "percent": false
+          },
+          {
+            "property_id": "HPMaxUp",
+            "value": 0.27,
+            "percent": true
+          }
+        ],
+        "6": [
+          {
+            "property_id": "AtkBase",
+            "value": 154,
+            "percent": false
+          },
+          {
+            "property_id": "HPMaxUp",
+            "value": 0.3,
+            "percent": true
+          }
+        ]
+      },
+      "apply_group_type": "CHARACTER_GROUP_TYPE_FIVE",
+      "permanent_by_star": {
+        "1": [
+          {
+            "property_id": "HPMaxUp",
+            "value": 0.3,
+            "percent": true
+          }
+        ],
+        "2": [
+          {
+            "property_id": "HPMaxUp",
+            "value": 0.375,
+            "percent": true
+          }
+        ],
+        "3": [
+          {
+            "property_id": "HPMaxUp",
+            "value": 0.45,
+            "percent": true
+          }
+        ],
+        "4": [
+          {
+            "property_id": "HPMaxUp",
+            "value": 0.525,
+            "percent": true
+          }
+        ],
+        "5": [
+          {
+            "property_id": "HPMaxUp",
+            "value": 0.6,
+            "percent": true
+          }
+        ]
+      },
+      "conditional_by_star": {
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": [],
+        "5": []
+      },
+      "conditional_note": "Conditional Arc effects describe a manually confirmed active window or stack count.",
+      "effects_by_star": {
+        "1": {
+          "parameters": [
+            {
+              "name_id": "buff_Ellie_HPMax",
+              "value": 0.3,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Ellie_DamageUp",
+              "value": 0.003,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Ellie_Mag",
+              "value": 1,
+              "is_percent": false
+            }
+          ]
+        },
+        "2": {
+          "parameters": [
+            {
+              "name_id": "buff_Ellie_HPMax",
+              "value": 0.375,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Ellie_DamageUp",
+              "value": 0.00375,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Ellie_Mag",
+              "value": 1.25,
+              "is_percent": false
+            }
+          ]
+        },
+        "3": {
+          "parameters": [
+            {
+              "name_id": "buff_Ellie_HPMax",
+              "value": 0.45,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Ellie_DamageUp",
+              "value": 0.0045000000000000005,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Ellie_Mag",
+              "value": 1.5,
+              "is_percent": false
+            }
+          ]
+        },
+        "4": {
+          "parameters": [
+            {
+              "name_id": "buff_Ellie_HPMax",
+              "value": 0.525,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Ellie_DamageUp",
+              "value": 0.00525,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Ellie_Mag",
+              "value": 1.75,
+              "is_percent": false
+            }
+          ]
+        },
+        "5": {
+          "parameters": [
+            {
+              "name_id": "buff_Ellie_HPMax",
+              "value": 0.6,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Ellie_DamageUp",
+              "value": 0.006,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Ellie_Mag",
+              "value": 2,
+              "is_percent": false
+            }
+          ]
+        }
+      },
+      "conditional_effects": [
+        {
+          "id": "moonlight_variations_healed_target_damage",
+          "scope": "healed_target",
+          "trigger": "wearer_heals_target",
+          "stack_input": "selected_stack_count",
+          "mixed_source_policy": "unsupported",
+          "duration_seconds": 20,
+          "parameter": {
+            "name_id": "buff_Ellie_DamageUp",
+            "level_source": "exact_arc_rank"
+          },
+          "target": {
+            "property_id": "DamageUpGeneralBase",
+            "operation": "add",
+            "percent": true
+          },
+          "max_stacks": 50,
+          "manual_selection_required": true,
+          "native_execution_supported": false,
+          "automatic_activation_supported": false,
+          "status": "reviewed_manual_source_projection",
+          "legacy_conditional_projection": false,
+          "provenance": [
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Ellie/Buff_Fork_Ellie_Effect/Default__Buff_Fork_Ellie_Effect_C.json",
+              "pointer": "/Properties/Modifiers/0",
+              "sha256": "60e3e55fbc5e5d65d46a71eae18acefe121a421f0b0337190284f6ad067f2f1f"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Ellie/Cau_Fork_Ellie_DamageUp/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "1f1110d7507ddf39d45e79c951f84168a9ff80a62aee7be17b8b6bda1634a8b3"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Ellie/Buff_Fork_Ellie_Effect/Default__Buff_Fork_Ellie_Effect_C.json",
+              "pointer": "/Properties/DurationMagnitude/ScalableFloatMagnitude",
+              "sha256": "60e3e55fbc5e5d65d46a71eae18acefe121a421f0b0337190284f6ad067f2f1f"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Ellie/Buff_Fork_Ellie_Effect/Default__Buff_Fork_Ellie_Effect_C.json",
+              "pointer": "/Properties/StackLimitCount",
+              "sha256": "60e3e55fbc5e5d65d46a71eae18acefe121a421f0b0337190284f6ad067f2f1f"
+            },
+            {
+              "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
+              "pointer": "/Rows/buff_Ellie_DamageUp",
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
+            },
+            {
+              "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
+              "pointer": "/Rows/DamageUpGeneralBase/bShowPercent",
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
+            }
+          ]
+        },
+        {
+          "id": "moonlight_variations_healed_target_cycle_intensity",
+          "scope": "healed_target",
+          "trigger": "wearer_heals_target",
+          "stack_input": "selected_stack_count",
+          "mixed_source_policy": "unsupported",
+          "duration_seconds": 20,
+          "parameter": {
+            "name_id": "buff_Ellie_Mag",
+            "level_source": "exact_arc_rank"
+          },
+          "target": {
+            "property_id": "MagBase",
+            "operation": "add",
+            "percent": false
+          },
+          "max_stacks": 50,
+          "manual_selection_required": true,
+          "native_execution_supported": false,
+          "automatic_activation_supported": false,
+          "status": "reviewed_manual_source_projection",
+          "legacy_conditional_projection": false,
+          "provenance": [
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Ellie/Buff_Fork_Ellie_Effect/Default__Buff_Fork_Ellie_Effect_C.json",
+              "pointer": "/Properties/Modifiers/1",
+              "sha256": "60e3e55fbc5e5d65d46a71eae18acefe121a421f0b0337190284f6ad067f2f1f"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Ellie/Cau_Fork_Ellie_Mag/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "592fe4c44f8394e432b7511c108a2aae18998138c40318bc75ef30b3d24bc85d"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Ellie/Buff_Fork_Ellie_Effect/Default__Buff_Fork_Ellie_Effect_C.json",
+              "pointer": "/Properties/DurationMagnitude/ScalableFloatMagnitude",
+              "sha256": "60e3e55fbc5e5d65d46a71eae18acefe121a421f0b0337190284f6ad067f2f1f"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Ellie/Buff_Fork_Ellie_Effect/Default__Buff_Fork_Ellie_Effect_C.json",
+              "pointer": "/Properties/StackLimitCount",
+              "sha256": "60e3e55fbc5e5d65d46a71eae18acefe121a421f0b0337190284f6ad067f2f1f"
+            },
+            {
+              "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
+              "pointer": "/Rows/buff_Ellie_Mag",
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
+            },
+            {
+              "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
+              "pointer": "/Rows/MagBase/bShowPercent",
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
+            }
+          ]
+        }
+      ],
+      "projection_provenance": {
+        "configuration": "config/source-arc-projections.json",
+        "game_version_label": "1.6",
+        "item": {
+          "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkItemData.json",
+          "pointer": "/Rows/fork_ellie/ElementData",
+          "sha256": "41ecf5843de22c6aa3f964edbcf91df7e0f7ee8f7177599940358509aaceb8ff"
+        },
+        "equipped_rank_sources": [
+          {
+            "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
+            "pointer": "/Rows/upgradestar_pack_fork_ellie_1/Buffs/0/BuffObject/AssetPathName",
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
+          },
+          {
+            "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
+            "pointer": "/Rows/upgradestar_pack_fork_ellie_2/Buffs/0/BuffObject/AssetPathName",
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
+          },
+          {
+            "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
+            "pointer": "/Rows/upgradestar_pack_fork_ellie_3/Buffs/0/BuffObject/AssetPathName",
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
+          },
+          {
+            "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
+            "pointer": "/Rows/upgradestar_pack_fork_ellie_4/Buffs/0/BuffObject/AssetPathName",
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
+          },
+          {
+            "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
+            "pointer": "/Rows/upgradestar_pack_fork_ellie_5/Buffs/0/BuffObject/AssetPathName",
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
+          }
+        ],
+        "behavior_sources": [
+          {
+            "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Ellie/Buff_Fork_Ellie_Lv1/Default__Buff_Fork_Ellie_Lv1_C.json",
+            "pointer": "/Properties",
+            "sha256": "ead189fb01e9b9a0ebe91b961169ec01be5e621d7708a8ae77bcae822dea1c95"
+          },
+          {
+            "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Ellie/Buff_Fork_Ellie_Lv2/Default__Buff_Fork_Ellie_Lv2_C.json",
+            "pointer": "/Properties",
+            "sha256": "1419c8bbbe546fd39deb754af2b4e96466b7ffa12c2303aa02e089360b9c7e4f"
+          },
+          {
+            "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Ellie/Buff_Fork_Ellie_Lv3/Default__Buff_Fork_Ellie_Lv3_C.json",
+            "pointer": "/Properties",
+            "sha256": "6a49d7b50da9e7b73b66a63728cd1779fdb173524396f1400d348b3288251302"
+          },
+          {
+            "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Ellie/Buff_Fork_Ellie_Lv4/Default__Buff_Fork_Ellie_Lv4_C.json",
+            "pointer": "/Properties",
+            "sha256": "d2804e6f64964bb811afa6181a3fe79acbb4f49993e0f48f6fa4f8192cc6f476"
+          },
+          {
+            "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Ellie/Buff_Fork_Ellie_Lv5/Default__Buff_Fork_Ellie_Lv5_C.json",
+            "pointer": "/Properties",
+            "sha256": "ec759069afb0bdfbcedadcb2a536a90a9ed96beb3e1be893a2cdd7435d737807"
+          },
+          {
+            "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Ellie/Buff_Fork_Ellie_Trigger/Default__Buff_Fork_Ellie_Trigger_C.json",
+            "pointer": "/Properties",
+            "sha256": "16d9a62287837b0152e055883421b1a6fdfdedac3ea2677460787bf84ffd3fa4"
+          },
+          {
+            "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Ellie/Buff_Fork_Ellie_Effect/Default__Buff_Fork_Ellie_Effect_C.json",
+            "pointer": "/Properties",
+            "sha256": "60e3e55fbc5e5d65d46a71eae18acefe121a421f0b0337190284f6ad067f2f1f"
+          },
+          {
+            "file": "datamine/data/localization/en.json",
+            "pointer": "//buff_fork_ellie_effect",
+            "sha256": "81c28531a55af771f761bb968e0801eb6b7235f03cd78b902cf681ac0fdb7c26"
+          },
+          {
+            "file": "datamine/data/localization/fr.json",
+            "pointer": "//buff_fork_ellie_effect",
+            "sha256": "77c0922458efa15a5c8f783e60b26d763b319dd413a53a3a9079691583e69713"
+          }
+        ],
+        "permanent_sources": [
+          [
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Ellie/Buff_Fork_Ellie_Lv1/Default__Buff_Fork_Ellie_Lv1_C.json",
+              "pointer": "/Properties/Modifiers/0",
+              "sha256": "ead189fb01e9b9a0ebe91b961169ec01be5e621d7708a8ae77bcae822dea1c95"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Ellie/Cau_Fork_Ellie_HPMax/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "f391f98b3788bc1387e543864b2f546288d79948eb4093a0f5024c33c484c55b"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Ellie/Buff_Fork_Ellie_Lv2/Default__Buff_Fork_Ellie_Lv2_C.json",
+              "pointer": "/Properties/Modifiers/0",
+              "sha256": "1419c8bbbe546fd39deb754af2b4e96466b7ffa12c2303aa02e089360b9c7e4f"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Ellie/Cau_Fork_Ellie_HPMax/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "f391f98b3788bc1387e543864b2f546288d79948eb4093a0f5024c33c484c55b"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Ellie/Buff_Fork_Ellie_Lv3/Default__Buff_Fork_Ellie_Lv3_C.json",
+              "pointer": "/Properties/Modifiers/0",
+              "sha256": "6a49d7b50da9e7b73b66a63728cd1779fdb173524396f1400d348b3288251302"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Ellie/Cau_Fork_Ellie_HPMax/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "f391f98b3788bc1387e543864b2f546288d79948eb4093a0f5024c33c484c55b"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Ellie/Buff_Fork_Ellie_Lv4/Default__Buff_Fork_Ellie_Lv4_C.json",
+              "pointer": "/Properties/Modifiers/0",
+              "sha256": "d2804e6f64964bb811afa6181a3fe79acbb4f49993e0f48f6fa4f8192cc6f476"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Ellie/Cau_Fork_Ellie_HPMax/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "f391f98b3788bc1387e543864b2f546288d79948eb4093a0f5024c33c484c55b"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Ellie/Buff_Fork_Ellie_Lv5/Default__Buff_Fork_Ellie_Lv5_C.json",
+              "pointer": "/Properties/Modifiers/0",
+              "sha256": "ec759069afb0bdfbcedadcb2a536a90a9ed96beb3e1be893a2cdd7435d737807"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Ellie/Cau_Fork_Ellie_HPMax/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "f391f98b3788bc1387e543864b2f546288d79948eb4093a0f5024c33c484c55b"
+            },
+            {
+              "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
+              "pointer": "/Rows/buff_Ellie_HPMax",
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
+            },
+            {
+              "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
+              "pointer": "/Rows/HPMaxUp/bShowPercent",
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
+            }
+          ]
+        ]
+      },
+      "team_effects": []
+    },
     "fork_elyms": {
       "panel_by_level_stage": {
         "80:6": [
@@ -26406,17 +27473,17 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Elyms_DefIgnore",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/DefIgnore/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Elyms_Up_Dur",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             }
           ]
         },
@@ -26464,17 +27531,17 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Elyms_DefIgnore2",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/DefIgnore/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Elyms_Up_Dur",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             }
           ]
         },
@@ -26523,17 +27590,17 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Elyms_Penetrate",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/DamagePenetrateCosmos/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Elyms_Penetrate_Dur",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             }
           ]
         }
@@ -26544,33 +27611,33 @@
         "item": {
           "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkItemData.json",
           "pointer": "/Rows/fork_elyms/ElementData",
-          "sha256": "ab8d44713d9f6b3d8934c4de81407d1a5814ad37b420ad1215201fe3b85aeaa3"
+          "sha256": "41ecf5843de22c6aa3f964edbcf91df7e0f7ee8f7177599940358509aaceb8ff"
         },
         "equipped_rank_sources": [
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_elyms_1/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_elyms_2/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_elyms_3/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_elyms_4/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_elyms_5/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           }
         ],
         "behavior_sources": [
@@ -26622,12 +27689,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_elyms_effect",
-            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
+            "sha256": "81c28531a55af771f761bb968e0801eb6b7235f03cd78b902cf681ac0fdb7c26"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_elyms_effect",
-            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
+            "sha256": "77c0922458efa15a5c8f783e60b26d763b319dd413a53a3a9079691583e69713"
           }
         ],
         "permanent_sources": [
@@ -26685,12 +27752,12 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Elyms_AtkUp",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/AtkUp/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             }
           ]
         ]
@@ -27583,17 +28650,17 @@
             {
               "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Exe/Buff_Fork_Exe_Effect_Stack/Default__Buff_Fork_Exe_Effect_Stack_C.json",
               "pointer": "/Properties/CustomApplicationModifierInfos/0/GameplayModifierInfos/0",
-              "sha256": "361fa5cf15c00b4b922d6888e226551a8aef58b55015916c64792a76e3df1c17"
+              "sha256": "1273e0d9d5f8bdda7cf1ea68e160d3db581e3012a07634a926fa519d03f28fb5"
             },
             {
               "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Exe/Cau_Fork_Exe_StackDmgUp/HTCustomCalculateBaseMagnitude.json",
               "pointer": "/ScriptBytecode",
-              "sha256": "ee111d695d52f4fd220e38aea1a721dcd7c625bc27086078f50bf787b6fe5863"
+              "sha256": "2db1d2f4c270e6884b17474c9adda5f572644eed7a66adedf8c97cfa2eb4f208"
             },
             {
               "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Exe/Buff_Fork_Exe_Effect_Stack/Default__Buff_Fork_Exe_Effect_Stack_C.json",
               "pointer": "/Properties/DurationMagnitude",
-              "sha256": "361fa5cf15c00b4b922d6888e226551a8aef58b55015916c64792a76e3df1c17"
+              "sha256": "1273e0d9d5f8bdda7cf1ea68e160d3db581e3012a07634a926fa519d03f28fb5"
             },
             {
               "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Exe/Cau_Fork_Exe_Stack_Dur/HTCustomCalculateBaseMagnitude.json",
@@ -27603,27 +28670,27 @@
             {
               "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Exe/Buff_Fork_Exe_Effect_Stack/Default__Buff_Fork_Exe_Effect_Stack_C.json",
               "pointer": "/Properties/StackLimitCount",
-              "sha256": "361fa5cf15c00b4b922d6888e226551a8aef58b55015916c64792a76e3df1c17"
+              "sha256": "1273e0d9d5f8bdda7cf1ea68e160d3db581e3012a07634a926fa519d03f28fb5"
             },
             {
               "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Exe/Buff_Fork_Exe_Effect_Stack/Default__Buff_Fork_Exe_Effect_Stack_C.json",
               "pointer": "/Properties/CustomApplicationModifierInfos/0/GameplayModifierInfos/0/SourceTags/RequireTags",
-              "sha256": "361fa5cf15c00b4b922d6888e226551a8aef58b55015916c64792a76e3df1c17"
+              "sha256": "1273e0d9d5f8bdda7cf1ea68e160d3db581e3012a07634a926fa519d03f28fb5"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Exe_StackDmgUp",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/DamageUpGeneralBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Exe_Stack_Dur",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             }
           ]
         }
@@ -27634,33 +28701,33 @@
         "item": {
           "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkItemData.json",
           "pointer": "/Rows/fork_exe/ElementData",
-          "sha256": "ab8d44713d9f6b3d8934c4de81407d1a5814ad37b420ad1215201fe3b85aeaa3"
+          "sha256": "41ecf5843de22c6aa3f964edbcf91df7e0f7ee8f7177599940358509aaceb8ff"
         },
         "equipped_rank_sources": [
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_exe_1/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_exe_2/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_exe_3/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_exe_4/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_exe_5/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           }
         ],
         "behavior_sources": [
@@ -27692,17 +28759,17 @@
           {
             "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Exe/Buff_Fork_Exe_Effect_Stack/Default__Buff_Fork_Exe_Effect_Stack_C.json",
             "pointer": "/Properties",
-            "sha256": "361fa5cf15c00b4b922d6888e226551a8aef58b55015916c64792a76e3df1c17"
+            "sha256": "1273e0d9d5f8bdda7cf1ea68e160d3db581e3012a07634a926fa519d03f28fb5"
           },
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_exe_effect",
-            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
+            "sha256": "81c28531a55af771f761bb968e0801eb6b7235f03cd78b902cf681ac0fdb7c26"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_exe_effect",
-            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
+            "sha256": "77c0922458efa15a5c8f783e60b26d763b319dd413a53a3a9079691583e69713"
           }
         ],
         "permanent_sources": [
@@ -27760,12 +28827,12 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Exe_CritDamageUp",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/CritDamageBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             }
           ],
           [
@@ -27822,12 +28889,12 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Exe_SummonDmgUp",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/AtkUp/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             }
           ]
         ]
@@ -32571,17 +33638,17 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_mofeikesi_Atk",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/AtkUp/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_mofeikesi_CD",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             }
           ]
         },
@@ -32625,17 +33692,17 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_mofeikesi_Up",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/AtkUp/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_mofeikesi_CD",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             }
           ]
         }
@@ -32646,33 +33713,33 @@
         "item": {
           "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkItemData.json",
           "pointer": "/Rows/fork_mofeikesi/ElementData",
-          "sha256": "ab8d44713d9f6b3d8934c4de81407d1a5814ad37b420ad1215201fe3b85aeaa3"
+          "sha256": "41ecf5843de22c6aa3f964edbcf91df7e0f7ee8f7177599940358509aaceb8ff"
         },
         "equipped_rank_sources": [
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_mofeikesi_1/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_mofeikesi_2/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_mofeikesi_3/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_mofeikesi_4/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_mofeikesi_5/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           }
         ],
         "behavior_sources": [
@@ -32744,12 +33811,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_mofeikesi_effect",
-            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
+            "sha256": "81c28531a55af771f761bb968e0801eb6b7235f03cd78b902cf681ac0fdb7c26"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_mofeikesi_effect",
-            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
+            "sha256": "77c0922458efa15a5c8f783e60b26d763b319dd413a53a3a9079691583e69713"
           }
         ],
         "permanent_sources": [
@@ -32807,12 +33874,12 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_mofeikesi_ChargeGetEfficiency",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/ChargeGetEfficiencyBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             }
           ]
         ]
@@ -33618,6 +34685,1234 @@
             }
           ]
         }
+      },
+      "team_effects": []
+    },
+    "fork_nitsa": {
+      "panel_by_level_stage": {
+        "80:6": [
+          {
+            "property_id": "AtkBase",
+            "value": 570,
+            "percent": false
+          },
+          {
+            "property_id": "CritBase",
+            "value": 0.24,
+            "percent": true
+          }
+        ]
+      },
+      "level_stats": {
+        "1": [
+          {
+            "property_id": "AtkBase",
+            "value": 37,
+            "percent": false
+          }
+        ],
+        "2": [
+          {
+            "property_id": "AtkBase",
+            "value": 42,
+            "percent": false
+          }
+        ],
+        "3": [
+          {
+            "property_id": "AtkBase",
+            "value": 46,
+            "percent": false
+          }
+        ],
+        "4": [
+          {
+            "property_id": "AtkBase",
+            "value": 51,
+            "percent": false
+          }
+        ],
+        "5": [
+          {
+            "property_id": "AtkBase",
+            "value": 56,
+            "percent": false
+          }
+        ],
+        "6": [
+          {
+            "property_id": "AtkBase",
+            "value": 61,
+            "percent": false
+          }
+        ],
+        "7": [
+          {
+            "property_id": "AtkBase",
+            "value": 66,
+            "percent": false
+          }
+        ],
+        "8": [
+          {
+            "property_id": "AtkBase",
+            "value": 70,
+            "percent": false
+          }
+        ],
+        "9": [
+          {
+            "property_id": "AtkBase",
+            "value": 75,
+            "percent": false
+          }
+        ],
+        "10": [
+          {
+            "property_id": "AtkBase",
+            "value": 80,
+            "percent": false
+          }
+        ],
+        "11": [
+          {
+            "property_id": "AtkBase",
+            "value": 85,
+            "percent": false
+          }
+        ],
+        "12": [
+          {
+            "property_id": "AtkBase",
+            "value": 90,
+            "percent": false
+          }
+        ],
+        "13": [
+          {
+            "property_id": "AtkBase",
+            "value": 94,
+            "percent": false
+          }
+        ],
+        "14": [
+          {
+            "property_id": "AtkBase",
+            "value": 99,
+            "percent": false
+          }
+        ],
+        "15": [
+          {
+            "property_id": "AtkBase",
+            "value": 104,
+            "percent": false
+          }
+        ],
+        "16": [
+          {
+            "property_id": "AtkBase",
+            "value": 109,
+            "percent": false
+          }
+        ],
+        "17": [
+          {
+            "property_id": "AtkBase",
+            "value": 114,
+            "percent": false
+          }
+        ],
+        "18": [
+          {
+            "property_id": "AtkBase",
+            "value": 118,
+            "percent": false
+          }
+        ],
+        "19": [
+          {
+            "property_id": "AtkBase",
+            "value": 123,
+            "percent": false
+          }
+        ],
+        "20": [
+          {
+            "property_id": "AtkBase",
+            "value": 128,
+            "percent": false
+          }
+        ],
+        "21": [
+          {
+            "property_id": "AtkBase",
+            "value": 133,
+            "percent": false
+          }
+        ],
+        "22": [
+          {
+            "property_id": "AtkBase",
+            "value": 138,
+            "percent": false
+          }
+        ],
+        "23": [
+          {
+            "property_id": "AtkBase",
+            "value": 142,
+            "percent": false
+          }
+        ],
+        "24": [
+          {
+            "property_id": "AtkBase",
+            "value": 147,
+            "percent": false
+          }
+        ],
+        "25": [
+          {
+            "property_id": "AtkBase",
+            "value": 152,
+            "percent": false
+          }
+        ],
+        "26": [
+          {
+            "property_id": "AtkBase",
+            "value": 157,
+            "percent": false
+          }
+        ],
+        "27": [
+          {
+            "property_id": "AtkBase",
+            "value": 162,
+            "percent": false
+          }
+        ],
+        "28": [
+          {
+            "property_id": "AtkBase",
+            "value": 166,
+            "percent": false
+          }
+        ],
+        "29": [
+          {
+            "property_id": "AtkBase",
+            "value": 171,
+            "percent": false
+          }
+        ],
+        "30": [
+          {
+            "property_id": "AtkBase",
+            "value": 176,
+            "percent": false
+          }
+        ],
+        "31": [
+          {
+            "property_id": "AtkBase",
+            "value": 181,
+            "percent": false
+          }
+        ],
+        "32": [
+          {
+            "property_id": "AtkBase",
+            "value": 186,
+            "percent": false
+          }
+        ],
+        "33": [
+          {
+            "property_id": "AtkBase",
+            "value": 190,
+            "percent": false
+          }
+        ],
+        "34": [
+          {
+            "property_id": "AtkBase",
+            "value": 195,
+            "percent": false
+          }
+        ],
+        "35": [
+          {
+            "property_id": "AtkBase",
+            "value": 200,
+            "percent": false
+          }
+        ],
+        "36": [
+          {
+            "property_id": "AtkBase",
+            "value": 205,
+            "percent": false
+          }
+        ],
+        "37": [
+          {
+            "property_id": "AtkBase",
+            "value": 210,
+            "percent": false
+          }
+        ],
+        "38": [
+          {
+            "property_id": "AtkBase",
+            "value": 214,
+            "percent": false
+          }
+        ],
+        "39": [
+          {
+            "property_id": "AtkBase",
+            "value": 219,
+            "percent": false
+          }
+        ],
+        "40": [
+          {
+            "property_id": "AtkBase",
+            "value": 224,
+            "percent": false
+          }
+        ],
+        "41": [
+          {
+            "property_id": "AtkBase",
+            "value": 229,
+            "percent": false
+          }
+        ],
+        "42": [
+          {
+            "property_id": "AtkBase",
+            "value": 234,
+            "percent": false
+          }
+        ],
+        "43": [
+          {
+            "property_id": "AtkBase",
+            "value": 238,
+            "percent": false
+          }
+        ],
+        "44": [
+          {
+            "property_id": "AtkBase",
+            "value": 243,
+            "percent": false
+          }
+        ],
+        "45": [
+          {
+            "property_id": "AtkBase",
+            "value": 248,
+            "percent": false
+          }
+        ],
+        "46": [
+          {
+            "property_id": "AtkBase",
+            "value": 253,
+            "percent": false
+          }
+        ],
+        "47": [
+          {
+            "property_id": "AtkBase",
+            "value": 258,
+            "percent": false
+          }
+        ],
+        "48": [
+          {
+            "property_id": "AtkBase",
+            "value": 262,
+            "percent": false
+          }
+        ],
+        "49": [
+          {
+            "property_id": "AtkBase",
+            "value": 267,
+            "percent": false
+          }
+        ],
+        "50": [
+          {
+            "property_id": "AtkBase",
+            "value": 272,
+            "percent": false
+          }
+        ],
+        "51": [
+          {
+            "property_id": "AtkBase",
+            "value": 277,
+            "percent": false
+          }
+        ],
+        "52": [
+          {
+            "property_id": "AtkBase",
+            "value": 282,
+            "percent": false
+          }
+        ],
+        "53": [
+          {
+            "property_id": "AtkBase",
+            "value": 286,
+            "percent": false
+          }
+        ],
+        "54": [
+          {
+            "property_id": "AtkBase",
+            "value": 291,
+            "percent": false
+          }
+        ],
+        "55": [
+          {
+            "property_id": "AtkBase",
+            "value": 296,
+            "percent": false
+          }
+        ],
+        "56": [
+          {
+            "property_id": "AtkBase",
+            "value": 301,
+            "percent": false
+          }
+        ],
+        "57": [
+          {
+            "property_id": "AtkBase",
+            "value": 306,
+            "percent": false
+          }
+        ],
+        "58": [
+          {
+            "property_id": "AtkBase",
+            "value": 310,
+            "percent": false
+          }
+        ],
+        "59": [
+          {
+            "property_id": "AtkBase",
+            "value": 315,
+            "percent": false
+          }
+        ],
+        "60": [
+          {
+            "property_id": "AtkBase",
+            "value": 320,
+            "percent": false
+          }
+        ],
+        "61": [
+          {
+            "property_id": "AtkBase",
+            "value": 325,
+            "percent": false
+          }
+        ],
+        "62": [
+          {
+            "property_id": "AtkBase",
+            "value": 330,
+            "percent": false
+          }
+        ],
+        "63": [
+          {
+            "property_id": "AtkBase",
+            "value": 334,
+            "percent": false
+          }
+        ],
+        "64": [
+          {
+            "property_id": "AtkBase",
+            "value": 339,
+            "percent": false
+          }
+        ],
+        "65": [
+          {
+            "property_id": "AtkBase",
+            "value": 344,
+            "percent": false
+          }
+        ],
+        "66": [
+          {
+            "property_id": "AtkBase",
+            "value": 349,
+            "percent": false
+          }
+        ],
+        "67": [
+          {
+            "property_id": "AtkBase",
+            "value": 354,
+            "percent": false
+          }
+        ],
+        "68": [
+          {
+            "property_id": "AtkBase",
+            "value": 358,
+            "percent": false
+          }
+        ],
+        "69": [
+          {
+            "property_id": "AtkBase",
+            "value": 363,
+            "percent": false
+          }
+        ],
+        "70": [
+          {
+            "property_id": "AtkBase",
+            "value": 368,
+            "percent": false
+          }
+        ],
+        "71": [
+          {
+            "property_id": "AtkBase",
+            "value": 373,
+            "percent": false
+          }
+        ],
+        "72": [
+          {
+            "property_id": "AtkBase",
+            "value": 378,
+            "percent": false
+          }
+        ],
+        "73": [
+          {
+            "property_id": "AtkBase",
+            "value": 382,
+            "percent": false
+          }
+        ],
+        "74": [
+          {
+            "property_id": "AtkBase",
+            "value": 387,
+            "percent": false
+          }
+        ],
+        "75": [
+          {
+            "property_id": "AtkBase",
+            "value": 392,
+            "percent": false
+          }
+        ],
+        "76": [
+          {
+            "property_id": "AtkBase",
+            "value": 397,
+            "percent": false
+          }
+        ],
+        "77": [
+          {
+            "property_id": "AtkBase",
+            "value": 402,
+            "percent": false
+          }
+        ],
+        "78": [
+          {
+            "property_id": "AtkBase",
+            "value": 406,
+            "percent": false
+          }
+        ],
+        "79": [
+          {
+            "property_id": "AtkBase",
+            "value": 411,
+            "percent": false
+          }
+        ],
+        "80": [
+          {
+            "property_id": "AtkBase",
+            "value": 416,
+            "percent": false
+          }
+        ]
+      },
+      "breakthrough_stats": {
+        "0": [
+          {
+            "property_id": "AtkBase",
+            "value": 0,
+            "percent": false
+          },
+          {
+            "property_id": "CritBase",
+            "value": 0.096,
+            "percent": true
+          }
+        ],
+        "1": [
+          {
+            "property_id": "AtkBase",
+            "value": 26,
+            "percent": false
+          },
+          {
+            "property_id": "CritBase",
+            "value": 0.12,
+            "percent": true
+          }
+        ],
+        "2": [
+          {
+            "property_id": "AtkBase",
+            "value": 51,
+            "percent": false
+          },
+          {
+            "property_id": "CritBase",
+            "value": 0.144,
+            "percent": true
+          }
+        ],
+        "3": [
+          {
+            "property_id": "AtkBase",
+            "value": 77,
+            "percent": false
+          },
+          {
+            "property_id": "CritBase",
+            "value": 0.168,
+            "percent": true
+          }
+        ],
+        "4": [
+          {
+            "property_id": "AtkBase",
+            "value": 102,
+            "percent": false
+          },
+          {
+            "property_id": "CritBase",
+            "value": 0.192,
+            "percent": true
+          }
+        ],
+        "5": [
+          {
+            "property_id": "AtkBase",
+            "value": 128,
+            "percent": false
+          },
+          {
+            "property_id": "CritBase",
+            "value": 0.216,
+            "percent": true
+          }
+        ],
+        "6": [
+          {
+            "property_id": "AtkBase",
+            "value": 154,
+            "percent": false
+          },
+          {
+            "property_id": "CritBase",
+            "value": 0.24,
+            "percent": true
+          }
+        ]
+      },
+      "apply_group_type": "CHARACTER_GROUP_TYPE_ONE",
+      "permanent_by_star": {
+        "1": [
+          {
+            "property_id": "CritBase",
+            "value": 0.1,
+            "percent": true
+          },
+          {
+            "property_id": "DamageUpPsychicallyBase",
+            "value": 0.16,
+            "percent": true
+          },
+          {
+            "property_id": "DamageUpPsycheBase",
+            "value": 0.16,
+            "percent": true
+          }
+        ],
+        "2": [
+          {
+            "property_id": "CritBase",
+            "value": 0.125,
+            "percent": true
+          },
+          {
+            "property_id": "DamageUpPsychicallyBase",
+            "value": 0.2,
+            "percent": true
+          },
+          {
+            "property_id": "DamageUpPsycheBase",
+            "value": 0.2,
+            "percent": true
+          }
+        ],
+        "3": [
+          {
+            "property_id": "CritBase",
+            "value": 0.15,
+            "percent": true
+          },
+          {
+            "property_id": "DamageUpPsychicallyBase",
+            "value": 0.24,
+            "percent": true
+          },
+          {
+            "property_id": "DamageUpPsycheBase",
+            "value": 0.24,
+            "percent": true
+          }
+        ],
+        "4": [
+          {
+            "property_id": "CritBase",
+            "value": 0.175,
+            "percent": true
+          },
+          {
+            "property_id": "DamageUpPsychicallyBase",
+            "value": 0.28,
+            "percent": true
+          },
+          {
+            "property_id": "DamageUpPsycheBase",
+            "value": 0.28,
+            "percent": true
+          }
+        ],
+        "5": [
+          {
+            "property_id": "CritBase",
+            "value": 0.2,
+            "percent": true
+          },
+          {
+            "property_id": "DamageUpPsychicallyBase",
+            "value": 0.32,
+            "percent": true
+          },
+          {
+            "property_id": "DamageUpPsycheBase",
+            "value": 0.32,
+            "percent": true
+          }
+        ]
+      },
+      "conditional_by_star": {
+        "1": [
+          {
+            "property_id": "CritDamageBase",
+            "value": 0.48,
+            "percent": true
+          }
+        ],
+        "2": [
+          {
+            "property_id": "CritDamageBase",
+            "value": 0.6,
+            "percent": true
+          }
+        ],
+        "3": [
+          {
+            "property_id": "CritDamageBase",
+            "value": 0.72,
+            "percent": true
+          }
+        ],
+        "4": [
+          {
+            "property_id": "CritDamageBase",
+            "value": 0.84,
+            "percent": true
+          }
+        ],
+        "5": [
+          {
+            "property_id": "CritDamageBase",
+            "value": 0.96,
+            "percent": true
+          }
+        ]
+      },
+      "conditional_note": "Conditional Arc effects describe a manually confirmed active window or stack count.",
+      "effects_by_star": {
+        "1": {
+          "parameters": [
+            {
+              "name_id": "buff_Nitsa_CritBase",
+              "value": 0.1,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Nitsa_Psychically",
+              "value": 0.16,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Nitsa_Psyche",
+              "value": 0.16,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Nitsa_StackCritDmgMax",
+              "value": 0.48,
+              "is_percent": true
+            }
+          ]
+        },
+        "2": {
+          "parameters": [
+            {
+              "name_id": "buff_Nitsa_CritBase",
+              "value": 0.125,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Nitsa_Psychically",
+              "value": 0.2,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Nitsa_Psyche",
+              "value": 0.2,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Nitsa_StackCritDmgMax",
+              "value": 0.6,
+              "is_percent": true
+            }
+          ]
+        },
+        "3": {
+          "parameters": [
+            {
+              "name_id": "buff_Nitsa_CritBase",
+              "value": 0.15,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Nitsa_Psychically",
+              "value": 0.24,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Nitsa_Psyche",
+              "value": 0.24,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Nitsa_StackCritDmgMax",
+              "value": 0.72,
+              "is_percent": true
+            }
+          ]
+        },
+        "4": {
+          "parameters": [
+            {
+              "name_id": "buff_Nitsa_CritBase",
+              "value": 0.175,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Nitsa_Psychically",
+              "value": 0.28,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Nitsa_Psyche",
+              "value": 0.28,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Nitsa_StackCritDmgMax",
+              "value": 0.84,
+              "is_percent": true
+            }
+          ]
+        },
+        "5": {
+          "parameters": [
+            {
+              "name_id": "buff_Nitsa_CritBase",
+              "value": 0.2,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Nitsa_Psychically",
+              "value": 0.32,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Nitsa_Psyche",
+              "value": 0.32,
+              "is_percent": true
+            },
+            {
+              "name_id": "buff_Nitsa_StackCritDmgMax",
+              "value": 0.96,
+              "is_percent": true
+            }
+          ]
+        }
+      },
+      "conditional_effects": [
+        {
+          "id": "lone_pawn_mental_damage_crit_damage",
+          "scope": "wearer",
+          "trigger": "wearer_deals_mental_damage",
+          "duration_seconds": 25,
+          "parameter": {
+            "name_id": "buff_Nitsa_StackCritDmgMax",
+            "level_source": "exact_arc_rank"
+          },
+          "target": {
+            "property_id": "CritDamageBase",
+            "operation": "add",
+            "percent": true
+          },
+          "manual_selection_required": true,
+          "native_execution_supported": false,
+          "automatic_activation_supported": false,
+          "status": "reviewed_manual_source_projection",
+          "legacy_conditional_projection": true,
+          "provenance": [
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_CritDmg/Default__Buff_Fork_Nitsa_CritDmg_C.json",
+              "pointer": "/Properties/Modifiers/0",
+              "sha256": "2acb0b09fe5f076010686b738e80e94ab6b0c399a0141f03b5c7923175e5b289"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Nitsa/Cau_Fork_Nitsa/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "68f7f66be97fdf87842003c161ed4bbb458370715f4bfd8d6e82058aa35bb9be"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_CritDmg/Default__Buff_Fork_Nitsa_CritDmg_C.json",
+              "pointer": "/Properties/DurationMagnitude/ScalableFloatMagnitude",
+              "sha256": "2acb0b09fe5f076010686b738e80e94ab6b0c399a0141f03b5c7923175e5b289"
+            },
+            {
+              "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
+              "pointer": "/Rows/buff_Nitsa_StackCritDmgMax",
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
+            },
+            {
+              "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
+              "pointer": "/Rows/CritDamageBase/bShowPercent",
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
+            }
+          ]
+        }
+      ],
+      "projection_provenance": {
+        "configuration": "config/source-arc-projections.json",
+        "game_version_label": "1.6",
+        "item": {
+          "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkItemData.json",
+          "pointer": "/Rows/fork_nitsa/ElementData",
+          "sha256": "41ecf5843de22c6aa3f964edbcf91df7e0f7ee8f7177599940358509aaceb8ff"
+        },
+        "equipped_rank_sources": [
+          {
+            "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
+            "pointer": "/Rows/upgradestar_pack_fork_nitsa_1/Buffs/0/BuffObject/AssetPathName",
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
+          },
+          {
+            "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
+            "pointer": "/Rows/upgradestar_pack_fork_nitsa_2/Buffs/0/BuffObject/AssetPathName",
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
+          },
+          {
+            "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
+            "pointer": "/Rows/upgradestar_pack_fork_nitsa_3/Buffs/0/BuffObject/AssetPathName",
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
+          },
+          {
+            "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
+            "pointer": "/Rows/upgradestar_pack_fork_nitsa_4/Buffs/0/BuffObject/AssetPathName",
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
+          },
+          {
+            "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
+            "pointer": "/Rows/upgradestar_pack_fork_nitsa_5/Buffs/0/BuffObject/AssetPathName",
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
+          }
+        ],
+        "behavior_sources": [
+          {
+            "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_Lv1/Default__Buff_Fork_Nitsa_Lv1_C.json",
+            "pointer": "/Properties",
+            "sha256": "a8e959549f648aafe9e3eab4676d28340033ea37464088f204f6f01812d91e91"
+          },
+          {
+            "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_Lv2/Default__Buff_Fork_Nitsa_Lv2_C.json",
+            "pointer": "/Properties",
+            "sha256": "21d603e31936efed4ad0d7b77800505cab84cb8b814316dd188b5ce53d32f794"
+          },
+          {
+            "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_Lv3/Default__Buff_Fork_Nitsa_Lv3_C.json",
+            "pointer": "/Properties",
+            "sha256": "9f45c705c0fc65d83e7928d53a4f7b7f33214ca029b51dc639f3b305d39a5d4b"
+          },
+          {
+            "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_Lv4/Default__Buff_Fork_Nitsa_Lv4_C.json",
+            "pointer": "/Properties",
+            "sha256": "456c28d0c56b1366a53369ad96618898ebc249d0be55f000022edb128b3890b4"
+          },
+          {
+            "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_Lv5/Default__Buff_Fork_Nitsa_Lv5_C.json",
+            "pointer": "/Properties",
+            "sha256": "6a79cf5c1b1f036dffd26b438f6c0e05d2e48a39fcbd7cba17fbcaa6ea6e337e"
+          },
+          {
+            "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_CritDmg/Default__Buff_Fork_Nitsa_CritDmg_C.json",
+            "pointer": "/Properties",
+            "sha256": "2acb0b09fe5f076010686b738e80e94ab6b0c399a0141f03b5c7923175e5b289"
+          },
+          {
+            "file": "datamine/data/localization/en.json",
+            "pointer": "//buff_fork_nitsa_effect",
+            "sha256": "81c28531a55af771f761bb968e0801eb6b7235f03cd78b902cf681ac0fdb7c26"
+          },
+          {
+            "file": "datamine/data/localization/fr.json",
+            "pointer": "//buff_fork_nitsa_effect",
+            "sha256": "77c0922458efa15a5c8f783e60b26d763b319dd413a53a3a9079691583e69713"
+          }
+        ],
+        "permanent_sources": [
+          [
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_Lv1/Default__Buff_Fork_Nitsa_Lv1_C.json",
+              "pointer": "/Properties/Modifiers/0",
+              "sha256": "a8e959549f648aafe9e3eab4676d28340033ea37464088f204f6f01812d91e91"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Nitsa/Cau_Fork_Nitsa_CritBase/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "9b1600e4329c8e3d2710dc095841692a022e5536cad3ccc191a399981b152881"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_Lv2/Default__Buff_Fork_Nitsa_Lv2_C.json",
+              "pointer": "/Properties/Modifiers/0",
+              "sha256": "21d603e31936efed4ad0d7b77800505cab84cb8b814316dd188b5ce53d32f794"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Nitsa/Cau_Fork_Nitsa_CritBase/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "9b1600e4329c8e3d2710dc095841692a022e5536cad3ccc191a399981b152881"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_Lv3/Default__Buff_Fork_Nitsa_Lv3_C.json",
+              "pointer": "/Properties/Modifiers/0",
+              "sha256": "9f45c705c0fc65d83e7928d53a4f7b7f33214ca029b51dc639f3b305d39a5d4b"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Nitsa/Cau_Fork_Nitsa_CritBase/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "9b1600e4329c8e3d2710dc095841692a022e5536cad3ccc191a399981b152881"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_Lv4/Default__Buff_Fork_Nitsa_Lv4_C.json",
+              "pointer": "/Properties/Modifiers/0",
+              "sha256": "456c28d0c56b1366a53369ad96618898ebc249d0be55f000022edb128b3890b4"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Nitsa/Cau_Fork_Nitsa_CritBase/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "9b1600e4329c8e3d2710dc095841692a022e5536cad3ccc191a399981b152881"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_Lv5/Default__Buff_Fork_Nitsa_Lv5_C.json",
+              "pointer": "/Properties/Modifiers/0",
+              "sha256": "6a79cf5c1b1f036dffd26b438f6c0e05d2e48a39fcbd7cba17fbcaa6ea6e337e"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Nitsa/Cau_Fork_Nitsa_CritBase/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "9b1600e4329c8e3d2710dc095841692a022e5536cad3ccc191a399981b152881"
+            },
+            {
+              "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
+              "pointer": "/Rows/buff_Nitsa_CritBase",
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
+            },
+            {
+              "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
+              "pointer": "/Rows/CritBase/bShowPercent",
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
+            }
+          ],
+          [
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_Lv1/Default__Buff_Fork_Nitsa_Lv1_C.json",
+              "pointer": "/Properties/Modifiers/1",
+              "sha256": "a8e959549f648aafe9e3eab4676d28340033ea37464088f204f6f01812d91e91"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Nitsa/Cau_Fork_Nitsa_Psychically/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "92ca4f3e193151938a830d8cbfc9e027ec0450b65b2664d71e2fdcbd9e5a7743"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_Lv2/Default__Buff_Fork_Nitsa_Lv2_C.json",
+              "pointer": "/Properties/Modifiers/1",
+              "sha256": "21d603e31936efed4ad0d7b77800505cab84cb8b814316dd188b5ce53d32f794"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Nitsa/Cau_Fork_Nitsa_Psychically/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "92ca4f3e193151938a830d8cbfc9e027ec0450b65b2664d71e2fdcbd9e5a7743"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_Lv3/Default__Buff_Fork_Nitsa_Lv3_C.json",
+              "pointer": "/Properties/Modifiers/1",
+              "sha256": "9f45c705c0fc65d83e7928d53a4f7b7f33214ca029b51dc639f3b305d39a5d4b"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Nitsa/Cau_Fork_Nitsa_Psychically/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "92ca4f3e193151938a830d8cbfc9e027ec0450b65b2664d71e2fdcbd9e5a7743"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_Lv4/Default__Buff_Fork_Nitsa_Lv4_C.json",
+              "pointer": "/Properties/Modifiers/1",
+              "sha256": "456c28d0c56b1366a53369ad96618898ebc249d0be55f000022edb128b3890b4"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Nitsa/Cau_Fork_Nitsa_Psychically/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "92ca4f3e193151938a830d8cbfc9e027ec0450b65b2664d71e2fdcbd9e5a7743"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_Lv5/Default__Buff_Fork_Nitsa_Lv5_C.json",
+              "pointer": "/Properties/Modifiers/1",
+              "sha256": "6a79cf5c1b1f036dffd26b438f6c0e05d2e48a39fcbd7cba17fbcaa6ea6e337e"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Nitsa/Cau_Fork_Nitsa_Psychically/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "92ca4f3e193151938a830d8cbfc9e027ec0450b65b2664d71e2fdcbd9e5a7743"
+            },
+            {
+              "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
+              "pointer": "/Rows/buff_Nitsa_Psychically",
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
+            },
+            {
+              "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
+              "pointer": "/Rows/DamageUpPsychicallyBase/bShowPercent",
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
+            }
+          ],
+          [
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_Lv1/Default__Buff_Fork_Nitsa_Lv1_C.json",
+              "pointer": "/Properties/Modifiers/2",
+              "sha256": "a8e959549f648aafe9e3eab4676d28340033ea37464088f204f6f01812d91e91"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Nitsa/Cau_Fork_Nitsa_Psyche/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "89e47199db1e04e2b273780f2febd3425e04ef4a319cc919aeca8987b2b6e3c3"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_Lv2/Default__Buff_Fork_Nitsa_Lv2_C.json",
+              "pointer": "/Properties/Modifiers/2",
+              "sha256": "21d603e31936efed4ad0d7b77800505cab84cb8b814316dd188b5ce53d32f794"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Nitsa/Cau_Fork_Nitsa_Psyche/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "89e47199db1e04e2b273780f2febd3425e04ef4a319cc919aeca8987b2b6e3c3"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_Lv3/Default__Buff_Fork_Nitsa_Lv3_C.json",
+              "pointer": "/Properties/Modifiers/2",
+              "sha256": "9f45c705c0fc65d83e7928d53a4f7b7f33214ca029b51dc639f3b305d39a5d4b"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Nitsa/Cau_Fork_Nitsa_Psyche/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "89e47199db1e04e2b273780f2febd3425e04ef4a319cc919aeca8987b2b6e3c3"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_Lv4/Default__Buff_Fork_Nitsa_Lv4_C.json",
+              "pointer": "/Properties/Modifiers/2",
+              "sha256": "456c28d0c56b1366a53369ad96618898ebc249d0be55f000022edb128b3890b4"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Nitsa/Cau_Fork_Nitsa_Psyche/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "89e47199db1e04e2b273780f2febd3425e04ef4a319cc919aeca8987b2b6e3c3"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Buff/Fork/Fork_Nitsa/Buff_Fork_Nitsa_Lv5/Default__Buff_Fork_Nitsa_Lv5_C.json",
+              "pointer": "/Properties/Modifiers/2",
+              "sha256": "6a79cf5c1b1f036dffd26b438f6c0e05d2e48a39fcbd7cba17fbcaa6ea6e337e"
+            },
+            {
+              "file": "datamine/data/abilities/Blueprints/Abilities/Calculation/Fork/Fork_Nitsa/Cau_Fork_Nitsa_Psyche/HTCustomCalculateBaseMagnitude.json",
+              "pointer": "/ScriptBytecode",
+              "sha256": "89e47199db1e04e2b273780f2febd3425e04ef4a319cc919aeca8987b2b6e3c3"
+            },
+            {
+              "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
+              "pointer": "/Rows/buff_Nitsa_Psyche",
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
+            },
+            {
+              "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
+              "pointer": "/Rows/DamageUpPsycheBase/bShowPercent",
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
+            }
+          ]
+        ]
       },
       "team_effects": []
     },
@@ -36047,17 +38342,17 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Prism_DamageUp2",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/DamageUpGeneralBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Prism_DamageUp2_CD",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             }
           ]
         },
@@ -36171,12 +38466,12 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_Prism_DamageUp1",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/DamageUpGeneralBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             }
           ]
         }
@@ -36187,33 +38482,33 @@
         "item": {
           "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkItemData.json",
           "pointer": "/Rows/fork_prism/ElementData",
-          "sha256": "ab8d44713d9f6b3d8934c4de81407d1a5814ad37b420ad1215201fe3b85aeaa3"
+          "sha256": "41ecf5843de22c6aa3f964edbcf91df7e0f7ee8f7177599940358509aaceb8ff"
         },
         "equipped_rank_sources": [
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_prism_1/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_prism_2/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_prism_3/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_prism_4/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_prism_5/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           }
         ],
         "behavior_sources": [
@@ -36260,12 +38555,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_prism_effect",
-            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
+            "sha256": "81c28531a55af771f761bb968e0801eb6b7235f03cd78b902cf681ac0fdb7c26"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_prism_effect",
-            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
+            "sha256": "77c0922458efa15a5c8f783e60b26d763b319dd413a53a3a9079691583e69713"
           }
         ],
         "permanent_sources": []
@@ -40403,17 +42698,17 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_TwinBirds_CritUp1",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/CritDamageBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_TwinBirds_CritUp1_CD",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             }
           ]
         },
@@ -40455,17 +42750,17 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_TwinBirds_CritUp3",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/CritDamageBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_TwinBirds_CritUp1_CD",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             }
           ]
         }
@@ -40476,33 +42771,33 @@
         "item": {
           "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkItemData.json",
           "pointer": "/Rows/fork_twinbirds/ElementData",
-          "sha256": "ab8d44713d9f6b3d8934c4de81407d1a5814ad37b420ad1215201fe3b85aeaa3"
+          "sha256": "41ecf5843de22c6aa3f964edbcf91df7e0f7ee8f7177599940358509aaceb8ff"
         },
         "equipped_rank_sources": [
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_twinbirds_1/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_twinbirds_2/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_twinbirds_3/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_twinbirds_4/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_twinbirds_5/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           }
         ],
         "behavior_sources": [
@@ -40544,12 +42839,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_TwinBirds_effect",
-            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
+            "sha256": "81c28531a55af771f761bb968e0801eb6b7235f03cd78b902cf681ac0fdb7c26"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_TwinBirds_effect",
-            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
+            "sha256": "77c0922458efa15a5c8f783e60b26d763b319dd413a53a3a9079691583e69713"
           }
         ],
         "permanent_sources": [
@@ -40607,12 +42902,12 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/Buff_TwinBirds_MagUp",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/MagBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             }
           ],
           [
@@ -40669,12 +42964,12 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/Buff_TwinBirds_PsycheUp",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/DamageUpPsycheBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             }
           ]
         ]
@@ -42237,17 +44532,17 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_worldrain_Mag",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/MagBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             },
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_worldrain_CD",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             }
           ]
         },
@@ -42401,12 +44696,12 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_worldrain_CosmosUp",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/DamageUpCosmosBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             }
           ]
         },
@@ -42560,12 +44855,12 @@
             {
               "file": "datamine/data/catalogs/DataTable/Fork/CT_ForkBuff.json",
               "pointer": "/Rows/buff_worldrain_CosmosUp",
-              "sha256": "ad5bc467e88f2d7c6ac248cfd27d7aa2e14701a5380f744ca1a32a8f20f1820d"
+              "sha256": "179c4721a5614b3f208e94e6985889601ce83f4d9db3c0906608112445b9eb22"
             },
             {
               "file": "datamine/data/catalogs/DataTable/PackData/ModifyData/DT_AttributeStaticData.json",
               "pointer": "/Rows/DamageUpCosmosBase/bShowPercent",
-              "sha256": "2a9b971b5196354afdfa1117cc18116b89545461250e5d00654ffd2bfcd2a879"
+              "sha256": "673c07f35bf9841dbe6e12c06beb43ffcb7ffce8a12b315abf35166fa3ad773c"
             }
           ]
         }
@@ -42576,33 +44871,33 @@
         "item": {
           "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkItemData.json",
           "pointer": "/Rows/fork_worldrain/ElementData",
-          "sha256": "ab8d44713d9f6b3d8934c4de81407d1a5814ad37b420ad1215201fe3b85aeaa3"
+          "sha256": "41ecf5843de22c6aa3f964edbcf91df7e0f7ee8f7177599940358509aaceb8ff"
         },
         "equipped_rank_sources": [
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_Worldrain_1/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_Worldrain_2/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_Worldrain_3/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_Worldrain_4/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           },
           {
             "file": "datamine/data/catalogs/DataTable/Fork/DT_ForkUpgradeStarDataTable.json",
             "pointer": "/Rows/upgradestar_pack_fork_Worldrain_5/Buffs/0/BuffObject/AssetPathName",
-            "sha256": "6de2c5fbfbdff96f59ba85003ef06040b5aa1a1f2df53b4ba9c0c68848ff72fe"
+            "sha256": "e7ef88258ccffaa7e4da349d3ed6f6b7df32ee4161a5b038798ba22efd85a9a6"
           }
         ],
         "behavior_sources": [
@@ -42639,12 +44934,12 @@
           {
             "file": "datamine/data/localization/en.json",
             "pointer": "//buff_fork_worldrain_effect",
-            "sha256": "4c6a8bba1fa0159a8cbbed910159de9392bc8ed7fd52dba92a3ed4c013720bcd"
+            "sha256": "81c28531a55af771f761bb968e0801eb6b7235f03cd78b902cf681ac0fdb7c26"
           },
           {
             "file": "datamine/data/localization/fr.json",
             "pointer": "//buff_fork_worldrain_effect",
-            "sha256": "98b8e266e51f5bd10b1477f195a0060e28c2512ed87eb4bdbe56d75e299c6fbf"
+            "sha256": "77c0922458efa15a5c8f783e60b26d763b319dd413a53a3a9079691583e69713"
           }
         ],
         "permanent_sources": []

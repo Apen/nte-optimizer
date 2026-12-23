@@ -7853,6 +7853,610 @@
         "HPMaxBase": 15514
       }
     },
+    "1044": {
+      "1:0": {
+        "AtkBase": 74,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 75,
+        "HPMaxBase": 1430
+      },
+      "2:0": {
+        "AtkBase": 78,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 81,
+        "HPMaxBase": 1544
+      },
+      "3:0": {
+        "AtkBase": 81,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 87,
+        "HPMaxBase": 1659
+      },
+      "4:0": {
+        "AtkBase": 85,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 93,
+        "HPMaxBase": 1773
+      },
+      "5:0": {
+        "AtkBase": 89,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 99,
+        "HPMaxBase": 1888
+      },
+      "6:0": {
+        "AtkBase": 93,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 105,
+        "HPMaxBase": 2002
+      },
+      "7:0": {
+        "AtkBase": 96,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 111,
+        "HPMaxBase": 2116
+      },
+      "8:0": {
+        "AtkBase": 100,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 117,
+        "HPMaxBase": 2231
+      },
+      "9:0": {
+        "AtkBase": 104,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 123,
+        "HPMaxBase": 2345
+      },
+      "10:0": {
+        "AtkBase": 107,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 129,
+        "HPMaxBase": 2460
+      },
+      "11:0": {
+        "AtkBase": 111,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 135,
+        "HPMaxBase": 2574
+      },
+      "12:0": {
+        "AtkBase": 115,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 141,
+        "HPMaxBase": 2688
+      },
+      "13:0": {
+        "AtkBase": 118,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 147,
+        "HPMaxBase": 2803
+      },
+      "14:0": {
+        "AtkBase": 122,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 153,
+        "HPMaxBase": 2917
+      },
+      "15:0": {
+        "AtkBase": 126,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 159,
+        "HPMaxBase": 3032
+      },
+      "16:0": {
+        "AtkBase": 130,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 165,
+        "HPMaxBase": 3146
+      },
+      "17:0": {
+        "AtkBase": 133,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 171,
+        "HPMaxBase": 3260
+      },
+      "18:0": {
+        "AtkBase": 137,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 177,
+        "HPMaxBase": 3375
+      },
+      "19:0": {
+        "AtkBase": 141,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 183,
+        "HPMaxBase": 3489
+      },
+      "20:0": {
+        "AtkBase": 144,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 189,
+        "HPMaxBase": 3604
+      },
+      "20:1": {
+        "AtkBase": 181,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 249,
+        "HPMaxBase": 4748
+      },
+      "21:1": {
+        "AtkBase": 185,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 255,
+        "HPMaxBase": 4862
+      },
+      "22:1": {
+        "AtkBase": 189,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 261,
+        "HPMaxBase": 4976
+      },
+      "23:1": {
+        "AtkBase": 192,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 267,
+        "HPMaxBase": 5091
+      },
+      "24:1": {
+        "AtkBase": 196,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 273,
+        "HPMaxBase": 5205
+      },
+      "25:1": {
+        "AtkBase": 200,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 279,
+        "HPMaxBase": 5320
+      },
+      "26:1": {
+        "AtkBase": 204,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 285,
+        "HPMaxBase": 5434
+      },
+      "27:1": {
+        "AtkBase": 207,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 291,
+        "HPMaxBase": 5548
+      },
+      "28:1": {
+        "AtkBase": 211,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 297,
+        "HPMaxBase": 5663
+      },
+      "29:1": {
+        "AtkBase": 215,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 303,
+        "HPMaxBase": 5777
+      },
+      "30:1": {
+        "AtkBase": 218,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 309,
+        "HPMaxBase": 5892
+      },
+      "30:2": {
+        "AtkBase": 255,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 369,
+        "HPMaxBase": 7036
+      },
+      "31:2": {
+        "AtkBase": 259,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 375,
+        "HPMaxBase": 7150
+      },
+      "32:2": {
+        "AtkBase": 263,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 381,
+        "HPMaxBase": 7264
+      },
+      "33:2": {
+        "AtkBase": 266,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 387,
+        "HPMaxBase": 7379
+      },
+      "34:2": {
+        "AtkBase": 270,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 393,
+        "HPMaxBase": 7493
+      },
+      "35:2": {
+        "AtkBase": 274,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 399,
+        "HPMaxBase": 7608
+      },
+      "36:2": {
+        "AtkBase": 278,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 405,
+        "HPMaxBase": 7722
+      },
+      "37:2": {
+        "AtkBase": 281,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 411,
+        "HPMaxBase": 7836
+      },
+      "38:2": {
+        "AtkBase": 285,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 417,
+        "HPMaxBase": 7951
+      },
+      "39:2": {
+        "AtkBase": 289,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 423,
+        "HPMaxBase": 8065
+      },
+      "40:2": {
+        "AtkBase": 292,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 429,
+        "HPMaxBase": 8180
+      },
+      "40:3": {
+        "AtkBase": 329,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 489,
+        "HPMaxBase": 9324
+      },
+      "41:3": {
+        "AtkBase": 333,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 495,
+        "HPMaxBase": 9438
+      },
+      "42:3": {
+        "AtkBase": 337,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 501,
+        "HPMaxBase": 9552
+      },
+      "43:3": {
+        "AtkBase": 340,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 507,
+        "HPMaxBase": 9667
+      },
+      "44:3": {
+        "AtkBase": 344,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 513,
+        "HPMaxBase": 9781
+      },
+      "45:3": {
+        "AtkBase": 348,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 519,
+        "HPMaxBase": 9896
+      },
+      "46:3": {
+        "AtkBase": 352,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 525,
+        "HPMaxBase": 10010
+      },
+      "47:3": {
+        "AtkBase": 355,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 531,
+        "HPMaxBase": 10124
+      },
+      "48:3": {
+        "AtkBase": 359,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 537,
+        "HPMaxBase": 10239
+      },
+      "49:3": {
+        "AtkBase": 363,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 543,
+        "HPMaxBase": 10353
+      },
+      "50:3": {
+        "AtkBase": 366,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 549,
+        "HPMaxBase": 10468
+      },
+      "50:4": {
+        "AtkBase": 403,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 609,
+        "HPMaxBase": 11612
+      },
+      "51:4": {
+        "AtkBase": 407,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 615,
+        "HPMaxBase": 11726
+      },
+      "52:4": {
+        "AtkBase": 411,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 621,
+        "HPMaxBase": 11840
+      },
+      "53:4": {
+        "AtkBase": 414,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 627,
+        "HPMaxBase": 11955
+      },
+      "54:4": {
+        "AtkBase": 418,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 633,
+        "HPMaxBase": 12069
+      },
+      "55:4": {
+        "AtkBase": 422,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 639,
+        "HPMaxBase": 12184
+      },
+      "56:4": {
+        "AtkBase": 426,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 645,
+        "HPMaxBase": 12298
+      },
+      "57:4": {
+        "AtkBase": 429,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 651,
+        "HPMaxBase": 12412
+      },
+      "58:4": {
+        "AtkBase": 433,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 657,
+        "HPMaxBase": 12527
+      },
+      "59:4": {
+        "AtkBase": 437,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 663,
+        "HPMaxBase": 12641
+      },
+      "60:4": {
+        "AtkBase": 440,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 669,
+        "HPMaxBase": 12756
+      },
+      "60:5": {
+        "AtkBase": 477,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 729,
+        "HPMaxBase": 13900
+      },
+      "61:5": {
+        "AtkBase": 481,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 735,
+        "HPMaxBase": 14014
+      },
+      "62:5": {
+        "AtkBase": 485,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 741,
+        "HPMaxBase": 14128
+      },
+      "63:5": {
+        "AtkBase": 488,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 747,
+        "HPMaxBase": 14243
+      },
+      "64:5": {
+        "AtkBase": 492,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 753,
+        "HPMaxBase": 14357
+      },
+      "65:5": {
+        "AtkBase": 496,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 759,
+        "HPMaxBase": 14472
+      },
+      "66:5": {
+        "AtkBase": 500,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 765,
+        "HPMaxBase": 14586
+      },
+      "67:5": {
+        "AtkBase": 503,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 771,
+        "HPMaxBase": 14700
+      },
+      "68:5": {
+        "AtkBase": 507,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 777,
+        "HPMaxBase": 14815
+      },
+      "69:5": {
+        "AtkBase": 511,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 783,
+        "HPMaxBase": 14929
+      },
+      "70:5": {
+        "AtkBase": 514,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 789,
+        "HPMaxBase": 15044
+      },
+      "70:6": {
+        "AtkBase": 551,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 849,
+        "HPMaxBase": 16188
+      },
+      "71:6": {
+        "AtkBase": 555,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 855,
+        "HPMaxBase": 16302
+      },
+      "72:6": {
+        "AtkBase": 559,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 861,
+        "HPMaxBase": 16416
+      },
+      "73:6": {
+        "AtkBase": 562,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 867,
+        "HPMaxBase": 16531
+      },
+      "74:6": {
+        "AtkBase": 566,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 873,
+        "HPMaxBase": 16645
+      },
+      "75:6": {
+        "AtkBase": 570,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 879,
+        "HPMaxBase": 16760
+      },
+      "76:6": {
+        "AtkBase": 574,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 885,
+        "HPMaxBase": 16874
+      },
+      "77:6": {
+        "AtkBase": 577,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 891,
+        "HPMaxBase": 16988
+      },
+      "78:6": {
+        "AtkBase": 581,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 897,
+        "HPMaxBase": 17103
+      },
+      "79:6": {
+        "AtkBase": 585,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 903,
+        "HPMaxBase": 17217
+      },
+      "80:6": {
+        "AtkBase": 588,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 909,
+        "HPMaxBase": 17332
+      }
+    },
     "1046": {
       "1:0": {
         "AtkBase": 85,
@@ -16307,6 +16911,610 @@
         "CritDamageBase": 0.5,
         "DefBase": 897,
         "HPMaxBase": 16120
+      }
+    },
+    "1078": {
+      "1:0": {
+        "AtkBase": 82,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 74,
+        "HPMaxBase": 1300
+      },
+      "2:0": {
+        "AtkBase": 86,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 80,
+        "HPMaxBase": 1404
+      },
+      "3:0": {
+        "AtkBase": 90,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 86,
+        "HPMaxBase": 1508
+      },
+      "4:0": {
+        "AtkBase": 94,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 92,
+        "HPMaxBase": 1612
+      },
+      "5:0": {
+        "AtkBase": 98,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 98,
+        "HPMaxBase": 1716
+      },
+      "6:0": {
+        "AtkBase": 103,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 104,
+        "HPMaxBase": 1820
+      },
+      "7:0": {
+        "AtkBase": 107,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 110,
+        "HPMaxBase": 1924
+      },
+      "8:0": {
+        "AtkBase": 111,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 115,
+        "HPMaxBase": 2028
+      },
+      "9:0": {
+        "AtkBase": 115,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 121,
+        "HPMaxBase": 2132
+      },
+      "10:0": {
+        "AtkBase": 119,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 127,
+        "HPMaxBase": 2236
+      },
+      "11:0": {
+        "AtkBase": 123,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 133,
+        "HPMaxBase": 2340
+      },
+      "12:0": {
+        "AtkBase": 127,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 139,
+        "HPMaxBase": 2444
+      },
+      "13:0": {
+        "AtkBase": 131,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 145,
+        "HPMaxBase": 2548
+      },
+      "14:0": {
+        "AtkBase": 135,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 151,
+        "HPMaxBase": 2652
+      },
+      "15:0": {
+        "AtkBase": 139,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 157,
+        "HPMaxBase": 2756
+      },
+      "16:0": {
+        "AtkBase": 144,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 163,
+        "HPMaxBase": 2860
+      },
+      "17:0": {
+        "AtkBase": 148,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 169,
+        "HPMaxBase": 2964
+      },
+      "18:0": {
+        "AtkBase": 152,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 175,
+        "HPMaxBase": 3068
+      },
+      "19:0": {
+        "AtkBase": 156,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 181,
+        "HPMaxBase": 3172
+      },
+      "20:0": {
+        "AtkBase": 160,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 186,
+        "HPMaxBase": 3276
+      },
+      "20:1": {
+        "AtkBase": 201,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 245,
+        "HPMaxBase": 4316
+      },
+      "21:1": {
+        "AtkBase": 205,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 251,
+        "HPMaxBase": 4420
+      },
+      "22:1": {
+        "AtkBase": 209,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 257,
+        "HPMaxBase": 4524
+      },
+      "23:1": {
+        "AtkBase": 213,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 263,
+        "HPMaxBase": 4628
+      },
+      "24:1": {
+        "AtkBase": 217,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 269,
+        "HPMaxBase": 4732
+      },
+      "25:1": {
+        "AtkBase": 221,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 275,
+        "HPMaxBase": 4836
+      },
+      "26:1": {
+        "AtkBase": 226,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 281,
+        "HPMaxBase": 4940
+      },
+      "27:1": {
+        "AtkBase": 230,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 287,
+        "HPMaxBase": 5044
+      },
+      "28:1": {
+        "AtkBase": 234,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 293,
+        "HPMaxBase": 5148
+      },
+      "29:1": {
+        "AtkBase": 238,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 299,
+        "HPMaxBase": 5252
+      },
+      "30:1": {
+        "AtkBase": 242,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 305,
+        "HPMaxBase": 5356
+      },
+      "30:2": {
+        "AtkBase": 283,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 364,
+        "HPMaxBase": 6396
+      },
+      "31:2": {
+        "AtkBase": 287,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 370,
+        "HPMaxBase": 6500
+      },
+      "32:2": {
+        "AtkBase": 291,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 376,
+        "HPMaxBase": 6604
+      },
+      "33:2": {
+        "AtkBase": 295,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 381,
+        "HPMaxBase": 6708
+      },
+      "34:2": {
+        "AtkBase": 299,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 387,
+        "HPMaxBase": 6812
+      },
+      "35:2": {
+        "AtkBase": 303,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 393,
+        "HPMaxBase": 6916
+      },
+      "36:2": {
+        "AtkBase": 308,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 399,
+        "HPMaxBase": 7020
+      },
+      "37:2": {
+        "AtkBase": 312,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 405,
+        "HPMaxBase": 7124
+      },
+      "38:2": {
+        "AtkBase": 316,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 411,
+        "HPMaxBase": 7228
+      },
+      "39:2": {
+        "AtkBase": 320,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 417,
+        "HPMaxBase": 7332
+      },
+      "40:2": {
+        "AtkBase": 324,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 423,
+        "HPMaxBase": 7436
+      },
+      "40:3": {
+        "AtkBase": 365,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 483,
+        "HPMaxBase": 8476
+      },
+      "41:3": {
+        "AtkBase": 369,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 489,
+        "HPMaxBase": 8580
+      },
+      "42:3": {
+        "AtkBase": 373,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 495,
+        "HPMaxBase": 8684
+      },
+      "43:3": {
+        "AtkBase": 377,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 501,
+        "HPMaxBase": 8788
+      },
+      "44:3": {
+        "AtkBase": 381,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 507,
+        "HPMaxBase": 8892
+      },
+      "45:3": {
+        "AtkBase": 385,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 512,
+        "HPMaxBase": 8996
+      },
+      "46:3": {
+        "AtkBase": 390,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 518,
+        "HPMaxBase": 9100
+      },
+      "47:3": {
+        "AtkBase": 394,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 524,
+        "HPMaxBase": 9204
+      },
+      "48:3": {
+        "AtkBase": 398,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 530,
+        "HPMaxBase": 9308
+      },
+      "49:3": {
+        "AtkBase": 402,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 536,
+        "HPMaxBase": 9412
+      },
+      "50:3": {
+        "AtkBase": 406,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 542,
+        "HPMaxBase": 9516
+      },
+      "50:4": {
+        "AtkBase": 447,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 601,
+        "HPMaxBase": 10556
+      },
+      "51:4": {
+        "AtkBase": 451,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 607,
+        "HPMaxBase": 10660
+      },
+      "52:4": {
+        "AtkBase": 455,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 613,
+        "HPMaxBase": 10764
+      },
+      "53:4": {
+        "AtkBase": 459,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 619,
+        "HPMaxBase": 10868
+      },
+      "54:4": {
+        "AtkBase": 463,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 625,
+        "HPMaxBase": 10972
+      },
+      "55:4": {
+        "AtkBase": 467,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 631,
+        "HPMaxBase": 11076
+      },
+      "56:4": {
+        "AtkBase": 472,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 637,
+        "HPMaxBase": 11180
+      },
+      "57:4": {
+        "AtkBase": 476,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 643,
+        "HPMaxBase": 11284
+      },
+      "58:4": {
+        "AtkBase": 480,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 648,
+        "HPMaxBase": 11388
+      },
+      "59:4": {
+        "AtkBase": 484,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 654,
+        "HPMaxBase": 11492
+      },
+      "60:4": {
+        "AtkBase": 488,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 660,
+        "HPMaxBase": 11596
+      },
+      "60:5": {
+        "AtkBase": 529,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 719,
+        "HPMaxBase": 12636
+      },
+      "61:5": {
+        "AtkBase": 533,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 725,
+        "HPMaxBase": 12740
+      },
+      "62:5": {
+        "AtkBase": 537,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 731,
+        "HPMaxBase": 12844
+      },
+      "63:5": {
+        "AtkBase": 541,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 737,
+        "HPMaxBase": 12948
+      },
+      "64:5": {
+        "AtkBase": 545,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 743,
+        "HPMaxBase": 13052
+      },
+      "65:5": {
+        "AtkBase": 549,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 749,
+        "HPMaxBase": 13156
+      },
+      "66:5": {
+        "AtkBase": 554,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 755,
+        "HPMaxBase": 13260
+      },
+      "67:5": {
+        "AtkBase": 558,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 761,
+        "HPMaxBase": 13364
+      },
+      "68:5": {
+        "AtkBase": 562,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 767,
+        "HPMaxBase": 13468
+      },
+      "69:5": {
+        "AtkBase": 566,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 773,
+        "HPMaxBase": 13572
+      },
+      "70:5": {
+        "AtkBase": 570,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 778,
+        "HPMaxBase": 13676
+      },
+      "70:6": {
+        "AtkBase": 611,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 837,
+        "HPMaxBase": 14716
+      },
+      "71:6": {
+        "AtkBase": 615,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 843,
+        "HPMaxBase": 14820
+      },
+      "72:6": {
+        "AtkBase": 619,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 849,
+        "HPMaxBase": 14924
+      },
+      "73:6": {
+        "AtkBase": 623,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 855,
+        "HPMaxBase": 15028
+      },
+      "74:6": {
+        "AtkBase": 627,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 861,
+        "HPMaxBase": 15132
+      },
+      "75:6": {
+        "AtkBase": 631,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 867,
+        "HPMaxBase": 15236
+      },
+      "76:6": {
+        "AtkBase": 636,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 873,
+        "HPMaxBase": 15340
+      },
+      "77:6": {
+        "AtkBase": 640,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 879,
+        "HPMaxBase": 15444
+      },
+      "78:6": {
+        "AtkBase": 644,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 885,
+        "HPMaxBase": 15548
+      },
+      "79:6": {
+        "AtkBase": 648,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 891,
+        "HPMaxBase": 15652
+      },
+      "80:6": {
+        "AtkBase": 652,
+        "CritBase": 0.05,
+        "CritDamageBase": 0.5,
+        "DefBase": 897,
+        "HPMaxBase": 15756
       }
     },
     "1090": {

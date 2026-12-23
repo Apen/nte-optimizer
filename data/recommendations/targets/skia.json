@@ -56,7 +56,8 @@
   "arcs": [
     {
       "rank": 3,
-      "name": "Watch Your Heads!"
+      "name": "Watch Your Heads!",
+      "refinement": "M5"
     }
   ],
   "sets": [

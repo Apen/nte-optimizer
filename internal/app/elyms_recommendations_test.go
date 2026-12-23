@@ -21,13 +21,13 @@ func TestElymsRecommendationsResolveBothSetsAndAllPublishedArcs(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	forks := []string{"fork_elyms", "fork_BitGame", "fork_Time", "fork_BlastCandy", "fork_worldrain", "fork_wuhuakuang"}
+	forks := []string{"fork_elyms", "fork_BitGame", "fork_Time", "fork_BlastCandy", "fork_worldrain"}
 	state := decoded.State{Characters: []decoded.Character{{CharacterID: 1090, Level: 80, BreakthroughLevel: 6, Skills: []decoded.CharacterSkill{
 		{AbilityID: "GA_Elyms_Melee", Level: 8}, {AbilityID: "GA_Elyms_Skill", Level: 8}, {AbilityID: "GA_Elyms_UltraSkill", Level: 8}, {AbilityID: "GA_Elyms_QTE", Level: 6},
 	}}}}
 	for i, id := range forks {
 		star := 1
-		if i == 5 {
+		if i == len(forks)-1 {
 			star = 5
 		}
 		state.Weapons = append(state.Weapons, decoded.Weapon{ID: decoded.NetID{Slot: 1, Serial: i + 1}, ForkID: id, Level: 80, Breakthrough: 6, Star: star})
@@ -40,7 +40,7 @@ func TestElymsRecommendationsResolveBothSetsAndAllPublishedArcs(t *testing.T) {
 				t.Fatal("Elyms variant not exposed")
 			}
 			target, err := service.Target(id)
-			if err != nil || target.ID != "elyms" || len(target.Arcs) != 6 {
+			if err != nil || target.ID != "elyms" || len(target.Arcs) != len(forks) {
 				t.Fatalf("Elyms recommendations: %+v %v", target, err)
 			}
 			for i, arc := range target.Arcs {

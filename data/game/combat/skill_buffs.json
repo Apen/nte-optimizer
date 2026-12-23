@@ -19522,7 +19522,19 @@
           "kind": "reviewed_description",
           "file": "localization/fr.json",
           "pointer": "/Fadia_SkillDes/GA_Fadia_Passive_1_des",
-          "sha256": "6d802e09eb2133aaba04c6d3a5d4ada4823b8297a92acc1a13de821ef9733943"
+          "sha256": "6971edef2a7a42bcda892a56bd2ed33f0f4915446cac91922f82065d90bf3169",
+          "reviewed_variants": [
+            {
+              "game_version": "1.6-20261223",
+              "sha256": "6971edef2a7a42bcda892a56bd2ed33f0f4915446cac91922f82065d90bf3169",
+              "review": "1.6 French localization changes typography or terminology while preserving the reviewed values, recipients, conditions and timing."
+            }
+          ],
+          "selected_review": {
+            "game_version": "1.6-20261223",
+            "sha256": "6971edef2a7a42bcda892a56bd2ed33f0f4915446cac91922f82065d90bf3169",
+            "review": "1.6 French localization changes typography or terminology while preserving the reviewed values, recipients, conditions and timing."
+          }
         }
       ]
     },
@@ -19978,7 +19990,19 @@
           "kind": "reviewed_description",
           "file": "localization/fr.json",
           "pointer": "/Haniel_SkillDes/GA_Haniel_Passive_1_des",
-          "sha256": "e549f8a980cc77f823497298bb7f83eb35be331391d2431001e31f85a8e46448"
+          "sha256": "0618b8567925fdf36e72dc0c640cd87cc61a31dd0d8b25b4533477aa88482179",
+          "reviewed_variants": [
+            {
+              "game_version": "1.6-20261223",
+              "sha256": "0618b8567925fdf36e72dc0c640cd87cc61a31dd0d8b25b4533477aa88482179",
+              "review": "1.6 French localization changes typography or terminology while preserving the reviewed values, recipients, conditions and timing."
+            }
+          ],
+          "selected_review": {
+            "game_version": "1.6-20261223",
+            "sha256": "0618b8567925fdf36e72dc0c640cd87cc61a31dd0d8b25b4533477aa88482179",
+            "review": "1.6 French localization changes typography or terminology while preserving the reviewed values, recipients, conditions and timing."
+          }
         }
       ]
     }

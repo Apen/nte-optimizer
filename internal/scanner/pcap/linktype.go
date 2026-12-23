@@ -12,7 +12,7 @@ func NormalizePacketMonitorFrame(data []byte) []byte {
 // On Wi-Fi adapters pktmon can record native 802.11 frames while labelling the
 // interface as Ethernet. The decoders expect Ethernet II, so 802.11 data and
 // raw IP frames are rewritten with an Ethernet header. Invalid raw IP is
-// discarded. Protected and other unrecognised frames are left unchanged.
+// discarded. Pktmon can retain the Protected flag after decrypting a frame.
 
 const (
 	linkTypeEthernet  = 1
@@ -60,7 +60,7 @@ func normalizeFrame(linkType uint16, data []byte, scratch []byte) (frame []byte,
 		}
 		return withEthernetHeader(scratch, nil, nil, etherType, data), frameRawIP
 	case linkTypeIEEE80211:
-		if out, ok := ieee80211ToEthernet(data, scratch); ok {
+		if out, ok := ieee80211ToEthernet(data, scratch, false); ok {
 			return out, frameIEEE80211
 		}
 	case linkTypeEthernet:
@@ -73,7 +73,7 @@ func normalizeFrame(linkType uint16, data []byte, scratch []byte) (frame []byte,
 		}
 		// In a native Wi-Fi frame, bytes 12-13 belong to a MAC address.
 		// An EtherType alone is not enough to rule out a Wi-Fi frame.
-		if out, ok := ieee80211ToEthernet(data, scratch); ok {
+		if out, ok := ieee80211ToEthernet(data, scratch, true); ok {
 			return out, frameIEEE80211
 		}
 		if plausibleEtherType(etherType) {
@@ -107,12 +107,13 @@ func validIPHeader(data []byte) uint16 {
 
 // ieee80211ToEthernet converts an unencrypted 802.11 data frame carrying an
 // LLC/SNAP header into Ethernet II.
-func ieee80211ToEthernet(d []byte, scratch []byte) ([]byte, bool) {
+func ieee80211ToEthernet(d []byte, scratch []byte, pktmon bool) ([]byte, bool) {
 	if len(d) < 24 {
 		return nil, false
 	}
 	fc0, fc1 := d[0], d[1]
-	if fc0&0x0f != 0x08 || fc1&0x40 != 0 { // not a version-zero data frame, or protected
+	protected := fc1&0x40 != 0
+	if fc0&0x0f != 0x08 || (protected && !pktmon) {
 		return nil, false
 	}
 	subtype := fc0 >> 4
@@ -139,6 +140,11 @@ func ieee80211ToEthernet(d []byte, scratch []byte) ([]byte, bool) {
 	}
 	etherType := binary.BigEndian.Uint16(llc[6:8])
 	if !plausibleEtherType(etherType) {
+		return nil, false
+	}
+	// An Ethernet-labelled Pktmon frame may already contain decrypted IP data.
+	// Require both the SNAP header and a complete matching IP header in this case.
+	if protected && (etherType != 0x0800 && etherType != 0x86dd || validIPHeader(d[hdr+8:]) != etherType) {
 		return nil, false
 	}
 	addr1, addr2, addr3 := d[4:10], d[10:16], d[16:22]

@@ -213,6 +213,41 @@ func TestPublishedArcTriggersKeepTheirExactRecipientsAndStats(t *testing.T) {
 	}
 }
 
+func TestMoonlightVariationsAppliesBothBuffsOnlyToConfirmedHealedTarget(t *testing.T) {
+	service, arcs, labels := loadArcExportFixture(t)
+	weapon := decoded.Weapon{ForkID: "fork_ellie", Star: 1}
+	team := &teamScenario{allies: []TeamAlly{{CharacterID: 1044}}, gear: map[int]teamGear{1044: {arc: &weapon}}}
+	effects, err := service.collectArcScenarioEffects(arcs, 1078, nil, team)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sources := map[string][]nte.Stat{}
+	if _, err := applyArcScenario(arcs, 1078, effects, nil, labels, sources); err != nil || len(sources[optimizer.ArcScenarioSource]) != 0 {
+		t.Fatalf("unconfirmed heal applied a buff: %v, %v", sources, err)
+	}
+	key := ArcConditionKey{CharacterID: 1044, ForkID: "fork_ellie", Trigger: "wearer_heals_target"}
+	selected, err := arcConditionSelections(effects, []ArcConditionSelection{{ArcConditionKey: key, Stacks: 40}}, labels)
+	if err != nil {
+		t.Fatal(err)
+	}
+	result, err := applyArcScenario(arcs, 1078, effects, selected, labels, sources)
+	if err != nil || len(result.rows) != 2 || len(sources[optimizer.ArcScenarioSource]) != 2 {
+		t.Fatalf("confirmed heal did not apply both modifiers: %v, %v", result, err)
+	}
+	for _, row := range result.rows {
+		if row.Duration != 20 || row.CharacterID != 1044 {
+			t.Errorf("unexpected healed-target preview: %+v", row)
+		}
+	}
+	for _, want := range []nte.Stat{{PropertyID: "DamageUpGeneralBase", Value: .12, Percent: true}, {PropertyID: "MagBase", Value: 40}} {
+		if !slices.ContainsFunc(sources[optimizer.ArcScenarioSource], func(stat nte.Stat) bool {
+			return stat.PropertyID == want.PropertyID && stat.Percent == want.Percent && math.Abs(stat.Value-want.Value) < 1e-9
+		}) {
+			t.Errorf("missing healed-target stat %+v", want)
+		}
+	}
+}
+
 func TestPublishedGoodBoyArcConfirmsTheBaseOnce(t *testing.T) {
 	const fork = "fork_mofeikesi"
 	const first, second, recipient = 1003, 1008, 1036

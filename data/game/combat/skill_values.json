@@ -17409,6 +17409,1328 @@
       ],
       "status": "source_skill_cards"
     },
+    "1044": {
+      "abilities": [
+        {
+          "activation_effect": null,
+          "ability_id": "GA_Eri044_Melee",
+          "category": "active",
+          "name": {
+            "table": "skill_values",
+            "key": "1044__GA_Eri044_Melee__name"
+          },
+          "lines": [
+            {
+              "id": "1044__GA_Eri044_Melee__0",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Melee__0__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Melee__0__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Eri044_Melee1_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "hp",
+                  "values_by_level": [
+                    0.0088,
+                    0.0095,
+                    0.0103,
+                    0.0111,
+                    0.012,
+                    0.0129,
+                    0.014,
+                    0.0151,
+                    0.0163,
+                    0.0176,
+                    0.019,
+                    0.0205,
+                    0.0222
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1044__GA_Eri044_Melee__1",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Melee__1__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Melee__1__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Eri044_Melee2_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "hp",
+                  "values_by_level": [
+                    0.0047,
+                    0.0051,
+                    0.0055,
+                    0.0059,
+                    0.0064,
+                    0.0069,
+                    0.0075,
+                    0.0081,
+                    0.0087,
+                    0.0094,
+                    0.0101,
+                    0.011,
+                    0.0118
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 1,
+                  "source_id": "GE_Player_Eri044_Melee2_1_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "hp",
+                  "values_by_level": [
+                    0.0025,
+                    0.0027,
+                    0.0029,
+                    0.0031,
+                    0.0034,
+                    0.0037,
+                    0.004,
+                    0.0043,
+                    0.0046,
+                    0.005,
+                    0.0054,
+                    0.0058,
+                    0.0063
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1044__GA_Eri044_Melee__2",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Melee__2__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Melee__2__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Eri044_Melee3_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "hp",
+                  "values_by_level": [
+                    0.0094,
+                    0.0102,
+                    0.011,
+                    0.0118,
+                    0.0128,
+                    0.0138,
+                    0.0149,
+                    0.0161,
+                    0.0174,
+                    0.0188,
+                    0.0203,
+                    0.0219,
+                    0.0237
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1044__GA_Eri044_Melee__3",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Melee__3__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Melee__3__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Eri044_Melee4_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "hp",
+                  "values_by_level": [
+                    0.0299,
+                    0.0323,
+                    0.0349,
+                    0.0377,
+                    0.0407,
+                    0.0439,
+                    0.0474,
+                    0.0512,
+                    0.0553,
+                    0.0598,
+                    0.0646,
+                    0.0697,
+                    0.0753
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 1,
+                  "source_id": "GE_Player_Eri044_Melee4_baojun_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "hp",
+                  "values_by_level": [
+                    0.0064,
+                    0.0069,
+                    0.0075,
+                    0.0081,
+                    0.0087,
+                    0.0094,
+                    0.0102,
+                    0.011,
+                    0.0118,
+                    0.0128,
+                    0.0138,
+                    0.0149,
+                    0.0161
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1044__GA_Eri044_Melee__4",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Melee__4__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Melee__4__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Eri044_Melee5_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "hp",
+                  "values_by_level": [
+                    0.0072,
+                    0.0078,
+                    0.0084,
+                    0.0091,
+                    0.0098,
+                    0.0106,
+                    0.0114,
+                    0.0123,
+                    0.0133,
+                    0.0144,
+                    0.0155,
+                    0.0168,
+                    0.0181
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1044__GA_Eri044_Melee__5",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Melee__5__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Melee__5__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Eri044_AirAttack_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "hp",
+                  "values_by_level": [
+                    0.0029,
+                    0.0031,
+                    0.0034,
+                    0.0037,
+                    0.0039,
+                    0.0043,
+                    0.0046,
+                    0.005,
+                    0.0054,
+                    0.0058,
+                    0.0063,
+                    0.0068,
+                    0.0073
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1044__GA_Eri044_Melee__6",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Melee__6__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Melee__6__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Eri044_PerfectEvadeAttack_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "hp",
+                  "values_by_level": [
+                    0.0044,
+                    0.0048,
+                    0.0051,
+                    0.0055,
+                    0.006,
+                    0.0065,
+                    0.007,
+                    0.0075,
+                    0.0081,
+                    0.0088,
+                    0.0095,
+                    0.0103,
+                    0.0111
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "activation_effect": null,
+          "ability_id": "GA_Eri044_Skill",
+          "category": "active",
+          "name": {
+            "table": "skill_values",
+            "key": "1044__GA_Eri044_Skill__name"
+          },
+          "lines": [
+            {
+              "id": "1044__GA_Eri044_Skill__0",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Skill__0__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Skill__0__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Eri044_Skill1_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "hp",
+                  "values_by_level": [
+                    0.0486,
+                    0.0525,
+                    0.0567,
+                    0.0612,
+                    0.0661,
+                    0.0714,
+                    0.0771,
+                    0.0833,
+                    0.09,
+                    0.0972,
+                    0.1049,
+                    0.1133,
+                    0.1224
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 1,
+                  "source_id": "GE_Player_Eri044_Skill2_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "hp",
+                  "values_by_level": [
+                    0.0717,
+                    0.0774,
+                    0.0836,
+                    0.0903,
+                    0.0975,
+                    0.1054,
+                    0.1138,
+                    0.1229,
+                    0.1327,
+                    0.1433,
+                    0.1548,
+                    0.1672,
+                    0.1806
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1044__GA_Eri044_Skill__1",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Skill__1__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Skill__1__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Buff_Player_Eri044_E_RecoverHPInstant",
+                  "source_kind": "effect_curve",
+                  "percent": true,
+                  "values_by_level": [
+                    0.11,
+                    0.11,
+                    0.11,
+                    0.11,
+                    0.11,
+                    0.11,
+                    0.11,
+                    0.11,
+                    0.11,
+                    0.11,
+                    0.11,
+                    0.11,
+                    0.11
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1044__GA_Eri044_Skill__2",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Skill__2__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Skill__2__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Buff_Player_Eri044_E_CheerValue",
+                  "source_kind": "effect_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    40,
+                    40,
+                    40,
+                    40,
+                    40,
+                    40,
+                    40,
+                    40,
+                    40,
+                    40,
+                    40,
+                    40,
+                    40
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1044__GA_Eri044_Skill__3",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Skill__3__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_Skill__3__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GA_Ellie_Skill",
+                  "source_kind": "cooldown_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    16,
+                    16,
+                    16,
+                    16,
+                    16,
+                    16,
+                    16,
+                    16,
+                    16,
+                    16,
+                    16,
+                    16,
+                    16
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "activation_effect": null,
+          "ability_id": "GA_Eri044_UltraSkill",
+          "category": "active",
+          "name": {
+            "table": "skill_values",
+            "key": "1044__GA_Eri044_UltraSkill__name"
+          },
+          "lines": [
+            {
+              "id": "1044__GA_Eri044_UltraSkill__0",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__0__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__0__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Eri044_UltraSkill1_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "hp",
+                  "values_by_level": [
+                    0.0115,
+                    0.0124,
+                    0.0134,
+                    0.0145,
+                    0.0156,
+                    0.0169,
+                    0.0182,
+                    0.0197,
+                    0.0213,
+                    0.023,
+                    0.0248,
+                    0.0268,
+                    0.029
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 1,
+                  "source_id": "GE_Player_Eri044_UltraSkill2_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "hp",
+                  "values_by_level": [
+                    0.0661,
+                    0.0714,
+                    0.0771,
+                    0.0833,
+                    0.0899,
+                    0.0971,
+                    0.1049,
+                    0.1133,
+                    0.1223,
+                    0.1321,
+                    0.1427,
+                    0.1541,
+                    0.1665
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 2,
+                  "source_id": "GE_Player_Eri044_UltraSkill3_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "hp",
+                  "values_by_level": [
+                    0.0689,
+                    0.0744,
+                    0.0804,
+                    0.0868,
+                    0.0937,
+                    0.1012,
+                    0.1093,
+                    0.1181,
+                    0.1275,
+                    0.1377,
+                    0.1487,
+                    0.1606,
+                    0.1735
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 3,
+                  "source_id": "GE_Player_Eri044_UltraSkill4_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "hp",
+                  "values_by_level": [
+                    0.0888,
+                    0.0959,
+                    0.1036,
+                    0.1119,
+                    0.1208,
+                    0.1305,
+                    0.1409,
+                    0.1522,
+                    0.1644,
+                    0.1775,
+                    0.1917,
+                    0.207,
+                    0.2236
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 4,
+                  "source_id": "GE_Player_Eri044_UltraSkill5_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "hp",
+                  "values_by_level": [
+                    0.0707,
+                    0.0764,
+                    0.0825,
+                    0.0891,
+                    0.0962,
+                    0.1039,
+                    0.1122,
+                    0.1212,
+                    0.1309,
+                    0.1413,
+                    0.1526,
+                    0.1648,
+                    0.178
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 5,
+                  "source_id": "GE_Player_Eri044_UltraSkill6_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "hp",
+                  "values_by_level": [
+                    0.0273,
+                    0.0295,
+                    0.0318,
+                    0.0344,
+                    0.0371,
+                    0.0401,
+                    0.0433,
+                    0.0468,
+                    0.0505,
+                    0.0546,
+                    0.0589,
+                    0.0637,
+                    0.0687
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1044__GA_Eri044_UltraSkill__1",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__1__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__1__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GA_Ellie_UltraSkill",
+                  "source_kind": "cooldown_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1044__GA_Eri044_UltraSkill__2",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__2__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__2__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GA_Eri044_UltraSkill",
+                  "source_kind": "skill_cost",
+                  "percent": false,
+                  "values_by_level": [
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1044__GA_Eri044_UltraSkill__3",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__3__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__3__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Buff_Player_Eri044_Audience_Duration",
+                  "source_kind": "effect_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1044__GA_Eri044_UltraSkill__4",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__4__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__4__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Buff_Player_Eri044_Q_Spotlight_Duration",
+                  "source_kind": "effect_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    25,
+                    25,
+                    25,
+                    25,
+                    25,
+                    25,
+                    25,
+                    25,
+                    25,
+                    25,
+                    25,
+                    25,
+                    25
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1044__GA_Eri044_UltraSkill__5",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__5__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__5__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "EllieLogic_Q_Spotlight_TransferCount",
+                  "source_kind": "effect_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1044__GA_Eri044_UltraSkill__6",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__6__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__6__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "EllieLogic_Audience_SettlementInterval",
+                  "source_kind": "effect_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1044__GA_Eri044_UltraSkill__7",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__7__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__7__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "EllieLogic_Audience_SpreadCapRatio",
+                  "source_kind": "effect_curve",
+                  "percent": true,
+                  "values_by_level": [
+                    10,
+                    10,
+                    10,
+                    10,
+                    10,
+                    10,
+                    10,
+                    10,
+                    10,
+                    10,
+                    10,
+                    10,
+                    10
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1044__GA_Eri044_UltraSkill__8",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__8__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__8__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Ellie_Q_TeamHeal_Tier1_Show",
+                  "source_kind": "effect_curve",
+                  "percent": true,
+                  "values_by_level": [
+                    0.06,
+                    0.06,
+                    0.06,
+                    0.06,
+                    0.06,
+                    0.06,
+                    0.06,
+                    0.06,
+                    0.06,
+                    0.06,
+                    0.06,
+                    0.06,
+                    0.06
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 1,
+                  "source_id": "Ellie_Q_TeamHeal_Tier2_Show",
+                  "source_kind": "effect_curve",
+                  "percent": true,
+                  "values_by_level": [
+                    0.09,
+                    0.09,
+                    0.09,
+                    0.09,
+                    0.09,
+                    0.09,
+                    0.09,
+                    0.09,
+                    0.09,
+                    0.09,
+                    0.09,
+                    0.09,
+                    0.09
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 2,
+                  "source_id": "Ellie_Q_TeamHeal_Tier3_Show",
+                  "source_kind": "effect_curve",
+                  "percent": true,
+                  "values_by_level": [
+                    0.12,
+                    0.12,
+                    0.12,
+                    0.12,
+                    0.12,
+                    0.12,
+                    0.12,
+                    0.12,
+                    0.12,
+                    0.12,
+                    0.12,
+                    0.12,
+                    0.12
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 3,
+                  "source_id": "Ellie_Q_TeamHeal_Tier4_Show",
+                  "source_kind": "effect_curve",
+                  "percent": true,
+                  "values_by_level": [
+                    0.15,
+                    0.15,
+                    0.15,
+                    0.15,
+                    0.15,
+                    0.15,
+                    0.15,
+                    0.15,
+                    0.15,
+                    0.15,
+                    0.15,
+                    0.15,
+                    0.15
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1044__GA_Eri044_UltraSkill__9",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__9__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__9__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Ellie_Q_SpotlightMag_Tier1_Show",
+                  "source_kind": "effect_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    50,
+                    50,
+                    50,
+                    50,
+                    50,
+                    50,
+                    50,
+                    50,
+                    50,
+                    50,
+                    50,
+                    50,
+                    50
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 1,
+                  "source_id": "Ellie_Q_SpotlightMag_Tier2_Show",
+                  "source_kind": "effect_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    75,
+                    75,
+                    75,
+                    75,
+                    75,
+                    75,
+                    75,
+                    75,
+                    75,
+                    75,
+                    75,
+                    75,
+                    75
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 2,
+                  "source_id": "Ellie_Q_SpotlightMag_Tier3_Show",
+                  "source_kind": "effect_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 3,
+                  "source_id": "Ellie_Q_SpotlightMag_Tier4_Show",
+                  "source_kind": "effect_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    125,
+                    125,
+                    125,
+                    125,
+                    125,
+                    125,
+                    125,
+                    125,
+                    125,
+                    125,
+                    125,
+                    125,
+                    125
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1044__GA_Eri044_UltraSkill__10",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__10__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_UltraSkill__10__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Ellie_Q_SpreadDamageRatio_Tier1_Show",
+                  "source_kind": "effect_curve",
+                  "percent": true,
+                  "values_by_level": [
+                    0.02,
+                    0.02,
+                    0.02,
+                    0.02,
+                    0.02,
+                    0.02,
+                    0.02,
+                    0.02,
+                    0.02,
+                    0.02,
+                    0.02,
+                    0.02,
+                    0.02
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 1,
+                  "source_id": "Ellie_Q_SpreadDamageRatio_Tier2_Show",
+                  "source_kind": "effect_curve",
+                  "percent": true,
+                  "values_by_level": [
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 2,
+                  "source_id": "Ellie_Q_SpreadDamageRatio_Tier3_Show",
+                  "source_kind": "effect_curve",
+                  "percent": true,
+                  "values_by_level": [
+                    0.06,
+                    0.06,
+                    0.06,
+                    0.06,
+                    0.06,
+                    0.06,
+                    0.06,
+                    0.06,
+                    0.06,
+                    0.06,
+                    0.06,
+                    0.06,
+                    0.06
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 3,
+                  "source_id": "Ellie_Q_SpreadDamageRatio_Tier4_Show",
+                  "source_kind": "effect_curve",
+                  "percent": true,
+                  "values_by_level": [
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "activation_effect": null,
+          "ability_id": "GA_Eri044_QTE",
+          "category": "active",
+          "name": {
+            "table": "skill_values",
+            "key": "1044__GA_Eri044_QTE__name"
+          },
+          "lines": [
+            {
+              "id": "1044__GA_Eri044_QTE__0",
+              "label": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_QTE__0__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1044__GA_Eri044_QTE__0__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Eri044_QTE1_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "hp",
+                  "values_by_level": [
+                    0.0254,
+                    0.0274,
+                    0.0296,
+                    0.032,
+                    0.0346,
+                    0.0373,
+                    0.0403,
+                    0.0435,
+                    0.047,
+                    0.0508,
+                    0.0548,
+                    0.0592,
+                    0.064
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 1,
+                  "source_id": "GE_Player_Eri044_QTE2_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "hp",
+                  "values_by_level": [
+                    0.0362,
+                    0.0391,
+                    0.0422,
+                    0.0456,
+                    0.0492,
+                    0.0532,
+                    0.0574,
+                    0.062,
+                    0.067,
+                    0.0724,
+                    0.0782,
+                    0.0844,
+                    0.0912
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "activation_effect": {
+            "effect_id": "Buff_Eri044_Passive1",
+            "class_id": "Buff_Eri044_Passive1_C",
+            "file": "Blueprints/Abilities/Player/Ability_044_Eri/PassiveEffect/Buff_Eri044_Passive1/Default__Buff_Eri044_Passive1_C.json",
+            "status": "extracted"
+          },
+          "ability_id": "GA_Eri044_Passive1",
+          "category": "passive",
+          "name": {
+            "table": "skill_values",
+            "key": "1044__GA_Eri044_Passive1__name"
+          },
+          "lines": []
+        },
+        {
+          "activation_effect": {
+            "effect_id": "Buff_Eri044_Passive2",
+            "class_id": "Buff_Eri044_Passive2_C",
+            "file": "Blueprints/Abilities/Player/Ability_044_Eri/PassiveEffect/Buff_Eri044_Passive2/Default__Buff_Eri044_Passive2_C.json",
+            "status": "extracted"
+          },
+          "ability_id": "GA_Eri044_Passive2",
+          "category": "passive",
+          "name": {
+            "table": "skill_values",
+            "key": "1044__GA_Eri044_Passive2__name"
+          },
+          "lines": []
+        }
+      ],
+      "status": "source_skill_cards"
+    },
     "1046": {
       "abilities": [
         {
@@ -23639,24 +24961,24 @@
                       {
                         "file": "datamine/data/abilities/DataTable/Skill/DT_GameplayAbilityTipsData.json",
                         "pointer": "/Rows/GA_Akane_Skill/GALevelUpArray/4/LevelUpData/DamageGEList/0",
-                        "sha256": "a67b0d6c02d8dac039cf92e9343882aefe66363dfa5bdf24de84de5bb52a3d38"
+                        "sha256": "3b3f5d351aab580a3c6c4c1d8cbf81c22b37ec8fac8fc47e8d11ff75cf9eabf5"
                       },
                       {
                         "file": "datamine/data/abilities/DataTable/Skill/DT_SkillDamageData.json",
                         "pointer": "/Rows/GE_Player_Akane_UpgradeSkill_DisplayGE/AtkRateBaseArray",
-                        "sha256": "0a2b5e9e5b99e7521f08d19e669e85ac7e413d7205c51c82742d55ec3fe3d81c"
+                        "sha256": "ab1e49a3ceaf55cce554b92a9b6637e8cd86f23cb033ce7dff75b3ae2ba6af0f"
                       },
                       {
                         "file": "datamine/data/abilities/DataTable/Skill/DT_SkillDamageData.json",
                         "pointer": "/Rows/GE_Player_Akane_UpgradeSkill_DisplayGE/GAName",
-                        "sha256": "0a2b5e9e5b99e7521f08d19e669e85ac7e413d7205c51c82742d55ec3fe3d81c"
+                        "sha256": "ab1e49a3ceaf55cce554b92a9b6637e8cd86f23cb033ce7dff75b3ae2ba6af0f"
                       },
                       {
                         "file": "datamine/data/abilities/DataTable/Skill/DT_GameplayEffectMappingData.json",
                         "pointer": "/Rows",
                         "lookup_key": "GE_Player_Akane_UpgradeSkill_DisplayGE",
                         "lookup_result": "absent",
-                        "sha256": "cc3cfe2df86d44e8f6f188dec049d488987f7b45b674101053d5f954e0a965bd"
+                        "sha256": "1372d5fb47865cfcbf8e792428a9727a16e42d27add68a19644411fe0c45d4bc"
                       }
                     ]
                   }
@@ -33149,6 +34471,1848 @@
           "name": {
             "table": "skill_values",
             "key": "1076__GA_Shinku_Passive_2__name"
+          },
+          "lines": []
+        }
+      ],
+      "status": "source_skill_cards"
+    },
+    "1078": {
+      "abilities": [
+        {
+          "activation_effect": null,
+          "ability_id": "GA_Nitsa_Melee",
+          "category": "active",
+          "name": {
+            "table": "skill_values",
+            "key": "1078__GA_Nitsa_Melee__name"
+          },
+          "lines": [
+            {
+              "id": "1078__GA_Nitsa_Melee__0",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__0__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__0__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_Melee1_1_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.273,
+                    0.295,
+                    0.318,
+                    0.344,
+                    0.371,
+                    0.401,
+                    0.433,
+                    0.468,
+                    0.505,
+                    0.546,
+                    0.589,
+                    0.637,
+                    0.687
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 1,
+                  "source_id": "GE_Player_Nitsa_Melee1_2_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.693,
+                    0.748,
+                    0.808,
+                    0.873,
+                    0.943,
+                    1.018,
+                    1.1,
+                    1.188,
+                    1.283,
+                    1.385,
+                    1.496,
+                    1.616,
+                    1.745
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Melee__1",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__1__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__1__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_Melee2_1_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.433,
+                    0.468,
+                    0.505,
+                    0.545,
+                    0.589,
+                    0.636,
+                    0.687,
+                    0.742,
+                    0.801,
+                    0.866,
+                    0.935,
+                    1.01,
+                    1.09
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 1,
+                  "source_id": "GE_Player_Nitsa_Melee2_2_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.996,
+                    1.076,
+                    1.162,
+                    1.255,
+                    1.355,
+                    1.463,
+                    1.581,
+                    1.707,
+                    1.844,
+                    1.991,
+                    2.15,
+                    2.322,
+                    2.508
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Melee__2",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__2__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__2__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_Melee3_1_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.379,
+                    0.409,
+                    0.442,
+                    0.477,
+                    0.516,
+                    0.557,
+                    0.601,
+                    0.65,
+                    0.702,
+                    0.758,
+                    0.818,
+                    0.884,
+                    0.954
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Melee__3",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__3__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__3__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_Melee3_2_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.165,
+                    0.178,
+                    0.192,
+                    0.208,
+                    0.224,
+                    0.242,
+                    0.262,
+                    0.283,
+                    0.305,
+                    0.33,
+                    0.356,
+                    0.385,
+                    0.415
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Melee__4",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__4__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__4__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_Melee4_1_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.298,
+                    0.322,
+                    0.348,
+                    0.375,
+                    0.405,
+                    0.438,
+                    0.473,
+                    0.511,
+                    0.552,
+                    0.596,
+                    0.643,
+                    0.695,
+                    0.75
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 1,
+                  "source_id": "GE_Player_Nitsa_Melee4_2_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.756,
+                    0.816,
+                    0.882,
+                    0.952,
+                    1.029,
+                    1.111,
+                    1.2,
+                    1.296,
+                    1.399,
+                    1.511,
+                    1.632,
+                    1.763,
+                    1.904
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Melee__5",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__5__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__5__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_Melee4_3_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.089,
+                    0.096,
+                    0.104,
+                    0.112,
+                    0.121,
+                    0.131,
+                    0.141,
+                    0.153,
+                    0.165,
+                    0.178,
+                    0.192,
+                    0.208,
+                    0.224
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Melee__6",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__6__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__6__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_Melee5_1_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.706,
+                    0.762,
+                    0.823,
+                    0.889,
+                    0.961,
+                    1.037,
+                    1.12,
+                    1.21,
+                    1.307,
+                    1.411,
+                    1.524,
+                    1.646,
+                    1.778
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Melee__7",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__7__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__7__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_Melee5_2_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    1.029,
+                    1.111,
+                    1.2,
+                    1.296,
+                    1.4,
+                    1.512,
+                    1.633,
+                    1.764,
+                    1.905,
+                    2.057,
+                    2.222,
+                    2.399,
+                    2.591
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Melee__8",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__8__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__8__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Melee_Heterochrome_Show",
+                  "source_kind": "effect_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    37,
+                    37,
+                    37,
+                    37,
+                    37,
+                    37,
+                    37,
+                    37,
+                    37,
+                    37,
+                    37,
+                    37,
+                    37
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Melee__9",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__9__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__9__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Melee_AtkReduceCD_Show",
+                  "source_kind": "effect_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    11.75,
+                    11.75,
+                    11.75,
+                    11.75,
+                    11.75,
+                    11.75,
+                    11.75,
+                    11.75,
+                    11.75,
+                    11.75,
+                    11.75,
+                    11.75,
+                    11.75
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Melee__10",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__10__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__10__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_AirAttack_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.29,
+                    0.313,
+                    0.338,
+                    0.365,
+                    0.395,
+                    0.426,
+                    0.46,
+                    0.497,
+                    0.537,
+                    0.58,
+                    0.626,
+                    0.676,
+                    0.73
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Melee__11",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__11__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__11__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_PerfectEvadeAttack_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    1.778,
+                    1.92,
+                    2.074,
+                    2.24,
+                    2.419,
+                    2.612,
+                    2.821,
+                    3.047,
+                    3.291,
+                    3.554,
+                    3.839,
+                    4.146,
+                    4.477
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Melee__12",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__12__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Melee__12__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "EvadeAttack_AtkReduceCD_Show",
+                  "source_kind": "effect_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    2.15,
+                    2.15,
+                    2.15,
+                    2.15,
+                    2.15,
+                    2.15,
+                    2.15,
+                    2.15,
+                    2.15,
+                    2.15,
+                    2.15,
+                    2.15,
+                    2.15
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "activation_effect": null,
+          "ability_id": "GA_Nitsa_Skill",
+          "category": "active",
+          "name": {
+            "table": "skill_values",
+            "key": "1078__GA_Nitsa_Skill__name"
+          },
+          "lines": [
+            {
+              "id": "1078__GA_Nitsa_Skill__0",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__0__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__0__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_Skill1_1_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.599,
+                    0.647,
+                    0.699,
+                    0.755,
+                    0.815,
+                    0.88,
+                    0.951,
+                    1.027,
+                    1.109,
+                    1.197,
+                    1.293,
+                    1.397,
+                    1.508
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 1,
+                  "source_id": "GE_Player_Nitsa_Skill1_2_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.503,
+                    0.543,
+                    0.587,
+                    0.634,
+                    0.684,
+                    0.739,
+                    0.798,
+                    0.862,
+                    0.931,
+                    1.005,
+                    1.086,
+                    1.173,
+                    1.267
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 2,
+                  "source_id": "GE_Player_Nitsa_Skill1_3_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.623,
+                    0.673,
+                    0.727,
+                    0.785,
+                    0.848,
+                    0.915,
+                    0.989,
+                    1.068,
+                    1.153,
+                    1.245,
+                    1.345,
+                    1.453,
+                    1.569
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 3,
+                  "source_id": "GE_Player_Nitsa_Skill1_4_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    1.271,
+                    1.373,
+                    1.482,
+                    1.601,
+                    1.729,
+                    1.868,
+                    2.017,
+                    2.178,
+                    2.353,
+                    2.541,
+                    2.744,
+                    2.964,
+                    3.201
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Skill__1",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__1__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__1__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GA_Nitsa_Skill",
+                  "source_kind": "cooldown_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    16,
+                    16,
+                    16,
+                    16,
+                    16,
+                    16,
+                    16,
+                    16,
+                    16,
+                    16,
+                    16,
+                    16,
+                    16
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Skill__2",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__2__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__2__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Skill_Heterochrome_Show",
+                  "source_kind": "effect_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    10,
+                    10,
+                    10,
+                    10,
+                    10,
+                    10,
+                    10,
+                    10,
+                    10,
+                    10,
+                    10,
+                    10,
+                    10
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Skill__3",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__3__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__3__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_Sup_Skill_2_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.489,
+                    0.528,
+                    0.57,
+                    0.616,
+                    0.665,
+                    0.719,
+                    0.776,
+                    0.838,
+                    0.905,
+                    0.978,
+                    1.056,
+                    1.14,
+                    1.231
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Skill__4",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__4__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__4__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_Sup_Skill_3_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.85,
+                    0.918,
+                    0.991,
+                    1.071,
+                    1.156,
+                    1.249,
+                    1.349,
+                    1.457,
+                    1.573,
+                    1.699,
+                    1.835,
+                    1.982,
+                    2.14
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Skill__5",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__5__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__5__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_Sup_Skill1_1_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.475,
+                    0.513,
+                    0.554,
+                    0.598,
+                    0.646,
+                    0.698,
+                    0.754,
+                    0.814,
+                    0.879,
+                    0.95,
+                    1.025,
+                    1.108,
+                    1.196
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 1,
+                  "source_id": "GE_Player_Nitsa_Sup_Skill1_2_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    2.658,
+                    2.871,
+                    3.1,
+                    3.348,
+                    3.616,
+                    3.905,
+                    4.218,
+                    4.555,
+                    4.92,
+                    5.313,
+                    5.738,
+                    6.197,
+                    6.693
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Skill__6",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__6__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__6__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_Sup_Skill2_1_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.847,
+                    0.915,
+                    0.988,
+                    1.067,
+                    1.152,
+                    1.245,
+                    1.344,
+                    1.452,
+                    1.568,
+                    1.693,
+                    1.829,
+                    1.975,
+                    2.133
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Skill__7",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__7__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__7__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_Sup_Skill3_2_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    4.233,
+                    4.572,
+                    4.937,
+                    5.332,
+                    5.759,
+                    6.22,
+                    6.717,
+                    7.255,
+                    7.835,
+                    8.462,
+                    9.139,
+                    9.87,
+                    10.659
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Skill__8",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__8__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__8__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_SuperSkill_End_1_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.566,
+                    0.611,
+                    0.66,
+                    0.713,
+                    0.77,
+                    0.832,
+                    0.898,
+                    0.97,
+                    1.048,
+                    1.131,
+                    1.222,
+                    1.32,
+                    1.425
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 1,
+                  "source_id": "GE_Player_Nitsa_SuperSkill_End_2_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.274,
+                    0.296,
+                    0.32,
+                    0.345,
+                    0.373,
+                    0.403,
+                    0.435,
+                    0.47,
+                    0.507,
+                    0.548,
+                    0.592,
+                    0.639,
+                    0.69
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Skill__9",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__9__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__9__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_SuperSkill_End_3_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.045,
+                    0.049,
+                    0.052,
+                    0.057,
+                    0.061,
+                    0.066,
+                    0.071,
+                    0.077,
+                    0.083,
+                    0.09,
+                    0.097,
+                    0.105,
+                    0.113
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 1,
+                  "source_id": "GE_Player_Nitsa_SuperSkill_End_4_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.301,
+                    0.325,
+                    0.351,
+                    0.379,
+                    0.41,
+                    0.442,
+                    0.478,
+                    0.516,
+                    0.557,
+                    0.602,
+                    0.65,
+                    0.702,
+                    0.758
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Skill__10",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__10__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__10__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Nitsa_Gskill_Ex_Coef",
+                  "source_kind": "effect_curve",
+                  "percent": true,
+                  "values_by_level": [
+                    2.1445,
+                    2.3161,
+                    2.5013,
+                    2.7015,
+                    2.9176,
+                    3.151,
+                    3.4031,
+                    3.6753,
+                    3.9693,
+                    4.2869,
+                    4.6298,
+                    5.0002,
+                    5.4002
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Skill__11",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__11__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__11__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Nitsa_GSkill_AtkUp",
+                  "source_kind": "effect_curve",
+                  "percent": true,
+                  "values_by_level": [
+                    0.075,
+                    0.075,
+                    0.075,
+                    0.075,
+                    0.075,
+                    0.075,
+                    0.075,
+                    0.075,
+                    0.075,
+                    0.075,
+                    0.075,
+                    0.075,
+                    0.075
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Skill__12",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__12__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__12__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Nitsa_GSkill_CritDamage",
+                  "source_kind": "effect_curve",
+                  "percent": true,
+                  "values_by_level": [
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Skill__13",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__13__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__13__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Nitsa_GSkill_DamageUpPsychicallyUp",
+                  "source_kind": "effect_curve",
+                  "percent": true,
+                  "values_by_level": [
+                    0.12,
+                    0.12,
+                    0.12,
+                    0.12,
+                    0.12,
+                    0.12,
+                    0.12,
+                    0.12,
+                    0.12,
+                    0.12,
+                    0.12,
+                    0.12,
+                    0.12
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Skill__14",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__14__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__14__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Nitsa_GSkill_AtkUp_Duration",
+                  "source_kind": "effect_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Skill__15",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__15__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__15__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_Blur_1_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    3.142,
+                    3.393,
+                    3.665,
+                    3.958,
+                    4.275,
+                    4.617,
+                    4.986,
+                    5.385,
+                    5.816,
+                    6.281,
+                    6.783,
+                    7.326,
+                    7.912
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Skill__16",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__16__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__16__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Nitsa_Hun_PsycheUp",
+                  "source_kind": "effect_curve",
+                  "percent": true,
+                  "values_by_level": [
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_Skill__17",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__17__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_Skill__17__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Nitsa_Hun_PsycheUp_Duration",
+                  "source_kind": "effect_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    30,
+                    30,
+                    30,
+                    30,
+                    30,
+                    30,
+                    30,
+                    30,
+                    30,
+                    30,
+                    30,
+                    30,
+                    30
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "activation_effect": null,
+          "ability_id": "GA_Nitsa_UltraSkill",
+          "category": "active",
+          "name": {
+            "table": "skill_values",
+            "key": "1078__GA_Nitsa_UltraSkill__name"
+          },
+          "lines": [
+            {
+              "id": "1078__GA_Nitsa_UltraSkill__0",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_UltraSkill__0__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_UltraSkill__0__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_UltraSkill_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    0.34,
+                    0.367,
+                    0.397,
+                    0.428,
+                    0.463,
+                    0.5,
+                    0.54,
+                    0.583,
+                    0.629,
+                    0.68,
+                    0.734,
+                    0.793,
+                    0.856
+                  ],
+                  "status": "resolved"
+                },
+                {
+                  "index": 1,
+                  "source_id": "GE_Player_Nitsa_UltraSkill_Damage1",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    2.043,
+                    2.206,
+                    2.383,
+                    2.574,
+                    2.779,
+                    3.002,
+                    3.242,
+                    3.501,
+                    3.781,
+                    4.084,
+                    4.411,
+                    4.764,
+                    5.145
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_UltraSkill__1",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_UltraSkill__1__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_UltraSkill__1__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GA_Nitsa_UltraSkill",
+                  "source_kind": "cooldown_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20,
+                    20
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_UltraSkill__2",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_UltraSkill__2__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_UltraSkill__2__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Nitsa_Ultraskill_ChargeCost",
+                  "source_kind": "effect_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100,
+                    100
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_UltraSkill__3",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_UltraSkill__3__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_UltraSkill__3__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Nitsa_UltraSkill_suppress_Duration",
+                  "source_kind": "effect_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_UltraSkill__4",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_UltraSkill__4__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_UltraSkill__4__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Nitsa_Ultraskill_Ex_Xingling_Coef",
+                  "source_kind": "effect_curve",
+                  "percent": true,
+                  "values_by_level": [
+                    2.0049,
+                    2.1653,
+                    2.3385,
+                    2.5256,
+                    2.7276,
+                    2.9459,
+                    3.1815,
+                    3.436,
+                    3.7109,
+                    4.0078,
+                    4.3284,
+                    4.6747,
+                    5.0487
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_UltraSkill__5",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_UltraSkill__5__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_UltraSkill__5__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Nitsa_UltraSkill_PsychicallyUp",
+                  "source_kind": "effect_curve",
+                  "percent": true,
+                  "values_by_level": [
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_UltraSkill__6",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_UltraSkill__6__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_UltraSkill__6__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Nitsa_Xinling_Duration",
+                  "source_kind": "effect_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    60,
+                    60,
+                    60,
+                    60,
+                    60,
+                    60,
+                    60,
+                    60,
+                    60,
+                    60,
+                    60,
+                    60,
+                    60
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_UltraSkill__7",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_UltraSkill__7__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_UltraSkill__7__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Nitsa_Ultraskill_Ex_Hun_Coef",
+                  "source_kind": "effect_curve",
+                  "percent": true,
+                  "values_by_level": [
+                    2.775,
+                    2.997,
+                    3.2368,
+                    3.4957,
+                    3.7754,
+                    4.0774,
+                    4.4036,
+                    4.7559,
+                    5.1363,
+                    5.5472,
+                    5.991,
+                    6.4703,
+                    6.9879
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_UltraSkill__8",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_UltraSkill__8__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_UltraSkill__8__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Nitsa_UltraSkill_PsycheUp",
+                  "source_kind": "effect_curve",
+                  "percent": true,
+                  "values_by_level": [
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04,
+                    0.04
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            },
+            {
+              "id": "1078__GA_Nitsa_UltraSkill__9",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_UltraSkill__9__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_UltraSkill__9__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "Nitsa_Hun_Duration",
+                  "source_kind": "effect_curve",
+                  "percent": false,
+                  "values_by_level": [
+                    60,
+                    60,
+                    60,
+                    60,
+                    60,
+                    60,
+                    60,
+                    60,
+                    60,
+                    60,
+                    60,
+                    60,
+                    60
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "activation_effect": null,
+          "ability_id": "GA_Nitsa_QTE",
+          "category": "active",
+          "name": {
+            "table": "skill_values",
+            "key": "1078__GA_Nitsa_QTE__name"
+          },
+          "lines": [
+            {
+              "id": "1078__GA_Nitsa_QTE__0",
+              "label": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_QTE__0__label"
+              },
+              "format": {
+                "table": "skill_values",
+                "key": "1078__GA_Nitsa_QTE__0__format"
+              },
+              "status": "resolved",
+              "parameters": [
+                {
+                  "index": 0,
+                  "source_id": "GE_Player_Nitsa_QTE_Damage",
+                  "source_kind": "damage_effect",
+                  "percent": true,
+                  "scaling": "attack",
+                  "values_by_level": [
+                    2.0,
+                    2.16,
+                    2.333,
+                    2.519,
+                    2.721,
+                    2.939,
+                    3.174,
+                    3.428,
+                    3.702,
+                    3.998,
+                    4.318,
+                    4.663,
+                    5.036
+                  ],
+                  "status": "resolved"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "activation_effect": {
+            "effect_id": "Buff_Nitsa078_Passive1",
+            "class_id": "Buff_Nitsa078_Passive1_C",
+            "file": "Blueprints/Abilities/Player/Ability_078_Nitsa/PassiveEffect/Buff_Nitsa078_Passive1/Default__Buff_Nitsa078_Passive1_C.json",
+            "status": "extracted"
+          },
+          "ability_id": "GA_Nitsa_Passive_1",
+          "category": "passive",
+          "name": {
+            "table": "skill_values",
+            "key": "1078__GA_Nitsa_Passive_1__name"
+          },
+          "lines": []
+        },
+        {
+          "activation_effect": {
+            "effect_id": "Buff_Nitsa078_Passive2",
+            "class_id": "Buff_Nitsa078_Passive2_C",
+            "file": "Blueprints/Abilities/Player/Ability_078_Nitsa/PassiveEffect/Buff_Nitsa078_Passive2/Default__Buff_Nitsa078_Passive2_C.json",
+            "status": "extracted"
+          },
+          "ability_id": "GA_Nitsa_Passive_2",
+          "category": "passive",
+          "name": {
+            "table": "skill_values",
+            "key": "1078__GA_Nitsa_Passive_2__name"
           },
           "lines": []
         }

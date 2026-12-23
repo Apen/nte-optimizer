@@ -17,6 +17,7 @@ import (
 	"golang.org/x/text/message"
 
 	"nte-optimizer/internal/app"
+	"nte-optimizer/internal/atomicfile"
 	"nte-optimizer/internal/datafiles"
 	"nte-optimizer/internal/decoded"
 	"nte-optimizer/internal/locale"
@@ -39,6 +40,17 @@ type inventoryPage struct {
 	kind, title, groupLabel string
 	cards                   []inventoryCard
 	insideDesktop           bool
+	workspace               string
+}
+
+const moduleViewPreferenceFile = "mygo-module-view"
+
+func moduleListPreferred(workspace string) bool {
+	saved, err := os.ReadFile(filepath.Join(workspace, moduleViewPreferenceFile))
+	if err != nil && !os.IsNotExist(err) {
+		log.Print(err)
+	}
+	return strings.TrimSpace(string(saved)) != "cards"
 }
 
 func (p prototype) inventory(kind string, characters []app.WorkspaceCharacter, equipment *app.EquipmentCatalog) {
@@ -64,6 +76,7 @@ func (p prototype) inventory(kind string, characters []app.WorkspaceCharacter, e
 	}
 	page := makeInventoryPage(kind, *equipment, characters, p.catalog, aliases, p.lang)
 	page.insideDesktop = true
+	page.workspace = p.workspace
 	inventoryView(page, p.catalog, root, p.lang)
 }
 
@@ -236,7 +249,25 @@ func inventoryView(page inventoryPage, catalog locale.PresentationCatalog, root,
 	t := catalog.UI
 	printer := message.NewPrinter(language.Make(lang))
 	query := ui.NewSignal("")
-	compact := ui.NewSignal(page.kind == "modules" && page.insideDesktop)
+	compactByDefault := page.kind == "modules" && page.insideDesktop
+	persistModuleView := page.kind == "modules" && page.workspace != ""
+	if persistModuleView {
+		compactByDefault = moduleListPreferred(page.workspace)
+	}
+	compact := ui.NewSignal(compactByDefault)
+	selectView := func(list bool) {
+		compact.Set(list)
+		if !persistModuleView {
+			return
+		}
+		view := "cards"
+		if list {
+			view = "list"
+		}
+		if err := atomicfile.Write(filepath.Join(page.workspace, moduleViewPreferenceFile), []byte(view+"\n"), 0600); err != nil {
+			log.Print(err)
+		}
+	}
 	resourceSort := ui.NewSignal(t["inventory_sort_quantity"])
 	group := ui.NewSignal("")
 	main := ui.NewSignalFunc([]string(nil), slices.Equal[[]string])
@@ -390,7 +421,7 @@ func inventoryView(page inventoryPage, catalog locale.PresentationCatalog, root,
 							return s.Of(s.Background(s.Palette.SurfacePressed), s.BorderColor(s.Palette.BorderStrong), s.FontWeight(s.Bold))
 						}
 						return s.Background(s.Transparent)
-					})).OnClick(func() { compact.Set(item.compact) })
+					})).OnClick(func() { selectView(item.compact) })
 				}
 			})
 		})

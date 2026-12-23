@@ -33,6 +33,7 @@ func TestPublishedArcConditionCatalogResolvesEveryDeclaredRank(t *testing.T) {
 					value, err := catalog.ResolveConditionalEffect(weapon, effect.ID, ForkEffectSelection{
 						ConditionsConfirmed: true,
 						RecipientIsWearer:   effect.Scope != "other_allies",
+						RecipientWasHealed:  effect.Scope == "healed_target",
 						DamageTags:          append(slices.Clone(effect.RequiredDamageTags), effect.AnyDamageTags...),
 						Stacks:              1,
 						ReplaceLegacy:       effect.LegacyConditionalProjection,
@@ -138,6 +139,32 @@ func TestFixedArcStacksUseCatalogCountAfterConfirmation(t *testing.T) {
 	rule.FixedStacks = 6
 	if _, err := catalog.ResolveConditionalEffect(weapon, "grant", selection); err == nil {
 		t.Fatal("accepted a fixed grant beyond its catalog limit")
+	}
+}
+
+func TestHealedTargetArcRequiresConfirmedRecipientAndLiteralDuration(t *testing.T) {
+	var catalog ForkCatalog
+	const raw = `{"forks":{"arc":{"effects_by_star":{"1":{"parameters":[{"name_id":"magnitude","value":0.003,"is_percent":true}]}},"conditional_effects":[{
+		"id":"healed","scope":"healed_target","stack_input":"selected_stack_count","max_stacks":50,"duration_seconds":20,
+		"parameter":{"name_id":"magnitude","level_source":"exact_arc_rank"},
+		"target":{"property_id":"DamageUpGeneralBase","operation":"add","percent":true}
+	}]}}}`
+	if err := json.Unmarshal([]byte(raw), &catalog); err != nil {
+		t.Fatal(err)
+	}
+	weapon := Weapon{ForkID: "arc", Star: 1}
+	selection := ForkEffectSelection{ConditionsConfirmed: true, Stacks: 40}
+	if _, err := catalog.ResolveConditionalEffect(weapon, "healed", selection); err == nil {
+		t.Fatal("accepted an unconfirmed healed recipient")
+	}
+	selection.RecipientWasHealed = true
+	value, err := catalog.ResolveConditionalEffect(weapon, "healed", selection)
+	if err != nil || math.Abs(value.Stat.Value-.12) > 1e-9 || value.Duration == nil || *value.Duration != 20 {
+		t.Fatalf("confirmed healed target: %+v, %v", value, err)
+	}
+	selection.Stacks = 51
+	if _, err := catalog.ResolveConditionalEffect(weapon, "healed", selection); err == nil {
+		t.Fatal("accepted stacks beyond the native cap")
 	}
 }
 

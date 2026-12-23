@@ -53,7 +53,38 @@
       "percent": true
     }
   ],
-  "arcs": [],
+  "arcs": [
+    {
+      "rank": 1,
+      "name": "Marching Beyond Time",
+      "refinement": "M5"
+    },
+    {
+      "rank": 2,
+      "name": "Marching Beyond Time",
+      "refinement": "M1"
+    },
+    {
+      "rank": 3,
+      "name": "Fluff of Fearlessness",
+      "refinement": "M5"
+    },
+    {
+      "rank": 5,
+      "name": "The Rain That Shook the World",
+      "refinement": "M5"
+    },
+    {
+      "rank": 6,
+      "name": "The Rain That Shook the World",
+      "refinement": "M1"
+    },
+    {
+      "rank": 7,
+      "name": "Blow up the Crowd",
+      "refinement": "M1"
+    }
+  ],
   "sets": [
     "Lost Radiance",
     "Speedy Hedgehog"

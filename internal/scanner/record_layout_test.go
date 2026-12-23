@@ -80,6 +80,7 @@ func TestParseRecordLayoutWithAdditionalHeaderField(t *testing.T) {
 	item.put(0, 1)  // locked
 	item.put(0, 1)  // discarded
 	item.put(0, 16)
+	mainCountOffset := item.bits
 	item.put(1, 16) // main stat count
 	item.putString("AtkAdd")
 	item.put(2, 16) // sub stat count
@@ -112,6 +113,27 @@ func TestParseRecordLayoutWithAdditionalHeaderField(t *testing.T) {
 	}
 	if decoded[0].Level != 7 {
 		t.Fatalf("unexpected level: %d", decoded[0].Level)
+	}
+	for _, tc := range []struct {
+		name string
+		word uint64
+		want bool
+	}{
+		{"additional zero word", 0, true},
+		{"unexpected word", 5, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			before, _ := extractBitRange(item.data, 0, mainCountOffset)
+			afterBits := item.bits - mainCountOffset
+			after, _ := extractBitRange(item.data, mainCountOffset, afterBits)
+			extended := recordWriter{data: before, bits: mainCountOffset}
+			extended.put(tc.word, 16)
+			extended.data, extended.bits = scannerunreal.AppendBits(extended.data, extended.bits, after, afterBits)
+			got := parseInventoryItems(extended.data, extended.bits, catalog, nil)
+			if tc.want && !reflect.DeepEqual(got, decoded) || !tc.want && len(got) != 0 {
+				t.Fatalf("unexpected equipment count: %d", len(got))
+			}
+		})
 	}
 
 	weapon := &recordWriter{}

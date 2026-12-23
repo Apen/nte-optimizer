@@ -58,7 +58,7 @@ func (s OptimizerService) collectArcScenarioEffects(catalog decoded.ForkCatalog,
 				if characterID == activeID {
 					continue
 				}
-			case "team_including_wearer", "all_field_summon_damage":
+			case "team_including_wearer", "all_field_summon_damage", "healed_target":
 			default:
 				continue
 			}
@@ -175,6 +175,7 @@ func applyArcScenario(catalog decoded.ForkCatalog, activeID int, effects []arcSc
 		value, err := catalog.ResolveConditionalEffect(entry.weapon, effect.ID, decoded.ForkEffectSelection{
 			ConditionsConfirmed: true,
 			RecipientIsWearer:   entry.key.CharacterID == activeID,
+			RecipientWasHealed:  effect.Scope == "healed_target" && stacks > 0,
 			DamageTags:          entry.matchingTags,
 			Stacks:              max(stacks, 1),
 			ReplaceLegacy:       effect.LegacyConditionalProjection,

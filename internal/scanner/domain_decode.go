@@ -13,6 +13,11 @@ func decodeDomains(ctx context.Context, report *udpReport, packets []timedUDPPac
 	}
 	rawPayloads := udpPayloads(packets)
 	streams := reassembleInventoryStreams(rawPayloads)
+	envelopes, err := decodeInventoryEnvelopes(ctx, completed)
+	if err != nil {
+		return err
+	}
+	streams = append(streams, envelopes...)
 	report.diagnostic("decode_sources", "complete", "", map[string]int{"raw_payloads": len(rawPayloads), "inventory_streams": len(streams), "completed_messages": len(completed)})
 	if err := decodeEquipmentDomain(ctx, report, rawPayloads, streams, completed, catalogPath); err != nil {
 		return err

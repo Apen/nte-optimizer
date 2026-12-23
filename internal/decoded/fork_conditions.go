@@ -18,13 +18,14 @@ type ForkConditionalEffect struct {
 	Scope   string `json:"scope"`
 	Trigger string `json:"trigger"`
 	ForkDamageFilter
-	DurationParameter   string `json:"duration_parameter"`
-	StackInput          string `json:"stack_input"`
-	MaxStacks           int    `json:"max_stacks"`
-	FixedStacks         int    `json:"fixed_stacks,omitempty"`
-	MixedSourcePolicy   string `json:"mixed_source_policy"`
-	ConfirmsTrigger     string `json:"confirms_trigger"`
-	SupersededByTrigger string `json:"superseded_by_trigger,omitempty"`
+	DurationParameter   string   `json:"duration_parameter"`
+	DurationSeconds     *float64 `json:"duration_seconds,omitempty"`
+	StackInput          string   `json:"stack_input"`
+	MaxStacks           int      `json:"max_stacks"`
+	FixedStacks         int      `json:"fixed_stacks,omitempty"`
+	MixedSourcePolicy   string   `json:"mixed_source_policy"`
+	ConfirmsTrigger     string   `json:"confirms_trigger"`
+	SupersededByTrigger string   `json:"superseded_by_trigger,omitempty"`
 	Parameter           struct {
 		NameID      string `json:"name_id"`
 		LevelSource string `json:"level_source"`
@@ -80,6 +81,7 @@ func (f ForkDamageFilter) Matches(tags []string) bool {
 type ForkEffectSelection struct {
 	ConditionsConfirmed bool
 	RecipientIsWearer   bool
+	RecipientWasHealed  bool
 	DamageTags          []string
 	Stacks              int
 	ReplaceLegacy       bool
@@ -121,6 +123,10 @@ func (c ForkCatalog) ResolveConditionalEffect(weapon Weapon, id string, selected
 	case "other_allies":
 		if selected.RecipientIsWearer {
 			return ForkConditionalValue{}, errors.New("wearer is not a recipient of the Arc effect")
+		}
+	case "healed_target":
+		if !selected.RecipientWasHealed {
+			return ForkConditionalValue{}, errors.New("healed recipient must be confirmed for the Arc effect")
 		}
 	case "team_including_wearer", "all_field_summon_damage":
 	default:
@@ -174,6 +180,9 @@ func (c ForkCatalog) ResolveConditionalEffect(weapon Weapon, id string, selected
 	}
 	out := ForkConditionalValue{ID: id, Scope: effect.Scope, Stat: nte.Stat{PropertyID: effect.Target.PropertyID, Value: value.Value * float64(stacks), Percent: effect.Target.Percent}}
 	if effect.DurationParameter != "" {
+		if effect.DurationSeconds != nil {
+			return ForkConditionalValue{}, errors.New("conflicting Arc effect duration sources")
+		}
 		duration, err := parameter(effect.DurationParameter)
 		if err != nil {
 			return ForkConditionalValue{}, err
@@ -182,6 +191,12 @@ func (c ForkCatalog) ResolveConditionalEffect(weapon Weapon, id string, selected
 			return ForkConditionalValue{}, fmt.Errorf("invalid Arc effect duration")
 		}
 		out.Duration = &duration.Value
+	} else if effect.DurationSeconds != nil {
+		seconds := *effect.DurationSeconds
+		if seconds <= 0 || math.IsNaN(seconds) || math.IsInf(seconds, 0) {
+			return ForkConditionalValue{}, errors.New("invalid literal Arc effect duration")
+		}
+		out.Duration = &seconds
 	}
 	return out, nil
 }

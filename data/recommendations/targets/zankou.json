@@ -65,6 +65,7 @@
     {
       "rank": 1,
       "name": "Ravenous Blade",
+      "refinement": "M1",
       "base_atk": 570,
       "stats": {
         "CritBase": 0.24
@@ -73,6 +74,7 @@
     {
       "rank": 2,
       "name": "Contemplative Cat",
+      "refinement": "M5",
       "base_atk": 512,
       "stats": {
         "CritDamageBase": 0.44
@@ -81,6 +83,7 @@
     {
       "rank": 3,
       "name": "Watch Your Heads!",
+      "refinement": "M5",
       "base_atk": 475,
       "stats": {
         "CritDamageBase": 0.4
@@ -89,6 +92,7 @@
     {
       "rank": 4,
       "name": "Fluff of Finesse",
+      "refinement": "M1",
       "base_atk": 512,
       "stats": {
         "AtkUp": 0.275
@@ -97,6 +101,7 @@
     {
       "rank": 5,
       "name": "Failing You, Heavy in My Heart",
+      "refinement": "M5",
       "base_atk": 475,
       "stats": {
         "UnbalIntensityBase": 120

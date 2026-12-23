@@ -18,9 +18,11 @@ last reached stage in the log. The Import page reloads the log after the scan.
 - Packet selection: source, selected and excluded counts. The source is streamed
   and only supported transport packets are retained for decoding.
 - UDP reconstruction: Unreal packet, bunch, fragmented bunch and completed
-  message counts. A fragmented bunch count is not a lost-message count.
+  message counts. Both observed packet-info layouts are supported. Repeated
+  reliable fragments are counted as observations without being appended again.
 - Decoder inputs: raw payload, reconstructed inventory stream and completed
-  message counts. Domain parsers continue to use their existing input sources.
+  message counts. Inventory streams include the bounded, length-validated
+  plain and LZ4-compressed inventory envelopes reconstructed from channel 3.
 - Equipment, characters, Arcs and resources: recognized-name candidates,
   accepted sightings, unique records retained and rejections by parser phase.
   Character records can contain an additional opaque word among their panel
@@ -65,6 +67,11 @@ per-block limit and a retained set limited to 256 MiB of packet bytes and one
 million packets. It retains IPv4 Ethernet UDP packets and TCP port 30031, matching
 the scanner's current transport consumers. Unrelated TCP bytes are never retained
 in the packet set. Unsupported network formats are not inferred.
+
+When Pktmon records decrypted Wi-Fi frames with the Protected flag still set,
+the scanner accepts an Ethernet-labelled frame only when its LLC/SNAP header
+and complete IPv4 or IPv6 header agree. Native protected Wi-Fi frames still
+require decryption before decoding.
 
 When the primary UDP flow lacks required account records, the log reports
 how many flows passed UDP filtering, how many alternatives matched the Unreal

@@ -54,7 +54,18 @@
       "percent": true
     }
   ],
-  "arcs": [],
+  "arcs": [
+    {
+      "rank": 14,
+      "name": "Blow up the Crowd",
+      "refinement": "M5"
+    },
+    {
+      "rank": 18,
+      "name": "The Forgotten",
+      "refinement": "M5"
+    }
+  ],
   "sets": [
     "Speedy Hedgehog",
     "Fireflies and the Forest",

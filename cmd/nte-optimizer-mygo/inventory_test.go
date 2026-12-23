@@ -456,6 +456,44 @@ func TestNativeArcRowsKeepLongEffectsInDetails(t *testing.T) {
 	}
 }
 
+func TestNativeModuleInventoryRemembersView(t *testing.T) {
+	catalog, err := locale.LoadPresentation(filepath.Join("..", "..", "data"), "fr")
+	if err != nil {
+		t.Fatal(err)
+	}
+	page := inventoryPage{
+		kind: "modules", title: catalog.UI["nav_modules"], insideDesktop: true,
+		workspace: t.TempDir(), cards: []inventoryCard{{key: "module", title: "Test module"}},
+	}
+	open := func(page inventoryPage) *ui.Tester {
+		return ui.NewTester(func() { inventoryView(page, catalog, "", "fr") }, 1200, 800)
+	}
+	check := func(view *ui.Tester, list bool) {
+		t.Helper()
+		if got := view.HasExactText(catalog.UI["inventory_owner"]); got != list {
+			t.Fatalf("compact list visible = %t, want %t", got, list)
+		}
+	}
+
+	first := open(page)
+	check(first, true)
+	if err := first.Click(catalog.UI["inventory_view_cards"]); err != nil {
+		t.Fatal(err)
+	}
+	first.Close()
+
+	second := open(page)
+	check(second, false)
+	if err := second.Click(catalog.UI["inventory_view_list"]); err != nil {
+		t.Fatal(err)
+	}
+	second.Close()
+
+	third := open(page)
+	defer third.Close()
+	check(third, true)
+}
+
 func TestNativeWideModuleInventoryKeepsThreeColumns(t *testing.T) {
 	catalog, err := locale.LoadPresentation(filepath.Join("..", "..", "data"), "en")
 	if err != nil {

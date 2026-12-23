@@ -51,7 +51,13 @@
       "percent": true
     }
   ],
-  "arcs": [],
+  "arcs": [
+    {
+      "rank": 4,
+      "name": "Fluff of Fearlessness",
+      "refinement": "M1"
+    }
+  ],
   "sets": [
     "Fireflies and the Forest",
     "Devil's Blood: Curse",

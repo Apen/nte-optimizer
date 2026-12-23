@@ -57,19 +57,23 @@
   "arcs": [
     {
       "rank": 9,
-      "name": "Fluff of Fleetness"
+      "name": "Fluff of Fleetness",
+      "refinement": "M1"
     },
     {
       "rank": 10,
-      "name": "The Last Rose"
+      "name": "The Last Rose",
+      "refinement": "M1"
     },
     {
       "rank": 11,
-      "name": "Youthful Fantasy"
+      "name": "Youthful Fantasy",
+      "refinement": "M1"
     },
     {
       "rank": 12,
-      "name": "Shiny Days"
+      "name": "Shiny Days",
+      "refinement": "M5"
     }
   ],
   "sets": [

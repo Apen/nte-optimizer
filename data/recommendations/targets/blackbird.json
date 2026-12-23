@@ -64,6 +64,7 @@
     {
       "rank": 1,
       "name": "Crime and Punishment",
+      "refinement": "M1",
       "base_atk": 570,
       "stats": {
         "CritBase": 0.24
@@ -77,6 +78,7 @@
     {
       "rank": 3,
       "name": "Ravenous Blade",
+      "refinement": "M1",
       "base_atk": 570,
       "stats": {
         "CritBase": 0.24
@@ -85,6 +87,7 @@
     {
       "rank": 4,
       "name": "Fluff of Finesse",
+      "refinement": "M1",
       "base_atk": 512,
       "stats": {
         "AtkUp": 0.275
@@ -93,6 +96,7 @@
     {
       "rank": 5,
       "name": "Cosmos Daze, Wild Reverie",
+      "refinement": "M5",
       "base_atk": 275,
       "stats": {
         "AtkUp": 0.25
@@ -101,6 +105,7 @@
     {
       "rank": 6,
       "name": "Watch Your Heads!",
+      "refinement": "M5",
       "base_atk": 275,
       "stats": {
         "CritDamageBase": 0.4
@@ -109,6 +114,7 @@
     {
       "rank": 7,
       "name": "Failing You, Heavy in My Heart",
+      "refinement": "M5",
       "base_atk": 475,
       "stats": {
         "UnbalIntensityBase": 120

@@ -59,11 +59,13 @@
     },
     {
       "rank": 3,
-      "name": "Fluff of Fleetness"
+      "name": "Fluff of Fleetness",
+      "refinement": "M1"
     },
     {
       "rank": 4,
-      "name": "Shiny Days"
+      "name": "Shiny Days",
+      "refinement": "M5"
     }
   ],
   "sets": [

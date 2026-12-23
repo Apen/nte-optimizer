@@ -97,6 +97,25 @@ func TestNormalizeRefusesProtectedAndNullFrames(t *testing.T) {
 	}
 }
 
+func TestNormalizePacketMonitorDecryptedProtectedFrame(t *testing.T) {
+	frame := ieee80211Frame(0x88, 0x42, 2)
+	out, kind := normalizeFrame(linkTypeEthernet, frame, nil)
+	if kind != frameIEEE80211 {
+		t.Fatalf("kind=%s", kind)
+	}
+	assertEthernetIPv4UDP(t, out)
+	assertEthernetIPv4UDP(t, NormalizePacketMonitorFrame(frame))
+
+	for _, malformed := range [][]byte{
+		frame[:len(frame)-1],
+		append(bytes.Clone(frame[:26]), bytes.Repeat([]byte{0x42}, 36)...),
+	} {
+		if _, kind := normalizeFrame(linkTypeEthernet, malformed, nil); kind != frameUnrecognised {
+			t.Fatalf("invalid protected frame recognized as %s", kind)
+		}
+	}
+}
+
 func TestNormalize80211WhoseAddressLooksLikeEtherType(t *testing.T) {
 	frame := ieee80211Frame(0x88, 0x02, 2)
 	copy(frame[10:16], []byte{0x02, 0x22, 0x08, 0x06, 0x22, 0x22}) // bytes 12-13 read as ARP

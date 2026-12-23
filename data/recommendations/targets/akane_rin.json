@@ -66,6 +66,7 @@
     {
       "rank": 1,
       "name": "Far Side of the Moon",
+      "refinement": "M1",
       "base_atk": 570,
       "stats": {
         "CritBase": 0.15
@@ -79,6 +80,7 @@
     {
       "rank": 3,
       "name": "The Last Rose",
+      "refinement": "M1",
       "base_atk": 570,
       "stats": {
         "CritBase": 0.24
@@ -87,16 +89,19 @@
     {
       "rank": 4,
       "name": "Fluff of Fleetness",
+      "refinement": "M1",
       "base_atk": 512
     },
     {
       "rank": 5,
       "name": "Youthful Fantasy",
+      "refinement": "M1",
       "base_atk": 570
     },
     {
       "rank": 6,
       "name": "Shiny Days",
+      "refinement": "M5",
       "base_atk": 475,
       "stats": {
         "AtkUp": 0.25

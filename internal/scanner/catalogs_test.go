@@ -19,9 +19,9 @@ func TestProductionDecodeCatalogsContainOnlyRuntimeData(t *testing.T) {
 	if err != nil || len(characters.Characters) < 20 || !strings.EqualFold(characters.Characters["1036"].Codename, "Zankou") {
 		t.Fatalf("invalid character decode catalog: count=%d err=%v", len(characters.Characters), err)
 	}
-	for id, name := range map[string]string{"1074": "Exe", "1090": "Elyms"} {
+	for id, name := range map[string]string{"1074": "Exe", "1090": "Elyms", "1044": "Eri", "1078": "Nitsa"} {
 		if characters.Characters[id].Codename != name {
-			t.Fatalf("missing 1.5 character identity %s", id)
+			t.Fatalf("missing character identity %s", id)
 		}
 	}
 	equipment, err := loadEquipmentCatalog(equipmentPath)
@@ -30,12 +30,12 @@ func TestProductionDecodeCatalogsContainOnlyRuntimeData(t *testing.T) {
 	}
 	forks, err := loadForkCatalog(forksPath)
 	demonBlade := forks.Forks["fork_DemonBlade"]
-	if err != nil || len(forks.Forks) != 53 || demonBlade.Quality == "" || demonBlade.MaxBreakthrough <= 0 || demonBlade.MaxStar <= 0 {
-		t.Fatalf("invalid fork decode catalog: count=%d, want 53, err=%v", len(forks.Forks), err)
+	if err != nil || len(forks.Forks) != 55 || demonBlade.Quality == "" || demonBlade.MaxBreakthrough <= 0 || demonBlade.MaxStar <= 0 {
+		t.Fatalf("invalid fork decode catalog: count=%d, want 55, err=%v", len(forks.Forks), err)
 	}
-	for _, id := range []string{"fork_exe", "fork_elyms"} {
+	for _, id := range []string{"fork_exe", "fork_elyms", "fork_ellie", "fork_nitsa"} {
 		if forks.Forks[id].Quality == "" || forks.Forks[id].MaxStar != 5 {
-			t.Fatalf("missing 1.5 Arc decode definition %s", id)
+			t.Fatalf("missing Arc decode definition %s", id)
 		}
 	}
 	resources, err := loadResourceCatalog(resourcesPath)

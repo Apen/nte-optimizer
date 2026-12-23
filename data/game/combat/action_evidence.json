@@ -3463,32 +3463,68 @@
           "name": "GE_Player_Nimo_Melee1_Damage"
         },
         {
-          "numeric_id": 6807,
-          "name": "GE_Player_Nimo_Melee2_Damage"
+          "numeric_id": 7248,
+          "name": "GE_Player_Nimo_Melee2_1_Damage"
+        },
+        {
+          "numeric_id": 7247,
+          "name": "GE_Player_Nimo_Melee2_2_Damage"
         },
         {
           "numeric_id": 6806,
           "name": "GE_Player_Nimo_Melee3_Damage"
         },
         {
-          "numeric_id": 6805,
-          "name": "GE_Player_Nimo_Melee4_Damage"
+          "numeric_id": 7246,
+          "name": "GE_Player_Nimo_Melee4_1_Damage"
+        },
+        {
+          "numeric_id": 7249,
+          "name": "GE_Player_Nimo_Melee4_2_Damage"
+        },
+        {
+          "numeric_id": 7250,
+          "name": "GE_Player_Nimo_Melee4_3_Damage"
+        },
+        {
+          "numeric_id": 7251,
+          "name": "GE_Player_Nimo_Melee4_4_Damage"
         },
         {
           "numeric_id": 6804,
-          "name": "GE_Player_Nimo_Melee5_Damage"
+          "name": "GE_Player_Nimo_Melee5_1_Damage"
+        },
+        {
+          "numeric_id": 7255,
+          "name": "GE_Player_Nimo_Melee5_2_Damage"
         },
         {
           "numeric_id": 6810,
           "name": "GE_Player_Nimo_AirAttack_Damage"
         },
         {
-          "numeric_id": 6809,
+          "numeric_id": null,
           "name": "GE_Player_Nimo_Branch1_Damage"
         },
         {
           "numeric_id": 7086,
           "name": "GE_Player_Nimo_SuiCong_Skill1_Damage"
+        },
+        {
+          "numeric_id": 6952,
+          "name": "GE_Player_Nimo_Skill2_Hold_Damage"
+        },
+        {
+          "numeric_id": 7179,
+          "name": "GE_Player_Nimo_Skill2_Hold2_Damage"
+        },
+        {
+          "numeric_id": null,
+          "name": "GE_Player_Nimo_Skill2_Hold3_Damag"
+        },
+        {
+          "numeric_id": 6950,
+          "name": "GE_Player_Nimo_Skill_Extra_Level3_Damage"
         }
       ]
     },
@@ -3507,7 +3543,7 @@
       "status": "execution_unverified",
       "effects": [
         {
-          "numeric_id": 6802,
+          "numeric_id": null,
           "name": "GE_Player_Nimo_QTE_Damage"
         }
       ]
@@ -3519,6 +3555,14 @@
         {
           "numeric_id": 6801,
           "name": "GE_Player_Nimo_Skill_Damage"
+        },
+        {
+          "numeric_id": 7267,
+          "name": "GE_Player_Nimo_Skill2_1_Damage"
+        },
+        {
+          "numeric_id": 7266,
+          "name": "GE_Player_Nimo_Skill2_2_Damage"
         },
         {
           "numeric_id": 7074,
@@ -3533,16 +3577,6 @@
         {
           "numeric_id": 6800,
           "name": "GE_Player_Nimo_UltraSkill_Damage"
-        }
-      ]
-    },
-    {
-      "id": "GA_Nitsa_Appear",
-      "status": "execution_unverified",
-      "effects": [
-        {
-          "numeric_id": 7052,
-          "name": "GE_Player_Nitsa_AirAttack_Damage"
         }
       ]
     },
@@ -3585,6 +3619,10 @@
           "name": "GE_Player_Nitsa_Melee3_2_Damage"
         },
         {
+          "numeric_id": 7372,
+          "name": "GE_Player_Nitsa_Melee3_3_Damage"
+        },
+        {
           "numeric_id": 6671,
           "name": "GE_Player_Nitsa_Melee4_1_Damage"
         },
@@ -3597,6 +3635,10 @@
           "name": "GE_Player_Nitsa_Melee4_3_Damage"
         },
         {
+          "numeric_id": 7371,
+          "name": "GE_Player_Nitsa_Melee4_4_Damage"
+        },
+        {
           "numeric_id": 6670,
           "name": "GE_Player_Nitsa_Melee5_1_Damage"
         },
@@ -3605,24 +3647,8 @@
           "name": "GE_Player_Nitsa_Melee5_2_Damage"
         },
         {
-          "numeric_id": 6988,
-          "name": "GE_Player_Nitsa_SuperSkill_End_1_Damage"
-        },
-        {
-          "numeric_id": 6987,
-          "name": "GE_Player_Nitsa_SuperSkill_End_2_Damage"
-        },
-        {
-          "numeric_id": 6986,
-          "name": "GE_Player_Nitsa_SuperSkill_End_3_Damage"
-        },
-        {
-          "numeric_id": 6985,
-          "name": "GE_Player_Nitsa_SuperSkill_End_4_Damage"
-        },
-        {
-          "numeric_id": 7042,
-          "name": "GE_Player_Nitsa_SuperSkill_End_4_Damage_Ex"
+          "numeric_id": 7052,
+          "name": "GE_Player_Nitsa_AirAttack_Damage"
         }
       ]
     },
@@ -3637,7 +3663,7 @@
       ]
     },
     {
-      "id": "GA_Nitsa_Super_Skill",
+      "id": "GA_Nitsa_Skill",
       "status": "execution_unverified",
       "effects": [
         {
@@ -3656,6 +3682,44 @@
           "numeric_id": 6862,
           "name": "GE_Player_Nitsa_Skill1_4_Damage"
         },
+        {
+          "numeric_id": 6988,
+          "name": "GE_Player_Nitsa_SuperSkill_End_1_Damage"
+        },
+        {
+          "numeric_id": 6987,
+          "name": "GE_Player_Nitsa_SuperSkill_End_2_Damage"
+        },
+        {
+          "numeric_id": 6986,
+          "name": "GE_Player_Nitsa_SuperSkill_End_3_Damage"
+        },
+        {
+          "numeric_id": 6985,
+          "name": "GE_Player_Nitsa_SuperSkill_End_4_Damage"
+        },
+        {
+          "numeric_id": 6797,
+          "name": "GE_Player_Nitsa_Blur_1_Damage"
+        },
+        {
+          "numeric_id": 7079,
+          "name": "GE_Player_Nitsa_Level3_Qiantai_1_Damage"
+        },
+        {
+          "numeric_id": 7078,
+          "name": "GE_Player_Nitsa_Level3_Houtai_1_Damage"
+        },
+        {
+          "numeric_id": 7042,
+          "name": "GE_Player_Nitsa_SuperSkill_End_4_Damage_Ex"
+        }
+      ]
+    },
+    {
+      "id": "GA_Nitsa_Super_Skill",
+      "status": "execution_unverified",
+      "effects": [
         {
           "numeric_id": 6795,
           "name": "GE_Player_Nitsa_Sup_Skill1_1_Damage"
@@ -4851,20 +4915,12 @@
           "name": "GE_Player_Akane_UpgradeSkill_DisplayGE"
         },
         {
-          "numeric_id": 6797,
-          "name": "GE_Player_Nitsa_Blur_1_Damage"
-        },
-        {
-          "numeric_id": 7079,
-          "name": "GE_Player_Nitsa_Level3_Qiantai_1_Damage"
-        },
-        {
-          "numeric_id": 7078,
-          "name": "GE_Player_Nitsa_Level3_Houtai_1_Damage"
-        },
-        {
           "numeric_id": 7087,
           "name": "GE_Player_Nitsa_Passive1_Damage"
+        },
+        {
+          "numeric_id": 7258,
+          "name": "GE_Player_Nitsa_Passive1_1_Damage"
         }
       ]
     }

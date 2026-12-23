@@ -180,6 +180,12 @@
       "max_star": 5,
       "apply_group_type": "CHARACTER_GROUP_TYPE_FIVE"
     },
+    "fork_ellie": {
+      "quality": "ORANGE",
+      "max_breakthrough": 6,
+      "max_star": 5,
+      "apply_group_type": "CHARACTER_GROUP_TYPE_FIVE"
+    },
     "fork_elyms": {
       "quality": "ORANGE",
       "max_breakthrough": 6,
@@ -233,6 +239,12 @@
       "max_breakthrough": 6,
       "max_star": 5,
       "apply_group_type": "CHARACTER_GROUP_TYPE_THREE"
+    },
+    "fork_nitsa": {
+      "quality": "ORANGE",
+      "max_breakthrough": 6,
+      "max_star": 5,
+      "apply_group_type": "CHARACTER_GROUP_TYPE_ONE"
     },
     "fork_nonos": {
       "quality": "BLUE",

@@ -18,10 +18,64 @@ type bitBuffer struct {
 	exports bool
 }
 
+type reliableFragment struct {
+	serial         int
+	hash           [32]byte
+	bits           int
+	initial, final bool
+	exports        bool
+}
+
+type reliableChannel struct {
+	latest    int
+	fragments map[uint16]reliableFragment
+}
+
+// Reliable bunch sequences wrap at 1024. Limit duplicate recognition to the
+// same sequence generation so identical payloads after a wrap remain eligible.
+func (c *reliableChannel) duplicateFragment(bunch scannerunreal.Bunch) bool {
+	if c.fragments == nil {
+		c.latest = int(bunch.Sequence)
+		c.fragments = make(map[uint16]reliableFragment)
+	}
+	delta := (int(bunch.Sequence)-c.latest+512)&1023 - 512
+	serial := c.latest + delta
+	if serial > c.latest {
+		c.latest = serial
+	}
+	if !bunch.Partial {
+		return false
+	}
+	fragment := reliableFragment{serial: serial, hash: sha256.Sum256(bunch.Data), bits: bunch.DataBits,
+		initial: bunch.Initial, final: bunch.Final, exports: bunch.Exports}
+	if previous, exists := c.fragments[bunch.Sequence]; exists && previous == fragment {
+		return true
+	}
+	c.fragments[bunch.Sequence] = fragment
+	return false
+}
+
 func assembleUnrealMessages(ctx context.Context, report *udpReport, packets []timedUDPPacket, dumpDir string) ([]completedMessage, map[uint32]bool, string, error) {
+	// This function receives one directional UDP flow. Resolve packets that
+	// happen to parse under both packet-info layouts using the rest of the flow.
+	legacyCount, extendedCount := 0, 0
+	for _, packet := range packets {
+		if err := ctx.Err(); err != nil {
+			return nil, nil, dumpDir, err
+		}
+		legacy, extended := scannerunreal.PacketInfoEvidence(packet.data)
+		if legacy {
+			legacyCount++
+		}
+		if extended {
+			extendedCount++
+		}
+	}
+	preferExtended := extendedCount > legacyCount
 	seenReadable := map[string]bool{}
 	channels := map[uint32]bool{}
 	pending := map[uint32]bitBuffer{}
+	reliableChannels := map[uint32]*reliableChannel{}
 	hints := map[string]bool{}
 	assemblyHashes := map[[32]byte]bool{}
 	exportNames := map[string]bool{}
@@ -39,17 +93,29 @@ func assembleUnrealMessages(ctx context.Context, report *udpReport, packets []ti
 		if err := ctx.Err(); err != nil {
 			return nil, nil, dumpDir, err
 		}
-		if bunches, ok := scannerunreal.ParsePacket(packet.data); ok {
+		if bunches, ok := scannerunreal.ParsePacketWithInfoLayout(packet.data, preferExtended); ok {
 			report.UnrealPackets++
 			report.UnrealBunches += len(bunches)
 			for _, bunch := range bunches {
 				channels[bunch.Channel] = true
+				if bunch.Partial {
+					report.PartialBunches++
+				}
+				if bunch.Reliable {
+					channel := reliableChannels[bunch.Channel]
+					if channel == nil {
+						channel = &reliableChannel{}
+						reliableChannels[bunch.Channel] = channel
+					}
+					if channel.duplicateFragment(bunch) {
+						continue
+					}
+				}
 				collectBunchExports(report, bunch, inventoryGUIDs, inventoryChildren, exportNames)
 				if !bunch.Partial {
 					completed = append(completed, completedMessage{bunch.Data, bunch.DataBits, bunch.Exports, bunch.Channel})
 					continue
 				}
-				report.PartialBunches++
 				if bunch.Initial {
 					pending[bunch.Channel] = bitBuffer{exports: bunch.Exports}
 				}

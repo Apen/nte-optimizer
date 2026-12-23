@@ -155,6 +155,16 @@
         ]
       }
     ],
+    "1044": [
+      {
+        "required_awakening": 3,
+        "skill_levels": {
+          "GA_Eri044_Melee": 1,
+          "GA_Eri044_Skill": 1,
+          "GA_Eri044_UltraSkill": 1
+        }
+      }
+    ],
     "1046": [
       {
         "required_awakening": 3,
@@ -319,6 +329,16 @@
             "id": "shinku_extra_critical_rate"
           }
         ]
+      }
+    ],
+    "1078": [
+      {
+        "required_awakening": 3,
+        "skill_levels": {
+          "GA_Nitsa_Melee": 1,
+          "GA_Nitsa_Skill": 1,
+          "GA_Nitsa_UltraSkill": 1
+        }
       }
     ],
     "1090": [

@@ -261,6 +261,11 @@ func parseInventoryItemAt(data []byte, bitLen, off int, c *equipmentCatalog, dia
 	}
 	phase = "main_stats"
 	cnt, o := r.u16()
+	// Some equipment records have an additional zero word before the main
+	// stat count. The catalog count disambiguates it from the older layout.
+	if o && cnt == 0 && def.MainCount > 0 {
+		cnt, o = r.u16()
+	}
 	if !o || int(cnt) != def.MainCount {
 		return inventoryItem{}, 0, false
 	}
